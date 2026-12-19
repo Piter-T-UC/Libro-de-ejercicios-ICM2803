@@ -16,37 +16,38 @@ Una pequeña cuenta de masa $m$ desliza sin fricción sobre un aro circular de r
 
 \begin{figure}[!ht]
     \centering
-    \begin{tikzpicture}[>=Latex, scale=1.8]
-        % --- Parámetros ---
-        \def\R{1.8}       % Radio del aro
-        \def\Phi{40}      % Ángulo phi respecto al punto más bajo
+    \begin{tikzpicture}[>=Latex, scale=1.6]
+        % --- PARÁMETROS ---
+        \def\Rr{1.8}      % Radio del aro
+        \def\Ang{45}      % Ángulo phi respecto al punto más bajo [grados]
+        \def\ex{0.32}     % Semieje horizontal del indicador de giro
+        \def\ey{0.09}     % Semieje vertical del indicador de giro
 
-        % --- Eje de rotación vertical ---
-        \draw[dashed, gray] (0,-\R-0.5) -- (0,\R+0.5);
-        \draw[->, thick] (0,\R+0.5) -- (0,\R+1.0) node[above] {$\vec\Omega$};
+        \coordinate (O) at (0,0);
 
-        % --- Aro circular ---
-        \draw[thick] (0,0) circle (\R);
-        \filldraw (0,0) circle (1pt) node[left] {$O$};
+        % --- SOPORTES Y ELEMENTOS FIJOS ---
+        % Eje de rotación vertical (diámetro del aro)
+        \draw[dashed, gris1] (0,-\Rr-0.45) -- (0,\Rr+0.6);
 
-        % --- Cuenta sobre el aro ---
-        \coordinate (P) at ({\R*sin(\Phi)}, {-\R*cos(\Phi)});
-        \filldraw[fill=gray!15, thick] (P) circle (3pt);
-        \node[right] at (P) {$m$};
+        % --- GEOMETRÍA PRINCIPAL ---
+        \draw[thick] (O) circle (\Rr);
+        \coordinate (P) at ({\Rr*sin(\Ang)}, {-\Rr*cos(\Ang)});
+        \draw[dashed] (O) -- (P);
+        \filldraw[fill=gray!25, thick] (P) circle (3.2pt);
 
-        % --- Linea de referencia al punto mas bajo ---
-        \draw[dashed] (0,0) -- (0,-\R);
-        \draw[dashed] (0,0) -- (P);
+        % --- VECTORES Y FUERZAS ---
+        % Giro impuesto en torno al eje (antihorario visto desde arriba)
+        \draw[->, thick, gris1] ({\ex*cos(200)}, {\Rr+0.32+\ey*sin(200)})
+            arc (200:340:\ex\space and \ey);
+        \draw[->, thick, gris1] (0,\Rr+0.6) -- (0,\Rr+1.05) node[above, color=gris1] {$\vec\Omega$};
+        \draw[->, thick, myred] (P) -- ++(0,-0.85) node[below, color=myred] {$m\vec{g}$};
 
-        % --- Angulo phi ---
-        \draw[->] (0,-0.7) arc (-90:{-90+\Phi}:0.7);
-        \node at (-90+\Phi/2:0.95) {$\phi$};
-
-        % --- Vector gravedad ---
-        \draw[->, thick, myred] (P) -- ++(0,-0.8) node[below, color=myred] {$m\vec{g}$};
-
-        % --- Etiqueta radio ---
-        \node[below right] at ({\R/2*sin(\Phi)}, {-\R/2*cos(\Phi)}) {$R$};
+        % --- ANOTACIONES Y ETIQUETAS ---
+        \filldraw (O) circle (1pt) node[above left=-2pt] {$O$};
+        \node[right=5pt] at (P) {$m$};
+        \node at ($(O)!0.6!(P)+({90-\Ang}:0.17)$) {$R$};
+        \draw[->] (0,-0.75) arc (-90:{-90+\Ang}:0.75);
+        \node at ({-90+\Ang/2}:0.98) {$\phi$};
 
     \end{tikzpicture}
     \caption{Cuenta de masa $m$ deslizando sin fricción sobre un aro que rota con velocidad angular constante $\Omega$ respecto a su diámetro vertical.}

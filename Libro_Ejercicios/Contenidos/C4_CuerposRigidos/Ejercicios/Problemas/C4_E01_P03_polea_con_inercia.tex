@@ -16,44 +16,46 @@ Dos bloques de masas $m_1$ y $m_2$ (con $m_1 > m_2$) cuelgan de los extremos de 
 \begin{figure}[!ht]
     \centering
     \begin{tikzpicture}[>=Latex, scale=1.4]
-        % --- Parámetros ---
-        \def\R{0.8}      % Radio de la polea
-        \def\hL{2.5}     % Altura del bloque izquierdo (m1)
-        \def\hR{1.5}     % Altura del bloque derecho (m2)
-        \def\sep{2.4}    % Separación horizontal entre cuerdas
+        % --- PARÁMETROS ---
+        \def\Rp{0.85}     % Radio de la polea
+        \def\yL{-2.5}     % Nivel superior del bloque m1 (izq, más bajo)
+        \def\yR{-1.4}     % Nivel superior del bloque m2 (der, más alto)
+        \def\bw{0.42}     % Semiancho de bloque
+        \def\bh{0.5}      % Alto de bloque
 
-        % --- Soporte fijo del eje ---
-        \coordinate (O) at (0, 2.5);
-        \draw[pattern=north east lines, pattern color=gray!60] (-0.3,3.0) rectangle (0.3,3.3);
-        \draw[thick] (-0.35,3.0) -- (0.35,3.0);
-        \draw[thick] (0,3.0) -- (O);
+        % --- SOPORTES Y ELEMENTOS FIJOS ---
+        \draw[pattern=north east lines, pattern color=gray!60] (-0.35,{\Rp+0.35}) rectangle (0.35,{\Rp+0.6});
+        \draw[thick] (-0.4,{\Rp+0.35}) -- (0.4,{\Rp+0.35});
+        \draw[thick] (0,{\Rp+0.35}) -- (0,\Rp);
 
-        % --- Polea (disco con inercia I) ---
-        \draw[thick, fill=gray!15] (O) circle (\R);
-        \filldraw (O) circle (1.2pt) node[right] {$O,\ I$};
+        % --- GEOMETRÍA PRINCIPAL ---
+        % Polea (disco con inercia I) y cuerda
+        \draw[thick, fill=gray!15] (0,0) circle (\Rp);
+        \draw[thick] (-\Rp,0) arc (180:0:\Rp);
+        \draw[dashed] (0,0) -- (55:\Rp);
+        % Sentido de rotación (m1 > m2: antihorario)
+        \draw[->, thick, gris1] (120:0.55*\Rp) arc (120:235:0.55*\Rp);
+        % Bloque m1 (izquierda)
+        \draw[thick] (-\Rp,0) -- (-\Rp,{\yL});
+        \draw[thick, fill=gray!20] (-\Rp-\bw,{\yL-\bh}) rectangle (-\Rp+\bw,{\yL});
+        \node at (-\Rp,{\yL-\bh/2}) {$m_1$};
+        % Bloque m2 (derecha)
+        \draw[thick] (\Rp,0) -- (\Rp,{\yR});
+        \draw[thick, fill=gray!20] (\Rp-\bw,{\yR-\bh}) rectangle (\Rp+\bw,{\yR});
+        \node at (\Rp,{\yR-\bh/2}) {$m_2$};
 
-        % --- Cuerda sobre la polea ---
-        \draw[thick] ({-\R}, {2.5}) arc (180:0:\R);
+        % --- VECTORES Y FUERZAS ---
+        \draw[->, thick, azul] (-\Rp,{\yL-\bh}) -- ++(0,-0.7) node[below, color=azul] {$m_1\vec{g}$};
+        \draw[->, thick, azul] (\Rp,{\yR-\bh}) -- ++(0,-0.7) node[below, color=azul] {$m_2\vec{g}$};
+        \draw[->, thick, myred] (-\Rp,{\yL+0.35}) -- (-\Rp,{\yL+1.0});
+        \node[left, color=myred] at (-\Rp,{\yL+0.7}) {$T_1$};
+        \draw[->, thick, myred] (\Rp,{\yR+0.35}) -- (\Rp,{\yR+1.0});
+        \node[right, color=myred] at (\Rp,{\yR+0.7}) {$T_2$};
 
-        % --- Cuerda izquierda y bloque m1 ---
-        \draw[thick] (-\R, 2.5) -- (-\R, {2.5-\hL+0.4});
-        \draw[thick, fill=gray!20] (-\R-0.4, {2.5-\hL}) rectangle (-\R+0.4, {2.5-\hL+0.4});
-        \node at (-\R, {2.5-\hL+0.2}) {$m_1$};
-        \draw[->, thick, azul] (-\R, {2.5-\hL-0.5}) -- (-\R, {2.5-\hL-1.1}) node[below, color=azul] {$m_1\vec{g}$};
-
-        % --- Cuerda derecha y bloque m2 ---
-        \draw[thick] (\R, 2.5) -- (\R, {2.5-\hR+0.4});
-        \draw[thick, fill=gray!20] (\R-0.4, {2.5-\hR}) rectangle (\R+0.4, {2.5-\hR+0.4});
-        \node at (\R, {2.5-\hR+0.2}) {$m_2$};
-        \draw[->, thick, azul] (\R, {2.5-\hR-0.5}) -- (\R, {2.5-\hR-1.1}) node[below, color=azul] {$m_2\vec{g}$};
-
-        % --- Tensiones ---
-        \draw[->, thick, myred] (-\R, 2.2) -- (-\R, 2.7) node[above, color=myred] {$T_1$};
-        \draw[->, thick, myred] (\R, 1.9) -- (\R, 2.4) node[above, color=myred] {$T_2$};
-
-        % --- Radio de la polea ---
-        \draw[dashed] (O) -- (0, {2.5+\R});
-        \node[right] at (0.1, {2.5+\R/2}) {$R$};
+        % --- ANOTACIONES Y ETIQUETAS ---
+        \filldraw (0,0) circle (1.2pt);
+        \node[below right=-1pt] at (0,0) {$O,\,I$};
+        \node at ($(55:0.6*\Rp)+(145:0.28)$) {$R$};
 
     \end{tikzpicture}
     \caption{Máquina de Atwood con polea de radio $R$ y momento de inercia $I$ no despreciable.}

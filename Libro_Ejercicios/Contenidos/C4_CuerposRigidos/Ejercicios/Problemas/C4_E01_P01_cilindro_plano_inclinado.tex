@@ -16,36 +16,39 @@ Un cilindro sólido homogéneo de masa $m$ y radio $R$ se suelta desde el reposo
 \begin{figure}[!ht]
     \centering
     \begin{tikzpicture}[>=Latex, scale=1.6]
-        % --- Parámetros ---
-        \def\Theta{20}    % Ángulo del plano inclinado [grados]
-        \def\L{5}         % Longitud del plano
-        \def\R{0.6}       % Radio del cilindro
+        % --- PARÁMETROS ---
+        \def\Ang{22}      % Ángulo del plano inclinado [grados]
+        \def\Lp{5}        % Longitud del plano
+        \def\Rc{0.62}     % Radio del cilindro
+        \def\fpos{0.60}   % Posición fraccional del cilindro sobre el plano
 
-        % --- Plano inclinado ---
-        \draw[thick] (0,0) -- ({\L*cos(\Theta)}, {\L*sin(\Theta)});
-        \draw[thick] (0,0) -- ({\L*cos(\Theta)}, 0) -- ({\L*cos(\Theta)}, {\L*sin(\Theta)});
-        \fill[pattern=north east lines, pattern color=gray!60] (0,0) -- ({\L*cos(\Theta)}, 0) -- ({\L*cos(\Theta)}, {\L*sin(\Theta)}) -- cycle;
+        % --- SOPORTES Y ELEMENTOS FIJOS ---
+        \fill[pattern=north east lines, pattern color=gray!55]
+            (0,0) -- ({\Lp*cos(\Ang)},0) -- ({\Lp*cos(\Ang)},{\Lp*sin(\Ang)}) -- cycle;
+        \draw[thick] (0,0) -- ({\Lp*cos(\Ang)},{\Lp*sin(\Ang)})
+                            -- ({\Lp*cos(\Ang)},0) -- cycle;
 
-        % --- Ángulo del plano ---
-        \draw[->] (0.8,0) arc (0:\Theta:0.8);
-        \node at ({0.5*cos(\Theta/2)+0.15}, {0.5*sin(\Theta/2)}) {$\theta$};
+        % --- PUNTOS (C contacto, G centro) ---
+        \coordinate (C) at ({\fpos*\Lp*cos(\Ang)},{\fpos*\Lp*sin(\Ang)});
+        \coordinate (G) at ($(C)+({-\Rc*sin(\Ang)},{\Rc*cos(\Ang)})$);
 
-        % --- Cilindro en la posición inicial ---
-        \begin{scope}[shift={({0.75*\L*cos(\Theta) - \R*sin(\Theta)}, {0.75*\L*sin(\Theta) + \R*cos(\Theta)})}]
-            \draw[thick, fill=gray!15] (0,0) circle (\R);
-            \filldraw (0,0) circle (1.2pt) node[above] {$G$};
-            % Marca de rotacion
-            \draw[thick] (0,0) -- ({\R*cos(60)}, {\R*sin(60)});
-            % Radio hacia el punto de contacto
-            \draw[dashed] (0,0) -- ({-\R*sin(\Theta)}, {-\R*cos(\Theta)}) node[midway, right] {$R$};
-            \filldraw ({-\R*sin(\Theta)}, {-\R*cos(\Theta)}) circle (1pt) node[below left] {$C$};
-        \end{scope}
+        % --- GEOMETRÍA PRINCIPAL ---
+        \draw[thick, fill=gray!15] (G) circle (\Rc);
+        \draw[dashed] (G) -- (C);
 
-        % --- Vector gravedad ---
-        \draw[->, thick, myred] ({0.75*\L*cos(\Theta) - \R*sin(\Theta)}, {0.75*\L*sin(\Theta) + \R*cos(\Theta)}) -- ++(0,-1) node[below, color=myred] {$m\vec{g}$};
+        % --- VECTORES Y FUERZAS ---
+        % Rotación antihoraria: el cilindro rueda plano abajo, hacia la izquierda
+        \draw[->, thick, azul] ([shift={(25:0.55*\Rc)}]G) arc (25:155:0.55*\Rc);
+        \draw[->, thick, myred] (G) -- ++(0,-1.15) node[below, color=myred] {$m\vec{g}$};
 
-        % --- Dirección de rodadura ---
-        \draw[->, thick, azul] ({0.75*\L*cos(\Theta) - \R*sin(\Theta) + 0.9*\R*cos(\Theta)}, {0.75*\L*sin(\Theta) + \R*cos(\Theta) + 0.9*\R*sin(\Theta)}) -- ++({-0.7*sin(\Theta)},{-0.7*cos(\Theta)}) node[right, color=azul] {$\omega$};
+        % --- ANOTACIONES Y ETIQUETAS ---
+        \filldraw (G) circle (1.2pt);
+        \node[below left=0pt] at (G) {$G$};
+        \filldraw (C) circle (1pt) node[below right] {$C$};
+        \node at ($(G)!0.5!(C)+({\Ang}:0.16)$) {$R$};
+        \node[color=azul] at ($(G)+(90:0.78*\Rc)$) {$\omega$};
+        \draw[->] (1.0,0) arc (0:\Ang:1.0);
+        \node at ({0.72*cos(\Ang/2)+0.12},{0.72*sin(\Ang/2)}) {$\theta$};
 
     \end{tikzpicture}
     \caption{Cilindro sólido rodando sin deslizar sobre un plano inclinado en ángulo $\theta$.}
