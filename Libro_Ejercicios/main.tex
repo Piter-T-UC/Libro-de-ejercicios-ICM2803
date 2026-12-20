@@ -23,49 +23,49 @@
   \begin{titlepage}
   \newgeometry{left=2cm, right=1cm, top=2cm, bottom=2cm}
   \begin{tikzpicture}[overlay]
-      \fill[gris1] (13.5,-30) rectangle (16,4); 
-        \node[
-              anchor=center,
-              font=\fontsize{80}{70}\selectfont,
-              text=white,
-              align=center
-            ] at (14.75,-20) {%
-              2\\
-              0\\
-              2\\
-              6%
-            };
-      
+      % --- BANDA LATERAL (madera) CON FILETE DE LATÓN ---
+      \shade[top color=madera!55!black, bottom color=madera!80!black]
+          (13.5,-30) rectangle (16,4);
+      \fill[laton] (13.38,-30) rectangle (13.5,4);
+      \fill[laton!60!white] (13.33,-30) rectangle (13.36,4);
+      \node[
+            anchor=center,
+            font=\fontsize{80}{70}\selectfont,
+            text=laton!25!white,
+            align=center
+          ] at (14.75,-20) {%
+            2\\
+            0\\
+            2\\
+            6%
+          };
   \end{tikzpicture}
     \thispagestyle{empty}
     % EARTH + CORIOLIS
 
-    {\Huge Libro de ejercicios y soluciones\\}
-    {\Huge \bfseries Dinámica de Sistemas Mecánicos\\}
-    {\Large \bfseries ICM2803}
-    
-\vspace{4cm}
+    {\color{madera!55!black}
+    {\Huge Libro de ejercicios y soluciones\par}
+    \vspace{0.25cm}
+    \parbox{10.8cm}{\raggedright\Huge \bfseries Dinámica de\\[2pt] Sistemas Mecánicos}\par}
+    \vspace{0.35cm}
+    {\color{laton}\rule{11cm}{1.6pt}}\par
+    \vspace{0.2cm}
+    {\Large \bfseries \color{laton!75!black} ICM2803\par}
+
+\vspace{3cm}
 \contourlength{0.7pt}
 
 \input{Contenidos/Figuras/Tierra_Coriolis.tikz}
-    
-
-
-
-    
-    % Minipage para el año en vertical
 
     \vfill
 
+    {\color{laton}\rule{4cm}{1pt}}\par
+    \vspace{0.2cm}
+    {\large \color{madera!55!black} Pedro Taboada}\\
+    \today \\
+    \vspace{1cm}
 
-    
-      Pedro Taboada\\
-      \today \\
-      \vspace{1cm}
-      
-      Versión 1.0
-
-
+    {\color{laton!75!black} Versión 1.0}
 
   \end{titlepage}
 

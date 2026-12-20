@@ -35,24 +35,24 @@ abajo.
         }
 
         % --- CARRO EN L ---
-        \draw[thick, fill=gray!15] (-1.7,0.24) rectangle (5.4,0.5);      % base
-        \draw[thick, fill=gray!15] (-1.7,0.5) rectangle (-1.35,2.6);     % pared
+        \draw[bloque] (-1.7,0.24) rectangle (5.4,0.5);      % base
+        \draw[bloque] (-1.7,0.5) rectangle (-1.35,2.6);     % pared
         \node at (-1.52,1.0) {$m$};
 
         % --- CILINDRO ---
         \coordinate (C) at (3.2,{0.5+\r});
-        \draw[thick, fill=gray!25] (C) circle (\r);
+        \draw[disco] (C) circle (\r);
         \filldraw (C) circle (1pt);
         \draw (C) -- ++(35:\r) node[midway, above left=-3pt] {$r$};
         \node at (3.2,0.9) {$m$};
 
         % --- RESORTE pared -> centro cilindro ---
-        \draw[thick, decoration={coil, aspect=0.5, segment length=5pt, amplitude=4pt, pre length=4pt, post length=4pt}, decorate]
+        \draw[thick, decoration={coil, aspect=0.5, segment length=5pt, amplitude=4pt, pre length=4pt, post length=4pt}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt]
             (-1.35,{0.5+\r}) -- (C);
         \node at (0.9,{0.5+\r+0.35}) {$k$};
 
         % --- FUERZA f1 ---
-        \draw[->, very thick] (-2.6,1.4) -- (-1.72,1.4) node[midway, above] {$f_1(t)$};
+        \draw[flecha] (-2.6,1.4) -- (-1.72,1.4) node[midway, above] {$f_1(t)$};
 
         % --- COORDENADAS ---
         \draw[->] (-1.35,2.35) -- (-0.2,2.35) node[right] {$x_1$};

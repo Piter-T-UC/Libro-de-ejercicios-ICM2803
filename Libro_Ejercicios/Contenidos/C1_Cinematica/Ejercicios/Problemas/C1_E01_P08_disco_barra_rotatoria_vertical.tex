@@ -31,10 +31,10 @@ Considerando que se conocen las magnitudes $\dot{\phi}$, $\theta$, $\dot{\theta}
 
         % --- 1. Soporte y Eje en A ---
         % Sombreado de la base
-        \fill[pattern=north east lines] (-0.4, 0.3) rectangle (-0.1, 0.7);
-        \fill[pattern=north west lines] (0.1, 0.3) rectangle (0.4, 0.7);
-        \fill[pattern=north east lines] (-0.4, -0.3) rectangle (-0.1, -0.7);
-        \fill[pattern=north west lines] (0.1, -0.3) rectangle (0.4, -0.7);
+        \fill[soporte] (-0.4, 0.3) rectangle (-0.1, 0.7);
+        \fill[soporte] (0.1, 0.3) rectangle (0.4, 0.7);
+        \fill[soporte] (-0.4, -0.3) rectangle (-0.1, -0.7);
+        \fill[soporte] (0.1, -0.3) rectangle (0.4, -0.7);
         
         \draw[thick] (-0.4, 0.3) -- (-0.1, 0.3) -- (-0.1, 0.7);
         \draw[thick] (0.4, 0.3) -- (0.1, 0.3) -- (0.1, 0.7);
@@ -42,15 +42,15 @@ Considerando que se conocen las magnitudes $\dot{\phi}$, $\theta$, $\dot{\theta}
         \draw[thick] (0.4, -0.3) -- (0.1, -0.3) -- (0.1, -0.7);
 
         % Eje vertical
-        \shadedraw[left color=gray!10, right color=gray!40, draw=black, rounded corners=2pt] (-0.1, 1.2) -- (0.1, 1.2)--(0.1,0.27)--(0.4,0.27)--(0.4,-0.27)--(0.1,-0.27)--(0.1, -1.2)--(-0.1, -1.2)--(-0.1,-0.27)--(-0.4,-0.27)--(-0.4,0.27)--(-0.1,0.27)--cycle;
+        \draw[cuerpo, rounded corners=2pt] (-0.1, 1.2) -- (0.1, 1.2)--(0.1,0.27)--(0.4,0.27)--(0.4,-0.27)--(0.1,-0.27)--(0.1, -1.2)--(-0.1, -1.2)--(-0.1,-0.27)--(-0.4,-0.27)--(-0.4,0.27)--(-0.1,0.27)--cycle;
         \draw[dashed, thin] (0, 1.2) -- (0, -1.2);
-        \draw[->, thick] (-0.2, 0.9) arc (120:420:0.4 and 0.15);
+        \draw[flecha] (-0.2, 0.9) arc (120:420:0.4 and 0.15);
         \node[right] at (0.3, 1.0) {$\dot{\phi} = \text{cte}$};
     % --- 3. El Disco (R) ---
-        \shadedraw[inner color=gray!5, outer color=gray!30, draw=black, thick] (O) circle (\R);
+        \draw[disco] (O) circle (\R);
         \draw[dashed] (O) -- ($(O) + (\R+0.4, 0)$); % Referencia horizontal: prolongación de la barra
         % --- 2. La Barra (L) ---
-        \shadedraw[left color=gray!10, right color=gray!40, draw=black, rounded corners=2pt] 
+        \draw[bloque, rounded corners=2pt] 
             (-0.15, -0.12) rectangle (\L+0.1, 0.12);
         
         % Dimensión L

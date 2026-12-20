@@ -33,7 +33,7 @@ Sabiendo que el punto $Q$ coincide con el punto $A$ (el punto más bajo de la pi
         
         % Dibujo de la pista con patrón de sombreado exterior
 
-        \fill[pattern=north east lines, pattern color=gray!80] (0,0) circle (\R+0.15) circle (\R);
+        \fill[soporte] (0,0) circle (\R+0.15) circle (\R);
         \fill[color=white] (0,0) circle (\R) circle (\R);
         \draw[thick] (O) circle (\R);
 
@@ -47,7 +47,7 @@ Sabiendo que el punto $Q$ coincide con el punto $A$ (el punto más bajo de la pi
         
         % --- 3. Disco rodante ---
         % Sombreado degradado para el disco
-        \shadedraw[inner color=gray!5!white, outer color=gray!40] (P) circle (\r);
+        \draw[disco] (P) circle (\r);
         \filldraw (P) circle (1.5pt) node[above left, xshift=2pt] {$P$};
         \filldraw (O) circle (1.5pt) node[above] {$O$};
         \node[below] at (A) {$A$};

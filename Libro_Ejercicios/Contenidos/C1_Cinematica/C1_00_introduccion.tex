@@ -150,13 +150,13 @@ $$\Vec{r}=x\Vec{e}_x+y\Vec{e}_y+z\Vec{e}_z$$
         % Se dibujan saliendo del origen con colores distintos
         
         % Versor e_x - Rojo
-        \draw[->, thick, red] (O) -- (1,0) node[anchor=north]{$\vec{e}_y$};
+        \draw[flecha, red] (O) -- (1,0) node[anchor=north]{$\vec{e}_y$};
         
         % Versor e_z - Verde
-        \draw[->, thick, green!60!black] (O) -- (0,1) node[anchor=east]{$\vec{e}_z$};
+        \draw[flecha, green!60!black] (O) -- (0,1) node[anchor=east]{$\vec{e}_z$};
         
         % Versor e_y - Cian/Azul
-        \draw[->, thick, cyan] (O) -- (-0.4,-0.4) node[anchor=north east]{$\vec{e}_x$};
+        \draw[flecha, cyan] (O) -- (-0.4,-0.4) node[anchor=north east]{$\vec{e}_x$};
 
         % --- REPRESENTACIÓN DE UN PUNTO P (OPCIONAL) ---
         \coordinate (P) at (1.5, 1.2); % Coordenadas en el dibujo
@@ -185,9 +185,9 @@ Se caracterizan estas por depender de un vector radio, son usadas en casos donde
     \def\zVal{1.8}     % Altura Z
 
     % --- EJES CARTESIANOS ---
-    \draw[->, thick] (0,0,0) -- (3,0,0) node[anchor=north east]{$x$};
-    \draw[->, thick] (0,0,0) -- (0,3,0) node[anchor=north west]{$y$};
-    \draw[->, thick] (0,0,0) -- (0,0,3) node[anchor=south]{$z$};
+    \draw[flecha] (0,0,0) -- (3,0,0) node[anchor=north east]{$x$};
+    \draw[flecha] (0,0,0) -- (0,3,0) node[anchor=north west]{$y$};
+    \draw[flecha] (0,0,0) -- (0,0,3) node[anchor=south]{$z$};
 
     % --- DEFINICIÓN DE COORDENADAS ---
     % Coordenada en el plano XY (Pxy)
@@ -263,9 +263,9 @@ Las coordenadas esfericas son muy utilizadas en objetos que pueden medir una dis
     \def\thetaangle{70}% Ángulo en plano XY (azimutal)
 
     % --- EJES CARTESIANOS ---
-    \draw[->, thick] (0,0,0) -- (3,0,0) node[anchor=north east]{$x$};
-    \draw[->, thick] (0,0,0) -- (0,3,0) node[anchor=north west]{$y$};
-    \draw[->, thick] (0,0,0) -- (0,0,3) node[anchor=south]{$z$};
+    \draw[flecha] (0,0,0) -- (3,0,0) node[anchor=north east]{$x$};
+    \draw[flecha] (0,0,0) -- (0,3,0) node[anchor=north west]{$y$};
+    \draw[flecha] (0,0,0) -- (0,0,3) node[anchor=south]{$z$};
 
     % --- GENERAR COORDENADAS ---
     % Define: (P), (Px), (Py), (Pz), (Pxy)
@@ -446,7 +446,7 @@ $$\marc{\Vec{v}_p}{N}=\stackbin{\mathcal{N}\to \mathcal{R}}{\omega}\times \Vec{r
     % --- Suelo (Marco Fijo N) ---
     % Línea del suelo con patrón de rayado para indicar que es fijo
     \draw[thick] (-3.5, 0) -- (3.5, 0);
-    \fill[pattern=north east lines, pattern color=gray!50] (-3.5, -0.3) rectangle (3.5, 0);
+    \fill[soporte] (-3.5, -0.3) rectangle (3.5, 0);
     \node[below right, gray!80!black] at (2, 1) {Suelo (Marco $\mathcal{N}$)};
 
     % --- Cuerpo Rígido (Rueda - Marco Móvil R) ---
@@ -454,7 +454,7 @@ $$\marc{\Vec{v}_p}{N}=\stackbin{\mathcal{N}\to \mathcal{R}}{\omega}\times \Vec{r
     \coordinate (P) at (0, 0);  % Punto de contacto
 
     % Dibujo de la rueda y ejes locales para mostrar rotación
-    \draw[thick, fill=gray!10] (C) circle (\R);
+    \draw[disco] (C) circle (\R);
     \begin{scope}[shift={(C)}, rotate=-30, gray] % Ejes rotados para dar sensación de movimiento
         \draw[dashed] (-\R, 0) -- (\R, 0);
         \draw[dashed] (0, -\R) -- (0, \R);
@@ -466,13 +466,13 @@ $$\marc{\Vec{v}_p}{N}=\stackbin{\mathcal{N}\to \mathcal{R}}{\omega}\times \Vec{r
 
     % 1. Velocidad del Centro de Masa (Traslación)
     % Color AZUL para traslación
-    \draw[->, very thick, blue] (C) -- ++(\Vmag, 0) node[above] {$\vec{v}_C$};
+    \draw[flecha, blue] (C) -- ++(\Vmag, 0) node[above] {$\vec{v}_C$};
     \filldraw[blue] (C) circle (1.5pt) node[above left, black] {$C$};
 
 
     % 2. Velocidad Angular (Rotación)
     % Color ROJO para rotación
-    \draw[->, thick, red] ($(C)+(0.6,0.3)$) arc (30:-45:0.7) node[midway, right] {$\vec{\omega}$};
+    \draw[flecha, red] ($(C)+(0.6,0.3)$) arc (30:-45:0.7) node[midway, right] {$\vec{\omega}$};
 
 
     % --- ANÁLISIS EN EL PUNTO DE CONTACTO P ---

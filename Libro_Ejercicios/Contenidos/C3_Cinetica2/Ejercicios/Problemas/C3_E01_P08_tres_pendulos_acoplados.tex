@@ -31,7 +31,7 @@ Tres péndulos simples, todos de longitud $l$, están dispuestos simétricamente
         \coordinate (M3) at (\Sep, -\PendL);
 
         % --- 1. Techo ---
-        \fill[pattern=north east lines] (-\Sep-1, 0) rectangle (\Sep+1, 0.2);
+        \fill[soporte] (-\Sep-1, 0) rectangle (\Sep+1, 0.2);
         \draw[thick] (-\Sep-1, 0) -- (\Sep+1, 0);
 
         % --- 2. Varillas de los péndulos ---
@@ -41,30 +41,30 @@ Tres péndulos simples, todos de longitud $l$, están dispuestos simétricamente
 
         % --- 3. Resortes ---
         % Resorte izquierdo (entre M1 y M2)
-        \draw[decoration={coil, aspect=0.4, segment length=4pt, amplitude=3pt, pre length=3pt, post length=3pt}, decorate] 
+        \draw[decoration={coil, aspect=0.4, segment length=4pt, amplitude=3pt, pre length=3pt, post length=3pt}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
             (M1) -- (M2);
         \node[above, yshift=3pt] at ($(M1)!0.5!(M2)$) {$k$};
 
         % Resorte derecho (entre M2 y M3)
-        \draw[decoration={coil, aspect=0.4, segment length=4pt, amplitude=3pt, pre length=3pt, post length=3pt}, decorate] 
+        \draw[decoration={coil, aspect=0.4, segment length=4pt, amplitude=3pt, pre length=3pt, post length=3pt}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
             (M2) -- (M3);
         \node[above, yshift=3pt] at ($(M2)!0.5!(M3)$) {$k$};
 
         % --- 4. Masas ---
         % Masa 1 (m)
         \filldraw (P1) circle (1.5pt);
-        \shadedraw[ball color=gray!30] (M1) circle (0.2) node[] {$m$};
+        \draw[masa] (M1) circle (0.2) node[] {$m$};
         
         % Masa 2 (2m) - Un poco más grande
         \filldraw (P2) circle (1.5pt);
-        \shadedraw[ball color=gray!30] (M2) circle (0.25) node[] {$2m$};
+        \draw[masa] (M2) circle (0.25) node[] {$2m$};
         
         % Masa 3 (m)
         \filldraw (P3) circle (1.5pt);
-        \shadedraw[ball color=gray!30] (M3) circle (0.2) node[] {$m$};
+        \draw[masa] (M3) circle (0.2) node[] {$m$};
 
         % --- 5. Gravedad ---
-        \draw[->, thick] (\Sep+0.8, -0.5) -- (\Sep+0.8, -1.5) node[midway, right] {$\mathbf{g}$};
+        \draw[flecha] (\Sep+0.8, -0.5) -- (\Sep+0.8, -1.5) node[midway, right] {$\mathbf{g}$};
 
     \end{tikzpicture}
     \caption{Sistema de tres péndulos acoplados mediante resortes lineales.}

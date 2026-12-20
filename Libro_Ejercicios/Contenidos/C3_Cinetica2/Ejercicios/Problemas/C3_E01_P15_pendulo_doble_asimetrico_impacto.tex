@@ -23,15 +23,15 @@ Una mancuerna consta de dos partículas de masa $m$ conectadas por una varilla r
         \def\dist{1.5}    % distancia de m0 al impacto [u]
 
         % --- SOPORTE FIJO O ---
-        \fill[pattern=north east lines] (-0.5,0.1) rectangle (0.5,0.35);
+        \fill[soporte] (-0.5,0.1) rectangle (0.5,0.35);
         \draw[thick] (-0.5,0.1) -- (0.5,0.1);
-        \draw[thick, fill=gray!20] (-0.2,0.1) arc (0:-180:-0.2) -- cycle;
+        \draw[cuerpo] (-0.2,0.1) arc (0:-180:-0.2) -- cycle;
 
         % --- MANCUERNA ---
-        \draw[line width=4pt] (0,\xs) -- (0,-\xi);
-        \draw[line width=3pt, gray!40, line cap=round] (0,\xs) -- (0,-\xi);
-        \shadedraw[ball color=gray!30] (0,\xs) circle (0.2) node[font=\footnotesize] {$m$};
-        \shadedraw[ball color=gray!30] (0,-\xi) circle (0.2) node[font=\footnotesize] {$m$};
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (0,\xs) -- (0,-\xi);
+        \draw[barra, line width=0.84pt, double distance=1.3pt] (0,\xs) -- (0,-\xi);
+        \draw[masa] (0,\xs) circle (0.2) node[font=\footnotesize] {$m$};
+        \draw[masa] (0,-\xi) circle (0.2) node[font=\footnotesize] {$m$};
         \filldraw (0,0) circle (1.2pt) node[left, xshift=-6pt] {$O$};
 
         % --- COTAS ---
@@ -43,9 +43,9 @@ Una mancuerna consta de dos partículas de masa $m$ conectadas por una varilla r
         % --- PARTÍCULA INCIDENTE ---
         \coordinate (P) at (0,-\xi);
         \coordinate (Q) at ($(P)+({\dist*sin(\ang)},{-\dist*cos(\ang)})$);
-        \shadedraw[ball color=gray!50] (Q) circle (0.14);
+        \draw[masa] (Q) circle (0.14);
         \node[below right, font=\footnotesize] at (Q) {$m_0$};
-        \draw[->, thick, azul] ($(Q)+({-0.17*sin(\ang)},{0.17*cos(\ang)})$) -- ($(P)+({0.25*sin(\ang)},{-0.25*cos(\ang)})$)
+        \draw[flecha, azul] ($(Q)+({-0.17*sin(\ang)},{0.17*cos(\ang)})$) -- ($(P)+({0.25*sin(\ang)},{-0.25*cos(\ang)})$)
             node[midway, below left, xshift=2pt] {$\vec{v}_0$};
 
         % --- ÁNGULO THETA ---
@@ -54,7 +54,7 @@ Una mancuerna consta de dos partículas de masa $m$ conectadas por una varilla r
         \node at ($(Q)+({90+\ang/2}:0.95)$) {$\theta$};
 
         % --- GRAVEDAD ---
-        \draw[->, thick] (-1.3,1.0) -- (-1.3,0.0) node[midway, left] {$\mathbf{g}$};
+        \draw[flecha] (-1.3,1.0) -- (-1.3,0.0) node[midway, left] {$\mathbf{g}$};
     \end{tikzpicture}
     \caption{Mancuerna articulada en $O$ golpeada en su extremo inferior.}
     \label{fig:c3_e01_p15_pendulo_doble}

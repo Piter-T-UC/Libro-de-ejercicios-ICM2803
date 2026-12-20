@@ -21,21 +21,21 @@ Una partícula de masa $m$ está conectada a una cuerda inelástica de longitud 
         \def\L{3.2}       % largo de la cuerda l [u]
 
         % --- SOPORTE ---
-        \fill[pattern=north east lines] (-0.5,-0.25) rectangle (0.5,0);
+        \fill[soporte] (-0.5,-0.25) rectangle (0.5,0);
         \draw[thick] (-0.5,0) -- (0.5,0);
-        \draw[thick, fill=gray!30] (-0.3,0) arc (180:0:0.3) -- cycle;
+        \draw[cuerpo] (-0.3,0) arc (180:0:0.3) -- cycle;
         \filldraw (0,0.12) circle (1pt) node[below=6pt] {$O$};
 
         % --- CUERDA HOLGADA Y PARTÍCULA INICIAL ---
         \draw[thick, decorate, decoration={snake, amplitude=2pt, segment length=8pt}] (0,0.3) -- (0,{\lz-0.15});
-        \shadedraw[ball color=gray!20] (0,\lz) circle (0.15);
+        \draw[masa] (0,\lz) circle (0.15);
         \node[right=4pt] at (0.1,{\lz+0.25}) {$m$};
-        \draw[->, very thick, myred] (-1.1,\lz) -- (-0.2,\lz) node[midway, above] {$\hat{P}$};
+        \draw[flecha, myred] (-1.1,\lz) -- (-0.2,\lz) node[midway, above] {$\hat{P}$};
 
         % --- POSICIÓN AL TENSARSE ---
         \pgfmathsetmacro{\xf}{sqrt(\L*\L-\lz*\lz)}
         \draw[dashed] (0,0.12) -- (\xf,\lz) node[midway, below right] {$\ell$};
-        \shadedraw[ball color=gray!10] (\xf,\lz) circle (0.15);
+        \draw[masa] (\xf,\lz) circle (0.15);
 
         % --- COTA l0 ---
         \draw[<->] (-1.8,0.12) -- (-1.8,\lz) node[midway, left] {$\ell_0$};

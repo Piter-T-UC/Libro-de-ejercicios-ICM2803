@@ -38,8 +38,8 @@ donde $r_0$ es el radio inicial, $k$ es una constante positiva de amortiguamient
 
         % --- SISTEMAS DE COORDENADAS ---
         % Ejes de referencia
-        \draw[->, thick] (O) -- (3, 0) node[right, font=\small] {$x$};
-        \draw[->, thick] (O) -- (0, 3) node[above, font=\small] {$y$};
+        \draw[flecha] (O) -- (3, 0) node[right, font=\small] {$x$};
+        \draw[flecha] (O) -- (0, 3) node[above, font=\small] {$y$};
 
         % --- PUNTOS Y COORDENADAS ---
         % Punto inicial en la espiral (t=0)
@@ -60,11 +60,11 @@ donde $r_0$ es el radio inicial, $k$ es una constante positiva de amortiguamient
         % --- VECTORES Y FUERZAS ---
         % Vector de velocidad en el punto inicial
         % Velocidad radial (hacia adentro) + velocidad tangencial
-        \draw[->, thick, myred] (P0) -- ($(P0) + (-0.4, 0)$) node[below, font=\small, color=myred] {$\vec{v}_r$};
-        \draw[->, thick, orange] (P0) -- ($(P0) + (0, 0.5)$) node[above, font=\small, color=orange] {$\vec{v}_\theta$};
+        \draw[flecha, myred] (P0) -- ($(P0) + (-0.4, 0)$) node[below, font=\small, color=myred] {$\vec{v}_r$};
+        \draw[flecha, orange] (P0) -- ($(P0) + (0, 0.5)$) node[above, font=\small, color=orange] {$\vec{v}_\theta$};
 
         % Vector velocidad total (resultante)
-        \draw[->, thick, gris1] (P0) -- ($(P0) + (-0.4, 0.5)$) node[above right, font=\small, color=gris1] {$\vec{v}$};
+        \draw[flecha, gris1] (P0) -- ($(P0) + (-0.4, 0.5)$) node[above right, font=\small, color=gris1] {$\vec{v}$};
 
         % --- ANOTACIONES Y ETIQUETAS ---
         % Ángulo theta en un punto

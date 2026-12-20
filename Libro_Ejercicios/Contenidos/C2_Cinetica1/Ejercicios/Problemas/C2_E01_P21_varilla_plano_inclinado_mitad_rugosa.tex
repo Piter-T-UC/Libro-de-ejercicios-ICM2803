@@ -43,12 +43,12 @@ Resuelva usando trabajo y energía:
         \draw[very thick] (O) -- (A);
         \filldraw (O) circle (1.5pt) node[below right] {$O$};
         \filldraw (0,\R) circle (1.5pt) node[above right] {$B$};
-        \shadedraw[ball color=gray!30] (A) circle (4pt) node[above left] {$A$};
+        \draw[masa] (A) circle (4pt) node[above left] {$A$};
 
         % --- ÁNGULO THETA, VELOCIDAD Y PENDIENTE ---
         \draw[->] (0,0.8) arc (90:{90+\Ang}:0.8);
         \node at ({1.15*cos(90+\Ang/2)},{1.15*sin(90+\Ang/2)}) {$\theta$};
-        \draw[->, thick, azul] (0,\R) -- (-1.3,\R) node[midway, above] {$\vec{v}_0$};
+        \draw[flecha, azul] (0,\R) -- (-1.3,\R) node[midway, above] {$\vec{v}_0$};
         \draw[->] ({\W-0.4},0.4) -- ({\W-0.4},2.7) node[midway, above, sloped, font=\footnotesize] {pendiente arriba};
         \draw[dashed] (0,0)--(0,\R);
 
@@ -98,12 +98,12 @@ Lo primero, como en todo ejercicio, es definir los marcos de referencia.
     \draw (0,0) circle (0.35);
 
     % --- BASE FIJA (e_x hacia arriba, e_y hacia la izquierda) ---
-    \draw[azul, ultra thick, -{Latex}] (0,0) -- (0,\L)  node[right=2pt] {$\vec{e}_x$};
-    \draw[azul, ultra thick, -{Latex}] (0,0) -- (-\L,0) node[left=2pt]  {$\vec{e}_y$};
+    \draw[flecha, azul] (0,0) -- (0,\L)  node[right=2pt] {$\vec{e}_x$};
+    \draw[flecha, azul] (0,0) -- (-\L,0) node[left=2pt]  {$\vec{e}_y$};
 
     % --- BASE MÓVIL (e_r y e_theta) ---
-    \draw[myred, ultra thick, -{Latex}] (0,0) -- ({90+\th}:\L)  node[above right=1pt] {$\vec{e}_r$};
-    \draw[myred, ultra thick, -{Latex}] (0,0) -- ({180+\th}:\L) node[left=2pt] {$\vec{e}_\theta$};
+    \draw[flecha, myred] (0,0) -- ({90+\th}:\L)  node[above right=1pt] {$\vec{e}_r$};
+    \draw[flecha, myred] (0,0) -- ({180+\th}:\L) node[left=2pt] {$\vec{e}_\theta$};
 
     % --- PUNTO A Y ÁNGULO THETA ---
     \fill ({90+\th}:\R) circle (1.8pt) coordinate (P);
@@ -168,11 +168,11 @@ $$\marc{\vec{a}_A}{N}=\der{\marc{\vec{v}_A}{N}{}}{N}{}=\der{\left(R\dot\theta\ve
         \node[font=\footnotesize, gray] at ({\R+0.55},0.25) {rugoso abajo};
 
         % --- FUERZAS Y VELOCIDAD EN A ---
-        \draw[->, thick, myred] (A) -- ++(135:1.0) node[left] {$\vec{f}$};
-        \draw[->, thick, myred] (A) -- ++(270:1.1) node[below] {$mg\sin\phi$};
-        \draw[->, thick, myred] (A) -- ++(45:1.0) node[above left, xshift=-2pt] {$\vec{F}_v$};
-        \draw[->, thick, azul] (A) -- ++(315:1.2) node[right] {$\vec{v}$};
-        \shadedraw[ball color=gray!30] (A) circle (4pt);
+        \draw[flecha, myred] (A) -- ++(135:1.0) node[left] {$\vec{f}$};
+        \draw[flecha, myred] (A) -- ++(270:1.1) node[below] {$mg\sin\phi$};
+        \draw[flecha, myred] (A) -- ++(45:1.0) node[above left, xshift=-2pt] {$\vec{F}_v$};
+        \draw[flecha, azul] (A) -- ++(315:1.2) node[right] {$\vec{v}$};
+        \draw[masa] (A) circle (4pt);
         \node[below left] at (A) {$A$};
     \end{tikzpicture}
 \end{center}

@@ -29,22 +29,22 @@ Un disco circular de radio $R$ se une a un eje giratorio de longitud $L$, como s
         \coordinate (P) at ($ (O) + ({90-\thetaAng}:\R) $);
 
         % --- 1. Soporte en A ---
-        \fill[pattern=north east lines] (-0.3, -0.4) rectangle (0.3, -0.3);
+        \fill[soporte] (-0.3, -0.4) rectangle (0.3, -0.3);
         \draw[thick] (-0.3, -0.3) -- (0.3, -0.3);
         \draw[thin] (A) -- (-0.15, -0.3);
         \draw[thin] (A) -- (0.15, -0.3);
         
         % Articulación A (Gris oscuro)
-        \filldraw[fill=gray!80, draw=black] (A) circle (1.8pt) node[below left] {$A$};
-    \shadedraw[inner color=white, outer color=gray!40, draw=black, thick] (O) circle (\R);
+        \draw[cubo] (A) circle (1.8pt) node[below left] {$A$};
+    \draw[disco] (O) circle (\R);
         % --- 2. Eje Giratorio (Barra L) ---
         \begin{scope}
-            \shadedraw[inner color=white, outer color=gray!30, draw=black, rounded corners=2pt] 
+            \draw[bloque, rounded corners=2pt] 
                 (0, -\BarThickness) rectangle (\L+0.1, \BarThickness);
         \end{scope}
         
         % Velocidad angular Omega
-        \draw[->, thick] (1.2, 0.4) arc (60:300:0.2 and 0.4);
+        \draw[flecha] (1.2, 0.4) arc (60:300:0.2 and 0.4);
         \node[above] at (1.2, 0.4) {$\Omega$};
         
         % Cota de longitud L
@@ -62,7 +62,7 @@ Un disco circular de radio $R$ se une a un eje giratorio de longitud $L$, como s
         \node at ($ (O) + (70:0.75) $) {$\theta$};
 
         % Articulación O (Gris oscuro)
-        \filldraw[fill=gray!80, draw=black] (O) circle (1.2pt) node[above left, xshift=-2pt] {$O$};
+        \draw[cubo] (O) circle (1.2pt) node[above left, xshift=-2pt] {$O$};
         
         % Punto P
         \filldraw (P) circle (1.5pt) node[above right] {$P$};
@@ -95,22 +95,22 @@ Lo primero que hacemos es definir los marcos de referencia, con los cuales traba
         \coordinate (P) at ($ (O) + ({90-\thetaAng}:\R) $);
 
         % --- 1. Soporte en A ---
-        \fill[pattern=north east lines] (-0.3, -0.4) rectangle (0.3, -0.3);
+        \fill[soporte] (-0.3, -0.4) rectangle (0.3, -0.3);
         \draw[thick] (-0.3, -0.3) -- (0.3, -0.3);
         \draw[thin] (A) -- (-0.15, -0.3);
         \draw[thin] (A) -- (0.15, -0.3);
         
         % Articulación A (Gris oscuro)
-        \filldraw[fill=gray!80, draw=black] (A) circle (1.8pt) node[below left] {$A$};
-    \shadedraw[inner color=white, outer color=gray!40, draw=black, thick] (O) circle (\R);
+        \draw[cubo] (A) circle (1.8pt) node[below left] {$A$};
+    \draw[disco] (O) circle (\R);
         % --- 2. Eje Giratorio (Barra L) ---
         \begin{scope}
-            \shadedraw[inner color=white, outer color=gray!30, draw=black, rounded corners=2pt] 
+            \draw[bloque, rounded corners=2pt] 
                 (0, -\BarThickness) rectangle (\L+0.1, \BarThickness);
         \end{scope}
         
         % Velocidad angular Omega
-        \draw[->, thick] (1.2, 0.4) arc (60:300:0.2 and 0.4);
+        \draw[flecha] (1.2, 0.4) arc (60:300:0.2 and 0.4);
         \node[above] at (1.2, 0.4) {$\Omega$};
         
         % Cota de longitud L
@@ -128,21 +128,21 @@ Lo primero que hacemos es definir los marcos de referencia, con los cuales traba
         \node at ($ (O) + (70:0.75) $) {$\theta$};
 
         % Articulación O (Gris oscuro)
-        \filldraw[fill=gray!80, draw=black] (O) circle (1.2pt) node[above left, xshift=-2pt] {$O$};
+        \draw[cubo] (O) circle (1.2pt) node[above left, xshift=-2pt] {$O$};
         
         % Punto P
         \filldraw (P) circle (1.5pt) node[above right] {$P$};
 
         %aqui van los vectores
-        \draw[->, thick, red] (0,0)--++(0.5,0) node[below] {$\vec{E}_y$};
-        \draw[->, thick, red] (0,0)--++(0,0.5) node[above] {$\vec{E}_z$};
+        \draw[flecha, red] (0,0)--++(0.5,0) node[below] {$\vec{E}_y$};
+        \draw[flecha, red] (0,0)--++(0,0.5) node[above] {$\vec{E}_z$};
         
         %aqui van los vectores
-        \draw[->, thick, blue] (\L,0)--++(0.7,0) node[below] {$\vec{e}_x$};
-        \draw[->, thick, blue] (\L,0)--++(0,0.7) node[above] {$\vec{e}_y$};
+        \draw[flecha, blue] (\L,0)--++(0.7,0) node[below] {$\vec{e}_x$};
+        \draw[flecha, blue] (\L,0)--++(0,0.7) node[above] {$\vec{e}_y$};
         %aqui van los vectores
-        \draw[->, thick, green] (\L,0)--++(45:0.7) node[above] {$\vec{e}_r$};
-        \draw[->, thick, green] (\L,0)--++(-45:0.7) node[below] {$\vec{e}_\theta$};
+        \draw[flecha, green] (\L,0)--++(45:0.7) node[above] {$\vec{e}_r$};
+        \draw[flecha, green] (\L,0)--++(-45:0.7) node[below] {$\vec{e}_\theta$};
 
     \end{tikzpicture}
 \end{center}

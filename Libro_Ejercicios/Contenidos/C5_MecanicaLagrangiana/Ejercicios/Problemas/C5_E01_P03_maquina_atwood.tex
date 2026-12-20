@@ -24,30 +24,33 @@ Dos bloques de masas $m_1$ y $m_2$ están conectados por una cuerda ideal (inext
         \def\bh{0.48}     % Alto de bloque
 
         % --- SOPORTES Y ELEMENTOS FIJOS ---
-        \draw[pattern=north east lines, pattern color=gray!60] (-0.35,{\Rp+0.35}) rectangle (0.35,{\Rp+0.6});
-        \draw[thick] (-0.4,{\Rp+0.35}) -- (0.4,{\Rp+0.35});
-        \draw[thick] (0,{\Rp+0.35}) -- (0,\Rp);
+        \path[soporte] (-0.55,{\Rp+0.45}) rectangle (0.55,{\Rp+0.7});
+        \draw[suelo] (-0.55,{\Rp+0.45}) -- (0.55,{\Rp+0.45});
 
         % --- GEOMETRÍA PRINCIPAL ---
-        \draw[thick] (0,0) circle (\Rp);
-        \draw[thick] (-\Rp,0) arc (180:0:\Rp);
-        % Bloque m1 (izquierda)
-        \draw[thick] (-\Rp,0) -- (-\Rp,{\yL});
-        \draw[thick, fill=gray!20] (-\Rp-\bw,{\yL-\bh}) rectangle (-\Rp+\bw,{\yL});
-        \node at (-\Rp,{\yL-\bh/2}) {$m_1$};
-        % Bloque m2 (derecha)
-        \draw[thick] (\Rp,0) -- (\Rp,{\yR});
-        \draw[thick, fill=gray!20] (\Rp-\bw,{\yR-\bh}) rectangle (\Rp+\bw,{\yR});
-        \node at (\Rp,{\yR-\bh/2}) {$m_2$};
+        % Polea ideal: ranura, cuerda, horquilla, cubo y eje
+        \draw[disco] (0,0) circle (\Rp);
+        \draw[aro] (0,0) circle (0.88*\Rp);
+        \draw[cuerda] (-\Rp,{\yL+0.14}) -- (-\Rp,0) arc (180:0:\Rp) -- (\Rp,{\yR+0.14});
+        \draw[viga] (-0.12,{\Rp+0.45}) -- (0.12,{\Rp+0.45}) -- (0.06,0) -- (-0.06,0) -- cycle;
+        \draw[cubo] (0,0) circle (0.2*\Rp);
+        \draw[eje] (0,0) circle (0.055*\Rp);
+        % Ganchos y bloques
+        \draw[varilla, line width=0.9pt] (-\Rp,{\yL+0.07}) circle (0.07);
+        \draw[varilla, line width=0.9pt] (\Rp,{\yR+0.07}) circle (0.07);
+        \draw[bloque] (-\Rp-\bw,{\yL-\bh}) rectangle (-\Rp+\bw,{\yL});
+        \node[halo] at (-\Rp,{\yL-\bh/2}) {$m_1$};
+        \draw[bloque] (\Rp-\bw,{\yR-\bh}) rectangle (\Rp+\bw,{\yR});
+        \node[halo] at (\Rp,{\yR-\bh/2}) {$m_2$};
 
         % --- SISTEMAS DE COORDENADAS ---
         % x: descenso de m1, medido desde su cara superior
-        \draw[gray] (-\Rp-\bw-0.38,{\yL}) -- (-\Rp-\bw-0.06,{\yL});
-        \draw[->, thick, azul] (-\Rp-\bw-0.22,{\yL}) -- ++(0,-0.85);
-        \node[left, color=azul] at (-\Rp-\bw-0.22,{\yL-0.45}) {$x$};
+        \draw[ref] (-\Rp-\bw-0.4,{\yL}) -- (-\Rp-\bw-0.06,{\yL});
+        \draw[cotaflecha] (-\Rp-\bw-0.24,{\yL}) -- ++(0,-0.85);
+        \node[left] at (-\Rp-\bw-0.24,{\yL-0.45}) {$x$};
 
         % --- ANOTACIONES Y ETIQUETAS ---
-        \filldraw (0,0) circle (1pt) node[right=1pt] {$O$};
+        \node[halo, right=1pt] at (0.18,0.16) {$O$};
 
     \end{tikzpicture}
     \caption{Máquina de Atwood: dos masas conectadas por una cuerda inextensible sobre una polea ideal.}

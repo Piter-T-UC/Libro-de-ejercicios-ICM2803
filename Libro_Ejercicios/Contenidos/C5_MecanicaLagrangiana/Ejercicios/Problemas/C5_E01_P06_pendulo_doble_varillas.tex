@@ -27,7 +27,7 @@ descendente. Considere los momentos de inercia baricéntricos $I_i=\tfrac{1}{12}
     \begin{tikzpicture}[>=Latex, thick, scale=1.2]
 
         % --- SOPORTE FIJO SUPERIOR ---
-        \fill[gray!40] (-0.6,0) rectangle (0.6,0.15);
+        \draw[bloque] (-0.6,0) rectangle (0.6,0.15);
         \draw (-0.6,0) -- (0.6,0);
 
         % --- COORDENADAS PRINCIPALES ---
@@ -44,8 +44,8 @@ descendente. Considere los momentos de inercia baricéntricos $I_i=\tfrac{1}{12}
         \draw[dashed, gray] (A) -- ($(A) + (0,-2.2)$);
 
         % --- BARRAS DELGADAS (CUERPO RIGIDO) ---
-        \draw[line width=3.5pt, line cap=round, gris1!70!black] (O) -- (A);
-        \draw[line width=3.5pt, line cap=round, gris1!70!black] (A) -- (B);
+        \draw[barra, line width=0.98pt, double distance=1.5pt] (O) -- (A);
+        \draw[barra, line width=0.98pt, double distance=1.5pt] (A) -- (B);
 
         % --- ARTICULACIONES ---
         \fill[black] (O) circle (0.08) node[above left] {$O$};

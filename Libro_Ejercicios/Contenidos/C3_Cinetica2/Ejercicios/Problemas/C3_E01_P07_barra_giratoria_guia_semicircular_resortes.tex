@@ -36,16 +36,16 @@ Un alambre con forma de semicircunferencia de radio $R$ se encuentra fijo en el 
         
         % Soportes en los extremos
         \foreach \x in {-\R, \R} {
-            \fill[pattern=north east lines] (\x-0.2, -0.1) rectangle (\x+0.2, 0);
+            \fill[soporte] (\x-0.2, -0.1) rectangle (\x+0.2, 0);
             \draw[thick] (\x-0.2, 0) -- (\x+0.2, 0);
         }
 
         % --- 2. Resortes en la Guía (Arcos) ---
         % Resorte Izquierdo (desde 180 hasta P)
-        \draw[decorate, decoration={coil, aspect=0.4, segment length=3pt, amplitude=2.5pt}] 
+        \draw[decorate, decoration={coil, aspect=0.4, segment length=3pt, amplitude=2.5pt}, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
             (BaseL) arc (180:{90-\ang}:\R);
         % Resorte Derecho (desde 0 hasta P)
-        \draw[decorate, decoration={coil, aspect=0.4, segment length=3pt, amplitude=2.5pt}] 
+        \draw[decorate, decoration={coil, aspect=0.4, segment length=3pt, amplitude=2.5pt}, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
             (BaseR) arc (0:{90-\ang}:\R);
             
         % Línea guía del alambre (borde fino para definir la forma)
@@ -56,11 +56,11 @@ Un alambre con forma de semicircunferencia de radio $R$ se encuentra fijo en el 
         \draw[thick] (Q) -- (P);
 
         % Masa P (2m)
-        \shadedraw[ball color=gray!30] (P) circle (0.22) node[above right, xshift=5pt] {$P$};
+        \draw[masa] (P) circle (0.22) node[above right, xshift=5pt] {$P$};
         \node[font=\footnotesize] at (P) {$2m$};
 
         % Masa Q (m)
-        \shadedraw[ball color=gray!30] (Q) circle (0.18) node[below left, xshift =-5pt] {$Q$};
+        \draw[masa] (Q) circle (0.18) node[below left, xshift =-5pt] {$Q$};
         \node[font=\footnotesize] at (Q) {$m$};
 
         % --- 4. Cotas y Referencias ---
@@ -84,7 +84,7 @@ Un alambre con forma de semicircunferencia de radio $R$ se encuentra fijo en el 
             node[midway, below right] {$d$};
 
         % Gravedad
-        \draw[->, thick] (1.3, 1.0) -- (1.3, 0.1) node[midway, right] {$\vec{g}$};
+        \draw[flecha] (1.3, 1.0) -- (1.3, 0.1) node[midway, right] {$\vec{g}$};
 
     \end{tikzpicture}
     \caption{Sistema de barra rotatoria con masas en los extremos y resortes sobre guía semicircular.}

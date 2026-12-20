@@ -33,7 +33,7 @@ Una mancuerna está constituida por dos partículas $A$ y $B$, cada una de masa 
         \draw[thick] (O) circle (\R+0.2);
         \begin{scope}
             \clip (O) circle (\R+0.4);
-            \fill[pattern=north east lines, even odd rule] (O) circle (\R+0.2) circle (\R+0.4);
+            \fill[soporte, even odd rule] (O) circle (\R+0.2) circle (\R+0.4);
         \end{scope}
         \draw[thick] (O) circle (\R+0.2); % Redibujar borde
 
@@ -45,16 +45,16 @@ Una mancuerna está constituida por dos partículas $A$ y $B$, cada una de masa 
             \coordinate (C) at (0, -\distA);
 
             % Barra AB (Perpendicular a OC)
-            \draw[line width=4pt] (-\halfL, -\distA) -- (\halfL, -\distA);
-            \draw[line width=3pt, gray!40] (-\halfL, -\distA) -- (\halfL, -\distA);
+            \draw[barra, line width=1.1pt, double distance=1.8pt] (-\halfL, -\distA) -- (\halfL, -\distA);
+            \draw[barra, line width=0.84pt, double distance=1.3pt] (-\halfL, -\distA) -- (\halfL, -\distA);
             \draw[thick] (-\halfL, -\distA) -- (\halfL, -\distA);
 
             % Partículas
             \coordinate (A) at (-\halfL, -\distA);
             \coordinate (B) at (\halfL, -\distA);
 
-            \shadedraw[ball color=gray!30] (A) circle (0.2) node[right, xshift=5pt, yshift=5pt] {$A$};
-            \shadedraw[ball color=gray!30] (B) circle (0.2) node[right, xshift=5pt] {$B$};
+            \draw[masa] (A) circle (0.2) node[right, xshift=5pt, yshift=5pt] {$A$};
+            \draw[masa] (B) circle (0.2) node[right, xshift=5pt] {$B$};
             \node[font=\footnotesize] at (A) {$m$}; % Opcional
             \node[font=\footnotesize] at (B) {$m$};
 
@@ -78,7 +78,7 @@ Una mancuerna está constituida por dos partículas $A$ y $B$, cada una de masa 
         \filldraw (O) circle (1.5pt) node[above left] {$O$};
 
         % Gravedad
-        \draw[->, thick] (3.0, 0) -- (3.0, -1.0) node[midway, right] {$\mathbf{g}$};
+        \draw[flecha] (3.0, 0) -- (3.0, -1.0) node[midway, right] {$\mathbf{g}$};
 
     \end{tikzpicture}
     \caption{Sistema de mancuerna deslizante dentro de una pista circular vertical.}
@@ -112,7 +112,7 @@ El triángulo formado por el origen $O$ y las partículas $A$ y $B$ es isóscele
 
     % --- PUNTOS ---
     \foreach \P/\pos in {A/left, B/right}
-        \shadedraw[ball color=gray!30] (\P) circle (0.13) node[\pos=4pt, yshift=-3pt] {$\P$};
+        \draw[masa] (\P) circle (0.13) node[\pos=4pt, yshift=-3pt] {$\P$};
     \filldraw (O) circle (1.2pt) node[above] {$O$};
     \filldraw (C) circle (1.2pt) node[below] {$C$};
     \draw[|<->|] ($(A)+(0,-0.45)$) -- ($(C)+(0,-0.45)$) node[midway, below] {$l$};

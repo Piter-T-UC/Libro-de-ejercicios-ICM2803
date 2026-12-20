@@ -24,7 +24,7 @@ Una barra de longitud $\ell$ está articulada en uno de sus extremos a una argol
         % --- 1. Soportes del Anillo ---
         \foreach \s in {1, -1}{
             \begin{scope}[yshift=\s*\R cm]
-                \draw[pattern=north east lines, pattern color=gray!60] (-0.2, 0) rectangle (0.2, 0.15*\s);
+                \draw[soporte] (-0.2, 0) rectangle (0.2, 0.15*\s);
                 \draw[thick] (-0.3, 0.15*\s) -- (0.3, 0.15*\s);
                 \draw[thick] (0,0) -- (0, 0.15*\s);
             \end{scope}
@@ -32,24 +32,24 @@ Una barra de longitud $\ell$ está articulada en uno de sus extremos a una argol
         % --- 3. Soporte Superior A ---
         \begin{scope}[shift={(0, \R)}]
             % Pieza en T (móvil, unida al anillo)
-            \draw[fill=gray!50, thick] (-0.15, 0) rectangle (0.15, 0.3);
-            \draw[fill=gray!50, thick] (-0.4, 0.3) rectangle (0.4, 0.6);
+            \draw[bloque] (-0.15, 0) rectangle (0.15, 0.3);
+            \draw[bloque] (-0.4, 0.3) rectangle (0.4, 0.6);
             % Guía Fija (C negra)
-            \draw[fill=black] (-0.6, 0.2) rectangle (0.6, 0.7);
+            \draw[bloque] (-0.6, 0.2) rectangle (0.6, 0.7);
             \draw[fill=white, thick] (-0.42, 0.18) rectangle (0.42, 0.62);
             % Techo fijo (rayado)
-            \draw[thick, pattern=north east lines] (-0.7, 0.7) rectangle (0.7, 1.0);
+            \draw[soporte, thick] (-0.7, 0.7) rectangle (0.7, 1.0);
             \draw[thick] (-0.7, 0.7) -- (0.7, 0.7);
             \node[left] at (-0.6, 0.35) {$A$};
         \end{scope}
 
         % --- 4. Soporte Inferior B (Espejo de A) ---
         \begin{scope}[shift={(0, -\R)}, rotate=180]
-            \draw[fill=gray!50, thick] (-0.15, 0) rectangle (0.15, 0.3);
-            \draw[fill=gray!50, thick] (-0.4, 0.3) rectangle (0.4, 0.6);
-            \draw[fill=black] (-0.6, 0.2) rectangle (0.6, 0.7);
+            \draw[bloque] (-0.15, 0) rectangle (0.15, 0.3);
+            \draw[bloque] (-0.4, 0.3) rectangle (0.4, 0.6);
+            \draw[bloque] (-0.6, 0.2) rectangle (0.6, 0.7);
             \draw[fill=white, thick] (-0.42, 0.18) rectangle (0.42, 0.62);
-            \draw[thick, pattern=north east lines] (-0.7, 0.7) rectangle (0.7, 1.0);
+            \draw[soporte, thick] (-0.7, 0.7) rectangle (0.7, 1.0);
             \draw[thick] (-0.7, 0.7) -- (0.7, 0.7);
             \node[left] at (0.6, 0.35) {$B$};
         \end{scope}
@@ -66,8 +66,8 @@ Una barra de longitud $\ell$ está articulada en uno de sus extremos a una argol
         \coordinate (P) at ($(Q) + ({-90+\ThetaAng+\PhiAng}:\L)$);
 
         % Dibujo de la barra con grosor
-        \draw[line width=5pt, line cap=round, color=black] (Q) -- (P);
-        \draw[line width=4pt, line cap=round, color=gray!30] (Q) -- (P);
+        \draw[barra, line width=1.4pt, double distance=2.2pt, color=black] (Q) -- (P);
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (Q) -- (P);
         \node[above] at ($(Q)!0.5!(P)$) {$\ell$};
 
         % --- 4. Líneas de Referencia ---
@@ -124,15 +124,15 @@ Una barra de longitud $\ell$ está articulada en uno de sus extremos a una argol
   \draw[line width=1.2pt] (0,0) circle (2.5);
   
   % Soportes A y B
-  \draw[thick, fill=gray!30] (-0.4,2.5) rectangle (0.4,2.8);
-  \draw[thick, fill=black] (-0.5,2.8) rectangle (0.5,3.1);
+  \draw[bloque] (-0.4,2.5) rectangle (0.4,2.8);
+  \draw[bloque] (-0.5,2.8) rectangle (0.5,3.1);
   \draw[thick] (-0.3,-2.5) -- (-0.3,-2.8) -- (0.3,-2.8) -- (0.3,-2.5);
-  \draw[thick, fill=black] (-0.5,-2.8) rectangle (0.5,-3.1);
+  \draw[bloque] (-0.5,-2.8) rectangle (0.5,-3.1);
 
   % Eje de referencia vertical (e_x) y horizontal
   \draw[dashed] (0,2.2) -- (0,-2.2);
-  \draw[->, thick] (0,0) -- (0,-1.5) node[left] {$\vec{e}_x$};
-  \draw[->, thick] (0,0) -- (1.5,0) node[above] {$\vec{e}_y$};
+  \draw[flecha] (0,0) -- (0,-1.5) node[left] {$\vec{e}_x$};
+  \draw[flecha] (0,0) -- (1.5,0) node[above] {$\vec{e}_y$};
 
   % Angulo theta y radio R hacia Q
   \def\angtheta{40} % respecto al eje vertical hacia abajo
@@ -146,16 +146,16 @@ Una barra de longitud $\ell$ está articulada en uno de sus extremos a una argol
   % Coordenadas del punto Q
   \coordinate (Q) at ({2.5*sin(\angtheta)},{-2.5*cos(\angtheta)});
   \filldraw (Q) circle (2.5pt) node[below left] {$Q$};
-  \draw[->, thick] (0,0) -- (Q) node[midway, above right] {$\vec{r}_Q$};
+  \draw[flecha] (0,0) -- (Q) node[midway, above right] {$\vec{r}_Q$};
 
   % Base de A en O/Q
-  \draw[->, line width=1pt, blue] (Q) -- ++({0.8*sin(\angtheta)},{-0.8*cos(\angtheta)}) node[below] {$\vec{e}_r$};
-  \draw[->, line width=1pt, blue] (Q) -- ++({0.8*cos(\angtheta)},{0.8*sin(\angtheta)}) node[above right] {$\vec{e}_\theta$};
+  \draw[flecha, blue] (Q) -- ++({0.8*sin(\angtheta)},{-0.8*cos(\angtheta)}) node[below] {$\vec{e}_r$};
+  \draw[flecha, blue] (Q) -- ++({0.8*cos(\angtheta)},{0.8*sin(\angtheta)}) node[above right] {$\vec{e}_\theta$};
 
   % Barra QP
   \def\angphi{25}
   \coordinate (P) at ($(Q) + ({2.2*sin(\angtheta+\angphi)},{-2.2*cos(\angtheta+\angphi)})$);
-  \draw[line width=2.5pt, gray!80!black] (Q) -- (P);
+  \draw[barra, line width=0.7pt, double distance=1.1pt] (Q) -- (P);
   \filldraw (P) circle (2pt) node[right] {$P$};
 
   % Angulo phi
@@ -164,7 +164,7 @@ Una barra de longitud $\ell$ está articulada en uno de sus extremos a una argol
   \node at ($(Q)+({-90+\angtheta+0.5*\angphi}:1.3)$) {$\phi$};
 
   % Base de B en Q
-  \draw[->, line width=1pt, red!80!black] (Q) -- ++({1.0*sin(\angtheta+\angphi)},{-1.0*cos(\angtheta+\angphi)}) node[above] {$\vec{e}_\rho$};
+  \draw[flecha, red!80!black] (Q) -- ++({1.0*sin(\angtheta+\angphi)},{-1.0*cos(\angtheta+\angphi)}) node[above] {$\vec{e}_\rho$};
 \end{tikzpicture}
 \end{center}
 

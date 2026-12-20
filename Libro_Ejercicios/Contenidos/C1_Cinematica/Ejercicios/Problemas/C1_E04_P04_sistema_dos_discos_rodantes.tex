@@ -25,18 +25,18 @@ Un disco circular de radio $R$ rueda sin resbalar a lo largo de una superficie h
         % Línea base
         \draw[thick] (-3, 0) -- (4, 0);
         % Patrón de sombreado para indicar superficie fija
-        \fill[pattern=north east lines, pattern color=gray!50] (-3, -0.3) rectangle (4, 0);
+        \fill[soporte] (-3, -0.3) rectangle (4, 0);
 
         % --- 2. Disco Inferior (Centro O) ---
         \coordinate (O) at (0, \Rbig);
         % Sombreado radial para efecto 3D
-        \shadedraw[inner color=white, outer color=gray!40, thick] (O) circle (\Rbig);
+        \draw[disco] (O) circle (\Rbig);
         \filldraw (O) circle (1.5pt) node[left, xshift=-2pt] {$O$};
 
         % --- 3. Disco Superior (Centro C) ---
         % Calculamos la posición de C basándonos en el ángulo ThetaPos
         \coordinate (C) at ($(O) + ({90-\ThetaPos}:{\Rbig+\Rsmall})$);
-        \shadedraw[inner color=white, outer color=gray!40, thick] (C) circle (\Rsmall);
+        \draw[disco] (C) circle (\Rsmall);
         \filldraw (C) circle (1.5pt) node[above, yshift=2pt] {$C$};
 
         % --- 4. Punto de Contacto P ---
@@ -56,7 +56,7 @@ Un disco circular de radio $R$ rueda sin resbalar a lo largo de una superficie h
 
         % --- 6. Ángulos ---
         % Ángulo Theta (posición de C respecto a la vertical)
-        \draw[->, thick] ($(O)+(0, 1.5)$) arc (90:{90-\ThetaPos}:1.5);
+        \draw[flecha] ($(O)+(0, 1.5)$) arc (90:{90-\ThetaPos}:1.5);
         \node at ($(O)+({90-0.5*\ThetaPos}:1.7)$) {$\phi$};
 
         % Ángulo Phi (interno en el disco superior)

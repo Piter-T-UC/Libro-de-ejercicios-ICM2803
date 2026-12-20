@@ -22,12 +22,12 @@ Dos varillas rígidas de longitudes $l_1$ y $l_2$ están articuladas en serie co
         \def\angPhi{45}      % Ángulo phi
 
         % --- 2. Gravedad ---
-        \draw[->, thick] (4, 1) -- (4, 0) node[midway, right] {$\mathbf{g}$};
+        \draw[flecha] (4, 1) -- (4, 0) node[midway, right] {$\mathbf{g}$};
 
         % --- 3. Soporte fijo en O ---
-        \fill[pattern=north east lines] (-0.5, -0.4) rectangle (0.5, -0.6);
+        \fill[soporte] (-0.5, -0.4) rectangle (0.5, -0.6);
         \draw[thick] (-0.5, -0.4) -- (0.5, -0.4);
-        \draw[thick, fill=gray!20] (-0.3, -0.4) -- (0, 0) -- (0.3, -0.4) -- cycle;
+        \draw[cuerpo] (-0.3, -0.4) -- (0, 0) -- (0.3, -0.4) -- cycle;
 
         % Eje horizontal de referencia en O
         \draw[dashed, gray, thick] (0,0) -- (2.5,0);
@@ -35,7 +35,7 @@ Dos varillas rígidas de longitudes $l_1$ y $l_2$ están articuladas en serie co
         % --- 4. Eslabón 1 (Varilla l1) ---
         \begin{scope}[rotate=\angTheta]
             % Varilla 1: Degradado y borde por fuera
-            \shadedraw[top color=gray!50, middle color=white, bottom color=gray!90] 
+            \draw[cuerpo] 
                 (0, 0.08) arc (90:270:0.08) -- (\Lone, -0.08) arc (-90:90:0.08) -- cycle;
             \draw[thick] 
                 (0, 0.08) arc (90:270:0.08) -- (\Lone, -0.08) arc (-90:90:0.08) -- cycle;
@@ -51,13 +51,13 @@ Dos varillas rígidas de longitudes $l_1$ y $l_2$ están articuladas en serie co
         \end{scope}
 
         % Ángulo theta
-        \draw[->, thick] (1.3, 0) arc (0:\angTheta:1.3);
+        \draw[flecha] (1.3, 0) arc (0:\angTheta:1.3);
         \node at (\angTheta/2:1.55) {$\theta$};
 
         % --- 5. Eslabón 2 (Varilla l2) ---
         \begin{scope}[shift={(A)}, rotate={\angTheta + \angPhi}]
             % Varilla 2: Degradado y borde por fuera
-            \shadedraw[top color=gray!50, middle color=white, bottom color=gray!50] 
+            \draw[cuerpo] 
                 (0, 0.07) arc (90:270:0.07) -- (\Ltwo, -0.07) arc (-90:90:0.07) -- cycle;
             \draw[thick] 
                 (0, 0.07) arc (90:270:0.07) -- (\Ltwo, -0.07) arc (-90:90:0.07) -- cycle;
@@ -71,7 +71,7 @@ Dos varillas rígidas de longitudes $l_1$ y $l_2$ están articuladas en serie co
 
         % Ángulo phi (dibujado desde A)
         \begin{scope}[shift={(A)}]
-            \draw[->, thick] (\angTheta:1.2) arc (\angTheta:\angTheta+\angPhi:1.2);
+            \draw[flecha] (\angTheta:1.2) arc (\angTheta:\angTheta+\angPhi:1.2);
             \node at ({\angTheta+\angPhi/2}:1.45) {$\phi$};
         \end{scope}
 
@@ -79,15 +79,15 @@ Dos varillas rígidas de longitudes $l_1$ y $l_2$ están articuladas en serie co
         
         % Unión en O (Mejorada)
         \filldraw[fill=white, draw=black, thick] (0,0) circle (0.12) node[left, xshift=-6pt] {$O$};
-        \filldraw[fill=gray!50, draw=black, thin] (0,0) circle (0.04);
+        \draw[disco] (0,0) circle (0.04);
 
         % Unión en A (Mejorada)
         \filldraw[fill=white, draw=black, thick] (A) circle (0.12) node[below right, yshift=-4pt] {$A$};
-        \filldraw[fill=gray!50, draw=black, thin] (A) circle (0.04);
+        \draw[disco] (A) circle (0.04);
 
         % Partícula P (Masa m)
-        \filldraw[fill=black, draw=black, thick] (P) circle (0.04) node[below right, yshift=-4pt] {$P$};
-        %\shadedraw[ball color=gray!30, draw=black, thick] (P) circle (0.15) node[above right, xshift=2pt] {$P$};
+        \draw[disco] (P) circle (0.04) node[below right, yshift=-4pt] {$P$};
+        %\draw[masa] (P) circle (0.15) node[above right, xshift=2pt] {$P$};
     
 
     \end{tikzpicture}
@@ -123,13 +123,13 @@ Para poder definir los marcos de referencia tenemos que pensar y analizar los di
 
         % --- 1. Suelo y Soporte en O ---
         \draw[thick] (-0.5,-0.4) -- (0.5,-0.4);
-        \fill[pattern=north east lines] (-0.5,-0.5) rectangle (0.5,-0.4);
+        \fill[soporte] (-0.5,-0.5) rectangle (0.5,-0.4);
         \draw[thin] (O) -- (-0.2,-0.4);
         \draw[thin] (O) -- (0.2,-0.4);
         \draw[<->, black,thick] (1,0) node[below right] {$\vec{E}_x$} -- (0,0) -- (0,1) node[above] {$\vec{E}_y$};
         % --- 2. Barra 1 (OA) ---
         \begin{scope}[rotate=\ThetaAng]
-            \shadedraw[top color=gray!10, bottom color=gray!40, draw=black, rounded corners=2.5pt] 
+            \draw[bloque, rounded corners=2.5pt] 
                 (-2.5pt,-\BarThickness) rectangle ({\Lone + 0.1},\BarThickness);
                 \draw[<->, blue,thick] (1,0) node[below right] {$\vec{e}_x$} -- (0,0) -- (0,1) node[above] {$\vec{e}_y$};
         \end{scope}
@@ -138,7 +138,7 @@ Para poder definir los marcos de referencia tenemos que pensar y analizar los di
         
         % --- 3. Barra 2 (AP) ---
         \begin{scope}[shift={(A)}, rotate={\ThetaAng + \PhiAng}]
-            \shadedraw[top color=gray!10, bottom color=gray!40, draw=black, rounded corners=2.5pt] 
+            \draw[bloque, rounded corners=2.5pt] 
                 (-0.1,-\BarThickness) rectangle (\Ltwo+0.1,\BarThickness);
                 \draw[<->, red,thick] (1,0) node[below left] {$\vec{u}_r$} -- (0,0) -- (0,1) node[below] {$\vec{u}_\phi$};
         \end{scope}
@@ -146,13 +146,13 @@ Para poder definir los marcos de referencia tenemos que pensar y analizar los di
         \node[above, yshift=3pt] at ($(A)!0.5!(P)$) {$l_2$};
 
         % --- 4. Articulaciones (Gris oscuro) ---
-        \filldraw[fill=gray!80, draw=black] (O) circle (1.75pt);
+        \draw[cubo] (O) circle (1.75pt);
         \node[left, xshift=-4pt] at (O) {$O$};
         \filldraw[fill=white, draw=black] (3,0) circle (4pt);
-        \filldraw[fill=black, draw=black] (3,0) circle (0.75pt);
+        \draw[cubo] (3,0) circle (0.75pt);
         \node[right, xshift=4pt] at (3,0) {$\vec{E}_z=\vec{e}_z=\vec{u}_z$};
 
-        \filldraw[fill=gray!80, draw=black] (A) circle (1.75pt);
+        \draw[cubo] (A) circle (1.75pt);
         \node[right, xshift=4pt, yshift=-2pt] at (A) {$A$};
 
         \filldraw (P) circle (1.2pt) node[above left] {$P$};
@@ -201,13 +201,13 @@ Estos vectores se leen de la siguiente manera, $\velang{N}{A}$ corresponde a la 
 
         % --- 1. Suelo y Soporte en O ---
         \draw[thick] (-0.5,-0.4) -- (0.5,-0.4);
-        \fill[pattern=north east lines] (-0.5,-0.5) rectangle (0.5,-0.4);
+        \fill[soporte] (-0.5,-0.5) rectangle (0.5,-0.4);
         \draw[thin] (O) -- (-0.2,-0.4);
         \draw[thin] (O) -- (0.2,-0.4);
         \draw[<->, black,thick] (1,0) node[below right] {$\vec{E}_x$} -- (0,0) -- (0,1) node[above] {$\vec{E}_y$};
         % --- 2. Barra 1 (OA) ---
         \begin{scope}[rotate=\ThetaAng]
-            \shadedraw[top color=gray!10, bottom color=gray!40, draw=black, rounded corners=2.5pt] 
+            \draw[bloque, rounded corners=2.5pt] 
                 (-2.5pt,-\BarThickness) rectangle ({\Lone + 0.1},\BarThickness);
                 \draw[<->, blue,thick] (1,0) node[below right] {$\vec{e}_x$} -- (0,0) -- (0,1) node[above] {$\vec{e}_y$};
         \end{scope}
@@ -216,7 +216,7 @@ Estos vectores se leen de la siguiente manera, $\velang{N}{A}$ corresponde a la 
         
         % --- 3. Barra 2 (AP) ---
         \begin{scope}[shift={(A)}, rotate={\ThetaAng + \PhiAng}]
-            \shadedraw[top color=gray!10, bottom color=gray!40, draw=black, rounded corners=2.5pt] 
+            \draw[bloque, rounded corners=2.5pt] 
                 (-0.1,-\BarThickness) rectangle (\Ltwo+0.1,\BarThickness);
                 \draw[<->, red,thick] (1,0) node[below left] {$\vec{u}_r$} -- (0,0) -- (0,1) node[below] {$\vec{u}_\phi$};
         \end{scope}
@@ -224,13 +224,13 @@ Estos vectores se leen de la siguiente manera, $\velang{N}{A}$ corresponde a la 
         \node[above, yshift=3pt] at ($(A)!0.5!(P)$) {$l_2$};
 
         % --- 4. Articulaciones (Gris oscuro) ---
-        \filldraw[fill=gray!80, draw=black] (O) circle (1.75pt);
+        \draw[cubo] (O) circle (1.75pt);
         \node[left, xshift=-4pt] at (O) {$O$};
         \filldraw[fill=white, draw=black] (3,0) circle (4pt);
-        \filldraw[fill=black, draw=black] (3,0) circle (0.75pt);
+        \draw[cubo] (3,0) circle (0.75pt);
         \node[right, xshift=4pt] at (3,0) {$\vec{E}_z=\vec{e}_z=\vec{u}_z$};
 
-        \filldraw[fill=gray!80, draw=black] (A) circle (1.75pt);
+        \draw[cubo] (A) circle (1.75pt);
         \node[right, xshift=4pt, yshift=-2pt] at (A) {$A$};
 
         \filldraw (P) circle (1.2pt) node[above left] {$P$};

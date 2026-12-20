@@ -31,12 +31,12 @@ $\mathbf{g}$ dirigida hacia abajo.
         \def\r{0.8}      % Radio de la masa pequeña m
 
         % --- SUELO ---
-        \fill[pattern=north east lines] (-4.5, -0.2) rectangle (5.5, 0);
+        \fill[soporte] (-4.5, -0.2) rectangle (5.5, 0);
         \draw[thick] (-4.5, 0) -- (5.5, 0);
 
         % --- BLOQUE M ---
         \coordinate (O) at (0, \R);
-        \shade[left color=gray!40, right color=gray!10, middle color=gray!30]
+        \draw[cuerpo]
             (-4, 0) -- (4, 0) -- (4, \R) -- (\R, \R) arc (0:-180:\R) -- (-4, \R) -- cycle;
         \draw[thick] (-4, 0) -- (4, 0) -- (4, \R) -- (\R, \R) arc (0:-180:\R) -- (-4, \R) -- cycle;
         \node at (-3.5, 0.4) {$M$};
@@ -49,7 +49,7 @@ $\mathbf{g}$ dirigida hacia abajo.
         % --- MASA m ---
         \path (O) ++(-50:{\R-\r}) coordinate (P);
         \path (O) ++(-50:\R) coordinate (Q);
-        \shade[top color=gray!10, bottom color=gray!40] (P) circle (\r);
+        \draw[disco] (P) circle (\r);
         \draw[thick] (P) circle (\r);
         \fill (P) circle (1pt) node[left=2pt] {$P$};
         \node at ([xshift=-12pt, yshift=-12pt]P) {$m$};
@@ -65,7 +65,7 @@ $\mathbf{g}$ dirigida hacia abajo.
         \draw[->] (P) ++(130:0.5) arc (130:20:0.5) node[midway, below] {$\phi$};
 
         % --- GRAVEDAD ---
-        \draw[->, thick] (-4.5, \R-0.5) -- (-4.5, \R-1.5) node[midway, left] {$\mathbf{g}$};
+        \draw[flecha] (-4.5, \R-0.5) -- (-4.5, \R-1.5) node[midway, left] {$\mathbf{g}$};
 
         % --- TRASLACION x ---
         \draw[|->] (0.5, -0.6) -- (1.5, -0.6) node[below] {$x$};
@@ -221,14 +221,14 @@ Fuerzas sobre $m$: peso, normal $-N\vec{e}_r$ (hacia $O$) y roce $F\vec{e}_\thet
 \begin{tikzpicture}[>=Latex, scale=1.1]
   \def\r{1}
   \coordinate (P) at (0,0);
-  \draw[thick, fill=gray!15] (P) circle (\r);
+  \draw[disco] (P) circle (\r);
   \fill (P) circle (1.2pt) node[left] {$P$};
   \coordinate (Q) at (-50:\r);
   \fill (Q) circle (1.2pt) node[left=2pt] {$Q$};
   \draw[gray, dashed] (Q) -- ++(130:2.6) node[above, black] {hacia $O$};
-  \draw[->, thick, myred] (Q) ++(-50:1.1) -- (Q) node[pos=0, right] {$N$};
-  \draw[->, thick, myred] (Q) -- ++(40:1) node[right] {$F$};
-  \draw[->, thick, myred] (P) -- ++(0,-1.5) node[below] {$mg$};
+  \draw[flecha, myred] (Q) ++(-50:1.1) -- (Q) node[pos=0, right] {$N$};
+  \draw[flecha, myred] (Q) -- ++(40:1) node[right] {$F$};
+  \draw[flecha, myred] (P) -- ++(0,-1.5) node[below] {$mg$};
   \draw[->, azul] (P) -- ++(-50:0.6) node[left=1pt, pos=1.1] {$\vec{e}_r$};
   \draw[->, azul] (P) -- ++(40:0.6) node[above] {$\vec{e}_\theta$};
 \end{tikzpicture}

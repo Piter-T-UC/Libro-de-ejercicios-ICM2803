@@ -19,14 +19,14 @@ Sabiendo que la posición del collarín está descrita por las variables $r$ y $
     \begin{tikzpicture}[>=Latex, scale=1.5]
         \def\ang{35} \def\rPos{3.0}
         \coordinate (O) at (0,0);
-        \fill[pattern=north east lines] (-0.5,-0.5) rectangle (0.5,-0.4);
+        \fill[soporte] (-0.5,-0.5) rectangle (0.5,-0.4);
         \draw[thick] (-0.5,-0.4) -- (0.5,-0.4);
         \draw (O) -- (-0.25,-0.4);
         \draw (O) -- (0.25,-0.4);
         \filldraw[fill=white] (O) circle (3pt) node[above left] {$O$};
         \coordinate (End) at (\ang:4.5);
-        \draw[line width=7pt, color=black,cap=round] (O) -- (End);
-        \draw[line width=6pt, color=gray!20,cap=round] (O) -- (End);
+        \draw[barra, line width=2pt, double distance=3.1pt, color=black, cap=round] (O) -- (End);
+        \draw[barra, line width=1.7pt, double distance=2.6pt, cap=round] (O) -- (End);
         \draw[thick] (O) -- (End);
         
         % COLLARÍN CON DEGRADADO CORREGIDO
@@ -47,7 +47,7 @@ Sabiendo que la posición del collarín está descrita por las variables $r$ y $
         \draw[dashed] (O) -- (2,0);
         \draw[->] (1,0) arc (0:\ang:1) node[midway, right, xshift=2pt] {$\theta$};
         \draw[|->] ($(O)+(90+\ang:0.4)$) -- ($(P)+(90+\ang:0.4)$) node[midway, above left] {$r$};
-        \filldraw[fill=black] (O) circle (1pt);
+        \draw[cubo] (O) circle (1pt);
     \end{tikzpicture}
     \caption{Collarín deslizando sobre un brazo rotatorio.}
     \label{fig:collarin_brazo}
@@ -71,14 +71,14 @@ Sabiendo que la posición del collarín está descrita por las variables $r$ y $
 \begin{tikzpicture}[scale=1.2, >=stealth]
    \def\ang{35} \def\rPos{3.0}
         \coordinate (O) at (0,0);
-        \fill[pattern=north east lines] (-0.5,-0.5) rectangle (0.5,-0.4);
+        \fill[soporte] (-0.5,-0.5) rectangle (0.5,-0.4);
         \draw[thick] (-0.5,-0.4) -- (0.5,-0.4);
         \draw (O) -- (-0.25,-0.4);
         \draw (O) -- (0.25,-0.4);
         \filldraw[fill=white] (O) circle (3pt) node[above left] {$O$};
         \coordinate (End) at (\ang:4.5);
-        \draw[line width=7pt, color=black,cap=round] (O) -- (End);
-        \draw[line width=6pt, color=gray!20,cap=round] (O) -- (End);
+        \draw[barra, line width=2pt, double distance=3.1pt, color=black, cap=round] (O) -- (End);
+        \draw[barra, line width=1.7pt, double distance=2.6pt, cap=round] (O) -- (End);
         \draw[thick] (O) -- (End);
         
         % COLLARÍN CON DEGRADADO CORREGIDO
@@ -99,16 +99,16 @@ Sabiendo que la posición del collarín está descrita por las variables $r$ y $
         \draw[dashed] (O) -- (2,0);
         \draw[->] (1,0) arc (0:\ang:1) node[midway, right, xshift=2pt] {$\theta$};
         \draw[|->] ($(O)+(90+\ang:0.4)$) -- ($(P)+(90+\ang:0.4)$) node[midway, above left] {$r$};
-        \filldraw[fill=black] (O) circle (1pt);
+        \draw[cubo] (O) circle (1pt);
 
   % Marco Inercial F (Morado)
-  \draw[->, line width=1.2pt, violet] (0,0) -- (2.5,0) node[right] {$\vec{E}_x$};
-  \draw[->, line width=1.2pt, violet] (0,0) -- (0,2.5) node[above] {$\vec{E}_y$};
+  \draw[flecha, violet] (0,0) -- (2.5,0) node[right] {$\vec{E}_x$};
+  \draw[flecha, violet] (0,0) -- (0,2.5) node[above] {$\vec{E}_y$};
   \node[violet] at (-0.25,0.15) {$\vec{E}_z$};
 
   % Vector unitario e_theta (Verde)
-  \draw[->, line width=1.2pt, green!60!black] (0,0) -- ({2.0*cos(\ang)},{2.0*sin(\ang)}) node[above left] {$\vec{e}_r$};
-  \draw[->, line width=1.2pt, green!60!black] (0,0) -- ({2.0*cos(\ang+90)},{2.0*sin(\ang+90)}) node[above left] {$\vec{e}_\theta$};
+  \draw[flecha, green!60!black] (0,0) -- ({2.0*cos(\ang)},{2.0*sin(\ang)}) node[above left] {$\vec{e}_r$};
+  \draw[flecha, green!60!black] (0,0) -- ({2.0*cos(\ang+90)},{2.0*sin(\ang+90)}) node[above left] {$\vec{e}_\theta$};
   \node[green!60!black] at (-0.35,-0.1) {$\vec{e}_z$};
 \end{tikzpicture}
 \end{minipage}

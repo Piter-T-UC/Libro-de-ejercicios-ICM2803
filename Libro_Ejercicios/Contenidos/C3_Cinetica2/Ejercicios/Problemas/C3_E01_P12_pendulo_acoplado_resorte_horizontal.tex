@@ -24,20 +24,20 @@ Se considera un sistema compuesto por un carro de masa $M$ que se desplaza sin f
         \def\hCar{0.6}     % Alto del carro
 
         % --- 1. ENTORNO (Suelo y Pared) ---
-        \fill[pattern=north east lines] (-1.5, -0.2) rectangle (4, 0);
+        \fill[soporte] (-1.5, -0.2) rectangle (4, 0);
         \draw[thick] (-1.5, 0) -- (4, 0);
-        \fill[pattern=north east lines] (-1.7, 0) rectangle (-1.5, 1.5);
+        \fill[soporte] (-1.7, 0) rectangle (-1.5, 1.5);
         \draw[thick] (-1.5, 0) -- (-1.5, 1.5);
 
         % --- 2. RESORTE ---
-        \draw[decoration={aspect=0.3, segment length=4pt, amplitude=3pt, coil}, decorate] 
+        \draw[decoration={aspect=0.3, segment length=4pt, amplitude=3pt, coil}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
             (-1.5, \hCar/2) -- (\xCar-\wCar/2, \hCar/2);
         \node[above] at ({(-1.5 + \xCar-\wCar/2)/2}, \hCar/2 + 0.1) {$k$};
 
         % --- 3. CARRO (Masa M) ---
-        \draw[fill=gray!10, thick] (\xCar-\wCar/2, 0.1) rectangle (\xCar+\wCar/2, \hCar+0.1);
-        \draw[fill=black] (\xCar-0.3, 0.1) circle (0.1);
-        \draw[fill=black] (\xCar+0.3, 0.1) circle (0.1);
+        \draw[bloque] (\xCar-\wCar/2, 0.1) rectangle (\xCar+\wCar/2, \hCar+0.1);
+        \draw[disco] (\xCar-0.3, 0.1) circle (0.1);
+        \draw[disco] (\xCar+0.3, 0.1) circle (0.1);
         \node[left] at (\xCar, \hCar/2+0.1) {$M$};
         \coordinate (O) at (\xCar, \hCar/2+0.1);
         \filldraw (O) circle (1.5pt) node[above right] {$O$};
@@ -45,9 +45,9 @@ Se considera un sistema compuesto por un carro de masa $M$ que se desplaza sin f
         % --- 4. PÉNDULO (Masa m) ---
         \begin{scope}[shift={(O)}, rotate=\ang]
             \draw[ultra thick] (0,0) -- (0, -\L);
-            \draw[line width=2.5pt,line cap= round] (0,0) -- (0, -\L);
+            \draw[barra, line width=0.7pt, double distance=1.1pt, line cap= round] (0,0) -- (0, -\L);
             \draw[line width=1.5pt, gray,line cap= round] (0,0) -- (0, -\L);
-            \shadedraw[ball color=gray!30] (0, -\L) circle (0.25) node[] {$m$};
+            \draw[masa] (0, -\L) circle (0.25) node[] {$m$};
             \node[right] at (0,-\L/2) {$L$};
         \end{scope}
 
@@ -63,7 +63,7 @@ Se considera un sistema compuesto por un carro de masa $M$ que se desplaza sin f
         \draw[|->, thick] (0, 1.0) -- (\xCar, 1.0) node[midway, above] {$x(t)$};
 
         % Vector Gravedad
-        \draw[->, thick] (3.5, 1.5) -- (3.5, 0.8) node[below] {$\mathbf{g}$};
+        \draw[flecha] (3.5, 1.5) -- (3.5, 0.8) node[below] {$\mathbf{g}$};
 
     \end{tikzpicture}
     \caption{Diagrama de un péndulo de masa $m$ acoplado a un soporte móvil de masa $M$ con restricción elástica.}

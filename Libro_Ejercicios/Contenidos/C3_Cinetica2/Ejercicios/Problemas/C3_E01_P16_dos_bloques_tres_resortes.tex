@@ -19,15 +19,15 @@ Un sistema consta de dos bloques de masa $m_1$ y $m_2$ conectados a tres resorte
         \def\L{7.9}      % separación entre paredes [u]
 
         % --- SOPORTES Y SUELO ---
-        \fill[pattern=north east lines] (-0.3,-0.2) rectangle (0,1.4);
-        \fill[pattern=north east lines] (\L,-0.2) rectangle (\L+0.3,1.4);
-        \fill[pattern=north east lines] (-0.3,-0.2) rectangle (\L+0.3,0);
+        \fill[soporte] (-0.3,-0.2) rectangle (0,1.4);
+        \fill[soporte] (\L,-0.2) rectangle (\L+0.3,1.4);
+        \fill[soporte] (-0.3,-0.2) rectangle (\L+0.3,0);
         \draw[thick] (0,1.4) -- (0,0) -- (\L,0) -- (\L,1.4);
 
         % --- BLOQUES ---
-        \draw[thick, fill=gray!20] (\xa,0) rectangle (\xa+\W,\W);
+        \draw[bloque] (\xa,0) rectangle (\xa+\W,\W);
         \node at (\xa+\W/2,\W/2) {$m_1$};
-        \draw[thick, fill=gray!20] (\xb,0) rectangle (\xb+\W,\W);
+        \draw[bloque] (\xb,0) rectangle (\xb+\W,\W);
         \node at (\xb+\W/2,\W/2) {$m_2$};
 
         % --- RESORTES ---
@@ -39,8 +39,8 @@ Un sistema consta de dos bloques de masa $m_1$ y $m_2$ conectados a tres resorte
         \node[above] at ({(\xb+\W+\L)/2},\W/2+0.2) {$k_3$};
 
         % --- COORDENADAS ---
-        \draw[->, thick] (\xa+\W/2,1.8) -- ++(0.9,0) node[midway, above] {$x_1$};
-        \draw[->, thick] (\xb+\W/2,1.8) -- ++(0.9,0) node[midway, above] {$x_2$};
+        \draw[flecha] (\xa+\W/2,1.8) -- ++(0.9,0) node[midway, above] {$x_1$};
+        \draw[flecha] (\xb+\W/2,1.8) -- ++(0.9,0) node[midway, above] {$x_2$};
         \draw[dashed, gray] (\xa+\W/2,\W) -- (\xa+\W/2,1.9);
         \draw[dashed, gray] (\xb+\W/2,\W) -- (\xb+\W/2,1.9);
     \end{tikzpicture}

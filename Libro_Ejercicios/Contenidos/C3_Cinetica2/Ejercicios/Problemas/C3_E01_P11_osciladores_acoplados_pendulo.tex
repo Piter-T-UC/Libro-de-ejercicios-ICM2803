@@ -34,20 +34,20 @@ Considere el sistema mecánico mostrado en la Figura \ref{fig:osciladores_pendul
         % --- 1. Suelo y Pared ---
         % Pared
         \draw[thick] (0, 0) -- (0, 2.0);
-        \fill[pattern=north east lines] (-0.3, 0) rectangle (0, 2.0);
+        \fill[soporte] (-0.3, 0) rectangle (0, 2.0);
         
         % Suelo
         \draw[thick] (0, 0) -- (7.5, 0);
-        \fill[pattern=north east lines] (-0.3, -0.1) rectangle (7.5, 0);
+        \fill[soporte] (-0.3, -0.1) rectangle (7.5, 0);
 
         % --- 2. Resortes ---
         % Resorte k1
-        \draw[decoration={coil, aspect=0.4, segment length=4pt, amplitude=4pt, pre length=3pt, post length=3pt}, decorate] 
+        \draw[decoration={coil, aspect=0.4, segment length=4pt, amplitude=4pt, pre length=3pt, post length=3pt}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
             (0, 0.5*\BlockH + \WheelR) -- ($(M1) - (0.5*\BlockW, 0)$);
         \node[above, yshift=5pt] at ($(Wall)!0.4!(M1)$) {$k_1$};
 
         % Resorte k2
-        \draw[decoration={coil, aspect=0.4, segment length=4pt, amplitude=4pt, pre length=3pt, post length=3pt}, decorate] 
+        \draw[decoration={coil, aspect=0.4, segment length=4pt, amplitude=4pt, pre length=3pt, post length=3pt}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
             ($(M1) + (0.5*\BlockW, 0)$) -- ($(M2) - (0.5*\BlockW, 0)$);
         \node[above, yshift=5pt] at ($(M1)!0.5!(M2)$) {$k_2$};
 
@@ -72,14 +72,14 @@ Considere el sistema mecánico mostrado en la Figura \ref{fig:osciladores_pendul
         \draw[line width=1.5pt] (Pivot) -- (M3); % Barra sin masa
         \draw[double] (Pivot) -- (M3); 
         \filldraw[fill=white] (Pivot) circle (2pt); % Pivote
-        \shadedraw[ball color=white] (M3) circle (0.25) node[] {$m_3$};
+        \draw[masa] (M3) circle (0.25) node[] {$m_3$};
 
         % --- 5. Coordenadas y Vectores ---
         % Coordenada x1
-        \draw[->, thick] ($(Wall) + (0, 0.5*\BlockH)$) -- ++(0, 0.6) -- ($(M1)+(0, 0.5*\BlockH+0.6)$) node[midway, above] {$x_1$};
+        \draw[flecha] ($(Wall) + (0, 0.5*\BlockH)$) -- ++(0, 0.6) -- ($(M1)+(0, 0.5*\BlockH+0.6)$) node[midway, above] {$x_1$};
         
         % Coordenada x2
-        \draw[->, thick] ($(Wall) + (0, 0.5*\BlockH)$) -- ++(0, 0.2) -- ($(M2)+(0, 0.5*\BlockH+0.2)$) node[midway, above] {$x_2$};
+        \draw[flecha] ($(Wall) + (0, 0.5*\BlockH)$) -- ++(0, 0.2) -- ($(M2)+(0, 0.5*\BlockH+0.2)$) node[midway, above] {$x_2$};
 
         % Ángulo theta
         \draw[dashed] (Pivot) -- ++(0, -1.5);
@@ -87,7 +87,7 @@ Considere el sistema mecánico mostrado en la Figura \ref{fig:osciladores_pendul
         \node at ($(Pivot) + (0.3, -1.0)$) {$\theta$};
 
         % Gravedad
-        \draw[->, thick] (6.5, 1.5) -- (6.5, 0.5) node[midway, right] {$g$};
+        \draw[flecha] (6.5, 1.5) -- (6.5, 0.5) node[midway, right] {$g$};
 
     \end{tikzpicture}
     \caption{Sistema de masas acopladas por resortes con un péndulo suspendido.}

@@ -23,10 +23,10 @@ Un disco de radio $R$ gira libremente en torno a su centro en un punto ubicado e
         \def\ShaftW{0.4}    % Ancho del eje vertical
 
         % --- 1. Eje Vertical (Soporte) ---
-        \fill[pattern=north east lines, pattern color=gray!50] (-\ShaftW-0.2, 0.5) rectangle (-\ShaftW, 2.5);
-        \fill[pattern=north east lines, pattern color=gray!50] (\ShaftW, 0.5) rectangle (\ShaftW+0.2, 2.5);
+        \fill[soporte] (-\ShaftW-0.2, 0.5) rectangle (-\ShaftW, 2.5);
+        \fill[soporte] (\ShaftW, 0.5) rectangle (\ShaftW+0.2, 2.5);
         
-        \shadedraw[left color=gray!40, right color=gray!10] (-\ShaftW, 0.5) rectangle (\ShaftW, 2.5);
+        \draw[bloque] (-\ShaftW, 0.5) rectangle (\ShaftW, 2.5);
         \draw[thick] (-\ShaftW, 0.5) -- (-\ShaftW, 2.5);
         \draw[thick] (\ShaftW, 0.5) -- (\ShaftW, 2.5);
 
@@ -42,16 +42,16 @@ Un disco de radio $R$ gira libremente en torno a su centro en un punto ubicado e
         % --- 3. Disco en el punto Q ---
         \begin{scope}[shift={(Q)}]
             % Cara del disco
-            \shadedraw[inner color=white, outer color=gray!20, thick] (0,0) circle (\Rdisk);
+            \draw[disco] (0,0) circle (\Rdisk);
             \filldraw (0,0) circle (1.5pt) node[below right] {$Q$};
         % Brazo L
-        \draw[line width=5pt, line cap=round] (O) -- (Q);
-        \draw[line width=4pt, gray!30, line cap=round] (O) -- (Q);
+        \draw[barra, line width=1.4pt, double distance=2.2pt] (O) -- (Q);
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (O) -- (Q);
         \node[above right] at ($(O)!0.5!(Q)$) {$L$};
         \filldraw (O) circle (1.5pt) node[left, xshift=-2pt] {$O$};            
             % Punto P y radio R
             \coordinate (P) at ({90-\thetaang-\phiang}:\Rdisk);
-            \draw[thick, ->] (0,0) -- (P) node[midway, below right] {$R$};
+            \draw[flecha] (0,0) -- (P) node[midway, below right] {$R$};
             \filldraw (P) circle (1.5pt) node[above right] {$P$};
             
             % Ángulo phi (respecto a la dirección del brazo OQ)
@@ -65,7 +65,7 @@ Un disco de radio $R$ gira libremente en torno a su centro en un punto ubicado e
         \node at (0.2,0.9) {$\theta$};
 
         % --- 5. Rotación Omega ---
-        \draw[->, ultra thick] (-0.5, 2.8) arc (160:-100:0.5 and 0.15);
+        \draw[flecha] (-0.5, 2.8) arc (160:-100:0.5 and 0.15);
         \draw[thick] (0, 2.5) -- (0, 3.0);
         \node[above] at (0, 3.0) {$\Omega$};
 

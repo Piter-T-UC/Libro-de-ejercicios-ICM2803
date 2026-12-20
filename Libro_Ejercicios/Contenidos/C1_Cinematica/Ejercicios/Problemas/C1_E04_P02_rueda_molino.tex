@@ -34,10 +34,10 @@ Determine la velocidad angular y la aceleración angular de la rueda por un obse
 
         % Cuerpo del cilindro (Paredes)
         % Dibujamos un rectángulo que une los extremos laterales del círculo
-        \draw[fill=gray!30, draw=black,thick](\Raxis+0.1,-0.1,0) arc (-50:130:\Raxis)--++(0,0,\Hshaft)-- ++(0.87,-0.28,0.21)--cycle;
+        \draw[cuerpo](\Raxis+0.1,-0.1,0) arc (-50:130:\Raxis)--++(0,0,\Hshaft)-- ++(0.87,-0.28,0.21)--cycle;
             
         % Cara superior (Tapa)
-        \draw[fill=gray!30, thick] (0,0,\Hshaft-0.15) circle (\Raxis);
+        \draw[disco] (0,0,\Hshaft-0.15) circle (\Raxis);
 
         % Línea de eje y punto O
         \draw[dash dot, thin] (0,0,-0.5) -- (0,0,\Hshaft + 1.0);
@@ -46,8 +46,8 @@ Determine la velocidad angular y la aceleración angular de la rueda por un obse
         % --- 3. Brazo Rotatorio ---
         \coordinate (B) at (\L, 0, \zO);
         % Línea gruesa y sólida
-        \draw[line width=5pt] (O) -- (B) node[midway, above] {$L$};
-        \draw[line width=4pt, gray!70, line cap=round] (O) -- (B);
+        \draw[barra, line width=1.4pt, double distance=2.2pt] (O) -- (B) node[midway, above] {$L$};
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (O) -- (B);
 
         \filldraw (O) circle (1.5pt) node[left, xshift=-2pt,  yshift=2pt] {$O$};
         % --- 4. Disco en el punto B (Mejorado) ---
@@ -55,26 +55,26 @@ Determine la velocidad angular y la aceleración angular de la rueda por un obse
         \tdplotsetrotatedcoords{0}{90}{0}
         \begin{scope}[tdplot_rotated_coords, shift={(B)}]
             % Círculo trasero (para dar profundidad)
-            \draw[fill=gray!60, thick] (0,0,-\DiskThick) circle (\R);
+            \draw[disco] (0,0,-\DiskThick) circle (\R);
             
             % Borde del disco (conecta los círculos)
             \draw[thick, gray!60] (0,\R,0) -- (0,\R,-\DiskThick);
             \draw[thick, gray!60] (0,-\R,0) -- (0,-\R,-\DiskThick);
 
             % Círculo frontal (cara principal)
-            \draw[fill=gray!30, thick] (0,0,0) circle (\R);
+            \draw[disco] (0,0,0) circle (\R);
             
             % Eje del disco
-            \draw[fill=gray!80] (0,0,0) circle (0.15);
+            \draw[disco] (0,0,0) circle (0.15);
 
             % Puntos y Etiquetas
             \filldraw[black] (0,0,0) circle (1.5pt) node[above right] {$B$};
             % Vector Radio R apuntando al suelo
-            \draw[->, thick] (0,0,0) -- (0,-\R,0) node[midway, above] {$R$};
+            \draw[flecha] (0,0,0) -- (0,-\R,0) node[midway, above] {$R$};
         \end{scope}
 
         % --- 5. Indicador de Rotación Omega ---
-        \draw[->, very thick] (0,0,\Hshaft + 0.4) ++(120:0.6) arc (120:420:0.6);
+        \draw[flecha] (0,0,\Hshaft + 0.4) ++(120:0.6) arc (120:420:0.6);
         \node[left] at (-0.6, 0, \Hshaft + 0.7) {$\Omega$};
 
         % --- Hack para Centrado ---
@@ -106,16 +106,16 @@ Como siempre con los ejercicios, debemos definir los marcos de referencia, en es
         \def\wt{30}      % ángulo Omega t [grados]
         % --- TRAYECTORIA Y BRAZO ---
         \draw[dashed] (0,0) circle (\Rc);
-        \draw[line width=4pt, gray!30] (0,0) -- ({-90+\wt}:\Rc);
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (0,0) -- ({-90+\wt}:\Rc);
         \begin{scope}[shift={({-90+\wt}:\Rc)}, rotate={\wt}]
-            \draw[rounded corners=1pt, fill=gray!30] (-0.4,-0.08) rectangle (0.4,0.08);
+            \draw[bloque, rounded corners=1pt] (-0.4,-0.08) rectangle (0.4,0.08);
         \end{scope}
         % --- BASE FIJA N: e_x hacia abajo, e_y hacia la derecha ---
-        \draw[->, thick, myred] (0,0) -- (0,-1.1) node[below] {$\vec{e}_x$};
-        \draw[->, thick, myred] (0,0) -- (1.1,0) node[right] {$\vec{e}_y$};
+        \draw[flecha, myred] (0,0) -- (0,-1.1) node[below] {$\vec{e}_x$};
+        \draw[flecha, myred] (0,0) -- (1.1,0) node[right] {$\vec{e}_y$};
         % --- BASE MÓVIL C ---
-        \draw[->, thick, azul] (0,0) -- ({-90+\wt}:1.1) node[below left] {$\vec{E}_r$};
-        \draw[->, thick, azul] (0,0) -- ({\wt}:1.1) node[above right] {$\vec{E}_\theta$};
+        \draw[flecha, azul] (0,0) -- ({-90+\wt}:1.1) node[below left] {$\vec{E}_r$};
+        \draw[flecha, azul] (0,0) -- ({\wt}:1.1) node[above right] {$\vec{E}_\theta$};
         % --- ÁNGULOS ---
         \draw[->] (0,-0.6) arc (-90:{-90+\wt}:0.6);
         \node at ({-90+0.5*\wt}:0.85) {$\Omega t$};
@@ -136,13 +136,13 @@ Como siempre con los ejercicios, debemos definir los marcos de referencia, en es
         \def\Rd{1.3}     % radio del disco
         \def\bt{30}      % ángulo beta [grados]
         % --- DISCO ---
-        \draw[fill=gray!20] (0,0) circle (\Rd);
+        \draw[disco] (0,0) circle (\Rd);
         % --- BASE C ---
-        \draw[->, thick, azul] (0,0) -- (1.1,0) node[below right] {$\vec{E}_\theta$};
-        \draw[->, thick, azul] (0,0) -- (0,1.1) node[above left] {$\vec{E}_z$};
+        \draw[flecha, azul] (0,0) -- (1.1,0) node[below right] {$\vec{E}_\theta$};
+        \draw[flecha, azul] (0,0) -- (0,1.1) node[above left] {$\vec{E}_z$};
         % --- BASE D ---
-        \draw[->, thick, orange] (0,0) -- (\bt:1.0) node[above right] {$\vec{u}_r$};
-        \draw[->, thick, orange] (0,0) -- ({90+\bt}:1.0) node[above left] {$\vec{u}_\beta$};
+        \draw[flecha, orange] (0,0) -- (\bt:1.0) node[above right] {$\vec{u}_r$};
+        \draw[flecha, orange] (0,0) -- ({90+\bt}:1.0) node[above left] {$\vec{u}_\beta$};
         % --- ÁNGULOS ---
         \draw[->] (0.55,0) arc (0:\bt:0.55);
         \node at ({0.5*\bt}:0.78) {$\beta$};

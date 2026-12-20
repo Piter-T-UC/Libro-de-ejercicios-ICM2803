@@ -34,25 +34,25 @@ en la Figura \ref{fig:c4_e01_p17_barra_resorte}. Considerando la acción de la g
 
         % --- SOPORTE FIJO Y ORIGEN O ---
         \coordinate (O) at (0,0);
-        \fill[pattern=north east lines] (-1.5,0.4) rectangle (1.5,0.7);
+        \fill[soporte] (-1.5,0.4) rectangle (1.5,0.7);
         \draw[thick] (-1.5,0.4) -- (1.5,0.4);
         \draw[thick, fill=white] (-0.4,0.4) -- (-0.2,0) arc (180:360:0.2) -- (0.4,0.4) -- cycle;
         \fill (O) circle (2.5pt) node[left=6pt, yshift=-2pt] {$O$};
 
         % --- RESORTE Y PUNTO P ---
         \coordinate (P) at ({-90+\thetaval}:\springL);
-        \draw[thick, decoration={aspect=0.3, segment length=3.5mm, amplitude=2.5mm, coil}, decorate] (O) -- (P);
+        \draw[thick, decoration={aspect=0.3, segment length=3.5mm, amplitude=2.5mm, coil}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] (O) -- (P);
         \path (O) -- (P) node[midway, above right=4pt, xshift=2pt] {$\ell_0, k$};
 
         % --- ANGULO theta ---
         \draw[dashed, thick] (O) -- (0,-3.5);
-        \draw[->, thick] (0,-2.5) arc (-90:{-90+\thetaval}:2.5);
+        \draw[flecha] (0,-2.5) arc (-90:{-90+\thetaval}:2.5);
         \node at ({-90+\thetaval/2}:2.9) {$\theta$};
 
         % --- BARRA (rotada segun phi) ---
         \begin{scope}[shift={(P)}, rotate=\phival]
             \draw[thick, fill=white] (-0.3,-0.2) -- (-0.2,0) arc (180:0:0.2) -- (0.3,-0.2) -- cycle;
-            \draw[thick, fill=gray!20] (-\rodW/2,-0.2) rectangle (\rodW/2,-\rodL-0.2);
+            \draw[bloque] (-\rodW/2,-0.2) rectangle (\rodW/2,-\rodL-0.2);
             \coordinate (C) at (0,{-\rodL/2-0.2});
             \draw[dashed, thick] (C) -- (0,{-\rodL-1.0});
             \fill (0,0) circle (2.5pt) node[left=6pt, yshift=-4pt] {$P$};
@@ -66,11 +66,11 @@ en la Figura \ref{fig:c4_e01_p17_barra_resorte}. Considerando la acción de la g
 
         % --- ANGULO phi ---
         \draw[dashed, thick] (P) -- ++(0,-6.4);
-        \draw[->, thick] ($(P)+(0,-4.2)$) arc (-90:{-90+\phival}:4.2);
+        \draw[flecha] ($(P)+(0,-4.2)$) arc (-90:{-90+\phival}:4.2);
         \node at ([shift={({-90+\phival/2}:4.6)}]P) {$\varphi$};
 
         % --- GRAVEDAD ---
-        \draw[->, ultra thick] (3,-1) -- ++(0,-1.2) node[midway, right=3pt] {$\vec{g}$};
+        \draw[flecha] (3,-1) -- ++(0,-1.2) node[midway, right=3pt] {$\vec{g}$};
 
     \end{tikzpicture}
     \caption{Barra de masa $m$ articulada en $P$, extremo de un resorte fijo en $O$.}
@@ -96,25 +96,25 @@ en la Figura \ref{fig:c4_e01_p17_barra_resorte}. Considerando la acción de la g
 
         % --- SOPORTE FIJO Y ORIGEN O ---
         \coordinate (O) at (0,0);
-        \fill[pattern=north east lines] (-1.5,0.4) rectangle (1.5,0.7);
+        \fill[soporte] (-1.5,0.4) rectangle (1.5,0.7);
         \draw[thick] (-1.5,0.4) -- (1.5,0.4);
         \draw[thick, fill=white] (-0.4,0.4) -- (-0.2,0) arc (180:360:0.2) -- (0.4,0.4) -- cycle;
         \fill (O) circle (2.5pt) node[left=6pt, yshift=-2pt] {$O$};
 
         % --- RESORTE Y PUNTO P ---
         \coordinate (P) at ({-90+\thetaval}:\springL);
-        \draw[thick, decoration={aspect=0.3, segment length=3.5mm, amplitude=2.5mm, coil}, decorate] (O) -- (P);
+        \draw[thick, decoration={aspect=0.3, segment length=3.5mm, amplitude=2.5mm, coil}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] (O) -- (P);
         \path (O) -- (P) node[midway, above right=4pt, xshift=2pt] {$\ell_0, k$};
 
         % --- ANGULO theta ---
         \draw[dashed, thick] (O) -- (0,-3.5);
-        \draw[->, thick] (0,-2.5) arc (-90:{-90+\thetaval}:2.5);
+        \draw[flecha] (0,-2.5) arc (-90:{-90+\thetaval}:2.5);
         \node at ({-90+\thetaval/2}:2.9) {$\theta$};
 
         % --- BARRA (rotada segun phi) ---
         \begin{scope}[shift={(P)}, rotate=\phival]
             \draw[thick, fill=white] (-0.3,-0.2) -- (-0.2,0) arc (180:0:0.2) -- (0.3,-0.2) -- cycle;
-            \draw[thick, fill=gray!20] (-\rodW/2,-0.2) rectangle (\rodW/2,-\rodL-0.2);
+            \draw[bloque] (-\rodW/2,-0.2) rectangle (\rodW/2,-\rodL-0.2);
             \coordinate (C) at (0,{-\rodL/2-0.2});
             \draw[dashed, thick] (C) -- (0,{-\rodL-1.0});
             \fill (0,0) circle (2.5pt) node[left=6pt, yshift=-4pt] {$P$};
@@ -128,19 +128,19 @@ en la Figura \ref{fig:c4_e01_p17_barra_resorte}. Considerando la acción de la g
 
         % --- ANGULO phi ---
         \draw[dashed, thick] (P) -- ++(0,-6.4);
-        \draw[->, thick] ($(P)+(0,-4.2)$) arc (-90:{-90+\phival}:4.2);
+        \draw[flecha] ($(P)+(0,-4.2)$) arc (-90:{-90+\phival}:4.2);
         \node at ([shift={({-90+\phival/2}:4.6)}]P) {$\varphi$};
 
         % --- BASES ---
-        \draw[->, thick, azul] (O) -- ({-90+\thetaval}:1.2) node[right] {$\vec{e}_r$};
-        \draw[->, thick, azul] (O) -- (\thetaval:1.2) node[above] {$\vec{e}_\theta$};
-        \draw[->, thick, gris1] (O) -- (1.2,0) node[right] {$\vec{e}_y$};
-        \draw[->, thick, gris1] (O) -- (0,-1.2) node[below] {$\vec{e}_x$};
-        \draw[->, thick, myred] (P) -- ++({-90+\phival}:1.2) node[below right] {$\vec{E}_r$};
-        \draw[->, thick, myred] (P) -- ++({\phival}:1.2) node[above] {$\vec{E}_\varphi$};
+        \draw[flecha, azul] (O) -- ({-90+\thetaval}:1.2) node[right] {$\vec{e}_r$};
+        \draw[flecha, azul] (O) -- (\thetaval:1.2) node[above] {$\vec{e}_\theta$};
+        \draw[flecha, gris1] (O) -- (1.2,0) node[right] {$\vec{e}_y$};
+        \draw[flecha, gris1] (O) -- (0,-1.2) node[below] {$\vec{e}_x$};
+        \draw[flecha, myred] (P) -- ++({-90+\phival}:1.2) node[below right] {$\vec{E}_r$};
+        \draw[flecha, myred] (P) -- ++({\phival}:1.2) node[above] {$\vec{E}_\varphi$};
 
         % --- GRAVEDAD ---
-        \draw[->, ultra thick] (3,-1) -- ++(0,-1.2) node[midway, right=3pt] {$\vec{g}$};
+        \draw[flecha] (3,-1) -- ++(0,-1.2) node[midway, right=3pt] {$\vec{g}$};
 
 \end{tikzpicture}
 \end{center}

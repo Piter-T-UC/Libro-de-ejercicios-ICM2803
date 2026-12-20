@@ -23,26 +23,25 @@ Una partícula de masa $m$ está unida a un punto fijo $O$ mediante un resorte i
 
         % --- SOPORTES Y ELEMENTOS FIJOS ---
         \coordinate (O) at (0,0);
-        \draw[pattern=north east lines, pattern color=gray!60] (-0.35,0.12) rectangle (0.35,0.34);
-        \draw[thick] (-0.4,0.12) -- (0.4,0.12);
-        \draw[dashed, gray] (O) -- (0,-\rr-0.35);
+        \path[soporte] (-0.4,0.14) rectangle (0.4,0.36);
+        \draw[suelo] (-0.4,0.14) -- (0.4,0.14);
+        \draw[viga] (-0.1,0.14) -- (0.1,0.14) -- (0.05,0) -- (-0.05,0) -- cycle;
+        \draw[ref] (O) -- (0,-\rr-0.35);
 
         % --- GEOMETRÍA PRINCIPAL ---
         \coordinate (P) at ({\rr*sin(\Ang)}, {-\rr*cos(\Ang)});
-        \draw[thick, decorate,
-              decoration={coil, aspect=0.6, segment length=3mm, amplitude=1.7mm,
-                          pre length=3mm, post length=3mm}] (O) -- (P);
-        \filldraw (O) circle (1.4pt);
-        \filldraw[fill=gray!25, thick] (P) circle (4pt);
+        \draw[resorte] (O) -- (P);
+        \draw[cubo] (O) circle (2.2pt);
+        \draw[masa] (P) circle (5pt);
 
         % --- VECTORES Y FUERZAS ---
-        \draw[->, thick, myred] (P) -- ++(0,-0.9) node[below, color=myred] {$m\vec{g}$};
+        \draw[fuerza] ($(P)+(0,-5pt)$) -- ++(0,-0.9) node[below, etqF] {$m\vec{g}$};
 
         % --- ANOTACIONES Y ETIQUETAS ---
-        \node[left=3pt] at (O) {$O$};
-        \node[right=6pt] at (P) {$m$};
+        \node[left=4pt] at (O) {$O$};
+        \node[right=7pt] at (P) {$m$};
         \node at ($(O)!0.5!(P)+({\Ang}:0.42)$) {$r(t)$};
-        \draw[->] (0,-1.5) arc (-90:{-90+\Ang}:1.5);
+        \draw[ang] (0,-1.5) arc (-90:{-90+\Ang}:1.5);
         \node at ({-90+\Ang/2}:1.72) {$\theta$};
 
     \end{tikzpicture}

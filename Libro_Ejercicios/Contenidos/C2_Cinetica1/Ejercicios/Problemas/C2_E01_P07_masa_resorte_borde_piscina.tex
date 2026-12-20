@@ -21,9 +21,9 @@ Considere un sistema compuesto por un resorte y una masa que se encuentran al bo
         
         % --- 1. El Suelo y la Piscina ---
         % Suelo (izquierda)
-        \fill[gray!20] (-2.5, -2) rectangle (0, 0);
+        \draw[bloque] (-2.5, -2) rectangle (0, 0);
         \draw[thick] (-2.5, 0) -- (0, 0);
-        \draw[pattern=north east lines, pattern color=gray!50] (-2.5, -2) rectangle (0, 0);
+        \draw[soporte] (-2.5, -2) rectangle (0, 0);
         
         % Piscina (derecha)
         \fill[blue!5] (0, -2) rectangle (2.5, 0);
@@ -35,20 +35,20 @@ Considere un sistema compuesto por un resorte y una masa que se encuentran al bo
         \node[blue] at (0.5, -1) {$\gamma$};
 
         % --- 2. Ejes de Coordenadas ---
-        \draw[->, thick] (-2.5, 0) -- (2.5, 0) node[right] {$x$};
-        \draw[->, thick] (0, 0) -- (0, 1.2) node[above] {$y$};
+        \draw[flecha] (-2.5, 0) -- (2.5, 0) node[right] {$x$};
+        \draw[flecha] (0, 0) -- (0, 1.2) node[above] {$y$};
 
         % --- 3. El Mecanismo (Muelle y Masa) ---
         % Pared fija
-        \fill[gray!60] (-2.5, 0) rectangle (-2.2, 0.5);
+        \draw[bloque] (-2.5, 0) rectangle (-2.2, 0.5);
         \draw[thick] (-2.2, 0) -- (-2.2, 0.5);
         
         % Resorte
-        \draw[decoration={aspect=0.3, segment length=3pt, amplitude=3pt, coil}, decorate] 
+        \draw[decoration={aspect=0.3, segment length=3pt, amplitude=3pt, coil}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
             (-2.2, 0.25) -- (-\Lzero+0.2, 0.25);
         
         % Masa P
-        \shadedraw[ball color=gray!80] (-\Lzero+0.2, 0.25) circle (7pt);
+        \draw[masa] (-\Lzero+0.2, 0.25) circle (7pt);
         \filldraw (-\Lzero+0.2, 0.25) circle (1pt); % centro
         
         % Cota L0
@@ -59,7 +59,7 @@ Considere un sistema compuesto por un resorte y una masa que se encuentran al bo
 
         % --- 5. Etiquetas de coeficientes ---
         \node at (-1, -0.3) {$\mu_e, \mu_d$};
-        \draw[->, thick] (1.2, 0.8) -- (1.2, 0.3) node[right] {$\mathbf{g}$};
+        \draw[flecha] (1.2, 0.8) -- (1.2, 0.3) node[right] {$\mathbf{g}$};
 
     \end{tikzpicture}
     \caption{Sistema masa-resorte en el borde de una piscina con rozamiento seco y viscoso.}

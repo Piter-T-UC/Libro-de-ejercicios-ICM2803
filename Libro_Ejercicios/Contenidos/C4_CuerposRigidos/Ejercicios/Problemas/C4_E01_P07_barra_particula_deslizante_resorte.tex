@@ -29,7 +29,7 @@ la orientación de la barra respecto a la vertical descendente, y la gravedad ac
         \def\rm{2.4}     % Distancia O a particula
 
         % --- SOPORTE FIJO (techo) ---
-        \fill[pattern=north east lines] (-0.9,0) rectangle (0.4,0.18);
+        \fill[soporte] (-0.9,0) rectangle (0.4,0.18);
         \draw[thick] (-0.9,0) -- (0.4,0);
 
         % --- PIVOTE O ---
@@ -40,11 +40,11 @@ la orientación de la barra respecto a la vertical descendente, y la gravedad ac
         \coordinate (Pm)  at ({\rm*sin(\ang)},  {-\rm*cos(\ang)});
 
         % --- BARRA (cuerpo rigido) ---
-        \draw[line width=5pt, line cap=round, gray!55] (O) -- (End);
+        \draw[barra, line width=1.4pt, double distance=2.2pt] (O) -- (End);
         \node[below right] at (End) {$M,\,L$};
 
         % --- RESORTE de O a la particula ---
-        \draw[thick, decoration={coil, aspect=0.5, segment length=4pt, amplitude=3.2pt, pre length=3pt, post length=3pt}, decorate] (O) -- (Pm);
+        \draw[thick, decoration={coil, aspect=0.5, segment length=4pt, amplitude=3.2pt, pre length=3pt, post length=3pt}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] (O) -- (Pm);
         \node at ({0.55*sin(\ang)-0.35},{-0.55*cos(\ang)}) {$K$};
 
         % --- PARTICULA m ---
@@ -63,7 +63,7 @@ la orientación de la barra respecto a la vertical descendente, y la gravedad ac
         \draw[<->] ($(O)+({0.42*cos(\ang)},{0.42*sin(\ang)})$) -- ($(End)+({0.42*cos(\ang)},{0.42*sin(\ang)})$) node[midway, above right] {$r$};
 
         % --- GRAVEDAD ---
-        \draw[->, thick] (2.3,-0.2) -- (2.3,-1.0) node[right, midway] {$\mathbf{g}$};
+        \draw[flecha] (2.3,-0.2) -- (2.3,-1.0) node[right, midway] {$\mathbf{g}$};
 
     \end{tikzpicture}
     \caption{Barra homogénea $M,L$ pivotada en $O$ con una partícula $m$ que desliza sobre ella, ligada a $O$ por un resorte.}

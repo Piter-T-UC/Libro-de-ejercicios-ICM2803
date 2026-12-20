@@ -31,36 +31,36 @@ Un mecanismo articulado rota alrededor de un eje vertical con una velocidad angu
 
         % --- 1. Eje y Soportes ---
         % Indicador de Rotación Omega
-        \draw[->, thick] (0.3, {2*\Llink*cos(\ang) + 0.6}) arc (0:255:0.3 and 0.1);
+        \draw[flecha] (0.3, {2*\Llink*cos(\ang) + 0.6}) arc (0:255:0.3 and 0.1);
         \node[right] at (0.3, {2*\Llink*cos(\ang) + 0.4}) {$\Omega$};
         % Eje Vertical
-        \draw[line width=6pt] (0, -0.5) -- (0, {2*\Llink*cos(\ang) + 1.2});
-        \draw[line width=5pt, gray!20] (0, -0.5) -- (0,{2*\Llink*cos(\ang) + 1.2});
+        \draw[barra, line width=1.7pt, double distance=2.6pt] (0, -0.5) -- (0, {2*\Llink*cos(\ang) + 1.2});
+        \draw[barra, line width=1.4pt, double distance=2.2pt] (0, -0.5) -- (0,{2*\Llink*cos(\ang) + 1.2});
         \draw[thick] (0, -0.5) -- (0, {2*\Llink*cos(\ang) + 1.2});
 
         % Soporte Inferior
-        \fill[pattern=north east lines] (-0.5, -0.5) rectangle (0.5, -0.3);
+        \fill[soporte] (-0.5, -0.5) rectangle (0.5, -0.3);
         \draw[thick] (-0.5, -0.3) -- (0.5, -0.3);
 
         % Soporte Superior
-        \fill[pattern=north east lines] (-0.5, {2*\Llink*cos(\ang) + 1.0}) rectangle (0.5, {2*\Llink*cos(\ang) + 1.2});
+        \fill[soporte] (-0.5, {2*\Llink*cos(\ang) + 1.0}) rectangle (0.5, {2*\Llink*cos(\ang) + 1.2});
         \draw[thick] (-0.5, {2*\Llink*cos(\ang) + 1.0}) -- (0.5, {2*\Llink*cos(\ang) + 1.0});
 
 
         % --- 2. Resorte (alrededor del eje entre A y C) ---
-        \draw[decoration={coil, aspect=0.5, segment length=5pt, amplitude=4pt, pre length=5pt, post length=5pt}, decorate, gray!80, thick] 
+        \draw[decoration={coil, aspect=0.5, segment length=5pt, amplitude=4pt, pre length=5pt, post length=5pt}, decorate, gray!80, thick, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
             (A) -- (C);
         \node[left, xshift=-5pt] at (0, {\Llink*cos(\ang)}) {$k$};
 
         % --- 3. Eslabones y Masas ---
         % Eslabón AB
-        \draw[line width=4pt] (A) -- (B);
-        \draw[line width=3pt, gray!40] (A) -- (B);
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (A) -- (B);
+        \draw[barra, line width=0.84pt, double distance=1.3pt] (A) -- (B);
         \draw[thick] (A) -- (B) node[midway, below right] {$L$};
         
         % Eslabón CB
-        \draw[line width=4pt] (C) -- (B);
-        \draw[line width=3pt, gray!40] (C) -- (B);
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (C) -- (B);
+        \draw[barra, line width=0.84pt, double distance=1.3pt] (C) -- (B);
         \draw[thick] (C) -- (B) node[midway, above right] {$L$};
 
         % Collarín C
@@ -73,7 +73,7 @@ Un mecanismo articulado rota alrededor de un eje vertical con una velocidad angu
         \filldraw (A) circle (1.5pt) node[left, xshift=-5pt] {$A$};
 
         % Masa B (Disco)
-        \shadedraw[ball color=gray!30] (B) circle (0.25) node[right, xshift=5pt] {$B$};
+        \draw[masa] (B) circle (0.25) node[right, xshift=5pt] {$B$};
         %\filldraw (B) circle (1.5pt);
         \node[] at (B) {$m$};
 

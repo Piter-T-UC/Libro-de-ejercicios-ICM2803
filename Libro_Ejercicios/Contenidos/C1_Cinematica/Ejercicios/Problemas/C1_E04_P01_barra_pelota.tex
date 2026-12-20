@@ -21,32 +21,32 @@ Un brazo de longitud \( l \) está articulado en uno de sus extremos al centro d
 
         % --- 1. Suelo (Superficie de rodadura) ---
         \draw[thick] (-2,0) -- (3.5,0);
-        \fill[pattern=north east lines, pattern color=gray!60] (-2, -0.2) rectangle (3.5, 0);
+        \fill[soporte] (-2, -0.2) rectangle (3.5, 0);
 
         % --- 2. Cilindro ---
         \coordinate (O) at (0, \R); % Centro O
         \coordinate (Q) at (0, 0);  % Punto de contacto Q
         
         % Sombreado degradado para el cilindro
-        \shadedraw[inner color=gray!10, outer color=gray!70] (O) circle (\R);
+        \draw[disco] (O) circle (\R);
         \filldraw (O) circle (1.5pt) node[above left] {$O$};
         \filldraw (Q) circle (1pt) node[above left, xshift=-2pt] {$Q$};
 
         % --- 3. Ejes y Referencias ---
         % Eje x desde el centro
-        \draw[->, thick] (O) -- (2.5, \R) node[below] {$x$};
+        \draw[flecha] (O) -- (2.5, \R) node[below] {$x$};
         % Línea vertical discontinua
         \draw[dashed, gray] (O) -- (0, -0.5);
         % Radio R
-        \draw[->, thick] (O) -- ({\R*cos(45)}, {\R+\R*sin(45)}) node[midway, above left] {$R$};
+        \draw[flecha] (O) -- ({\R*cos(45)}, {\R+\R*sin(45)}) node[midway, above left] {$R$};
 
         % --- 4. Varilla acoplada en O ---
         % Punto P al final de la varilla
         \coordinate (P) at ({\L*sin(\PhiAng)}, {\R - \L*cos(\PhiAng)});
         
         % Varilla con grosor (estilo 2D)
-        \draw[line width=6pt, line cap=round, color=black] (O) -- (P);
-        \draw[line width=5pt, line cap=round, color=gray!50!white] (O) -- (P);
+        \draw[barra, line width=1.7pt, double distance=2.6pt, color=black] (O) -- (P);
+        \draw[barra, line width=1.4pt, double distance=2.2pt] (O) -- (P);
         \draw[thick] (O) -- (P);
         \filldraw (P) circle (1pt) node[below right] {$P$};
         \node[right, xshift=3pt] at ($(O)!0.5!(P)$) {$l$};
@@ -82,32 +82,32 @@ Un brazo de longitud \( l \) está articulado en uno de sus extremos al centro d
 
         % --- 1. Suelo (Superficie de rodadura) ---
         \draw[thick] (-2,0) -- (3.5,0);
-        \fill[pattern=north east lines, pattern color=gray!60] (-2, -0.2) rectangle (3.5, 0);
+        \fill[soporte] (-2, -0.2) rectangle (3.5, 0);
 
         % --- 2. Cilindro ---
         \coordinate (O) at (0, \R); % Centro O
         \coordinate (Q) at (0, 0);  % Punto de contacto Q
         
         % Sombreado degradado para el cilindro
-        \shadedraw[inner color=gray!10, outer color=gray!70] (O) circle (\R);
+        \draw[disco] (O) circle (\R);
         \filldraw (O) circle (1.5pt) node[above left] {$O$};
         \filldraw (Q) circle (1pt) node[above left, xshift=-2pt] {$Q$};
 
         % --- 3. Ejes y Referencias ---
         % Eje x desde el centro
-        \draw[->, thick] (O) -- (2.5, \R) node[below] {$x$};
+        \draw[flecha] (O) -- (2.5, \R) node[below] {$x$};
         % Línea vertical discontinua
         \draw[dashed, gray] (O) -- (0, -0.5);
         % Radio R
-        \draw[->, thick] (O) -- ({\R*cos(45)}, {\R+\R*sin(45)}) node[midway, above left] {$R$};
+        \draw[flecha] (O) -- ({\R*cos(45)}, {\R+\R*sin(45)}) node[midway, above left] {$R$};
 
         % --- 4. Varilla acoplada en O ---
         % Punto P al final de la varilla
         \coordinate (P) at ({\L*sin(\PhiAng)}, {\R - \L*cos(\PhiAng)});
         
         % Varilla con grosor (estilo 2D)
-        \draw[line width=6pt, line cap=round, color=black] (O) -- (P);
-        \draw[line width=5pt, line cap=round, color=gray!50!white] (O) -- (P);
+        \draw[barra, line width=1.7pt, double distance=2.6pt, color=black] (O) -- (P);
+        \draw[barra, line width=1.4pt, double distance=2.2pt] (O) -- (P);
         \draw[thick] (O) -- (P);
         \filldraw (P) circle (1pt) node[below right] {$P$};
         \node[right, xshift=3pt] at ($(O)!0.5!(P)$) {$l$};
@@ -119,15 +119,15 @@ Un brazo de longitud \( l \) está articulado en uno de sus extremos al centro d
         %%Vectoress
 
         %base inercial
-        \draw[->, thick,blue] (O) --++(0, -1) node[below] {$\vec{e}_x$};
-        \draw[->, thick,blue] (O) --++(1, 0) node[above] {$\vec{e}_y$};
+        \draw[flecha, blue] (O) --++(0, -1) node[below] {$\vec{e}_x$};
+        \draw[flecha, blue] (O) --++(1, 0) node[above] {$\vec{e}_y$};
         
         %base circulo
-        \draw[->, thick,red] (O) --++(70:1) node[above] {$\vec{E}_r$};
-        \draw[->, thick,red] (O) --++(160:1) node[above] {$\vec{E}_\theta$};
+        \draw[flecha, red] (O) --++(70:1) node[above] {$\vec{E}_r$};
+        \draw[flecha, red] (O) --++(160:1) node[above] {$\vec{E}_\theta$};
         %base vara
-        \draw[->, thick,purple] (O) --++(-60:1) node[above] {$\vec{e}_r$};
-        \draw[->, thick,purple] (O) --++(30:1) node[above] {$\vec{e}_\phi$};
+        \draw[flecha, purple] (O) --++(-60:1) node[above] {$\vec{e}_r$};
+        \draw[flecha, purple] (O) --++(30:1) node[above] {$\vec{e}_\phi$};
         
 
 

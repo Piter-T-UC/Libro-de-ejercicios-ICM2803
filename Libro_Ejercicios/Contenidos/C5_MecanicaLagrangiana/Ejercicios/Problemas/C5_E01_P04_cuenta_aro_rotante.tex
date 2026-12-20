@@ -26,27 +26,31 @@ Una pequeña cuenta de masa $m$ desliza sin fricción sobre un aro circular de r
         \coordinate (O) at (0,0);
 
         % --- SOPORTES Y ELEMENTOS FIJOS ---
-        % Eje de rotación vertical (diámetro del aro)
-        \draw[dashed, gris1] (0,-\Rr-0.45) -- (0,\Rr+0.6);
+        % Eje motor vertical (diámetro del aro) con descanso inferior
+        \path[soporte] (-0.3,{-\Rr-0.7}) rectangle (0.3,{-\Rr-0.5});
+        \draw[suelo] (-0.3,{-\Rr-0.5}) -- (0.3,{-\Rr-0.5});
+        \draw[varilla] (0,{-\Rr-0.5}) -- (0,{\Rr+0.6});
 
         % --- GEOMETRÍA PRINCIPAL ---
-        \draw[thick] (O) circle (\Rr);
+        \draw[anillo] (O) circle (\Rr);
         \coordinate (P) at ({\Rr*sin(\Ang)}, {-\Rr*cos(\Ang)});
-        \draw[dashed] (O) -- (P);
-        \filldraw[fill=gray!25, thick] (P) circle (3.2pt);
+        \draw[cota] (O) -- (0,-\Rr);
+        \draw[cota] (O) -- (P);
+        \draw[masa] (P) circle (4pt);
 
         % --- VECTORES Y FUERZAS ---
         % Giro impuesto en torno al eje (antihorario visto desde arriba)
-        \draw[->, thick, gris1] ({\ex*cos(200)}, {\Rr+0.32+\ey*sin(200)})
+        \draw[cinem] ({\ex*cos(200)}, {\Rr+0.32+\ey*sin(200)})
             arc (200:340:\ex\space and \ey);
-        \draw[->, thick, gris1] (0,\Rr+0.6) -- (0,\Rr+1.05) node[above, color=gris1] {$\vec\Omega$};
-        \draw[->, thick, myred] (P) -- ++(0,-0.85) node[below, color=myred] {$m\vec{g}$};
+        \draw[cinem] (0,\Rr+0.6) -- (0,\Rr+1.05) node[above, etqC] {$\vec\Omega$};
+        \draw[fuerza] ($(P)+(0,-4pt)$) -- ++(0,-0.8) node[below, etqF] {$m\vec{g}$};
 
         % --- ANOTACIONES Y ETIQUETAS ---
-        \filldraw (O) circle (1pt) node[above left=-2pt] {$O$};
-        \node[right=5pt] at (P) {$m$};
+        \draw[cubo] (O) circle (2.4pt);
+        \node[halo, above left=1pt] at (O) {$O$};
+        \node[right=6pt] at (P) {$m$};
         \node at ($(O)!0.6!(P)+({90-\Ang}:0.17)$) {$R$};
-        \draw[->] (0,-0.75) arc (-90:{-90+\Ang}:0.75);
+        \draw[ang] (0,-0.75) arc (-90:{-90+\Ang}:0.75);
         \node at ({-90+\Ang/2}:0.98) {$\phi$};
 
     \end{tikzpicture}

@@ -44,13 +44,13 @@ Una partícula describe una trayectoria helicoidal cónica, donde el ángulo $\t
 
         % --- 6. ÁNGULOS ---
         % Ángulo Beta (entre eje Z y generatriz)
-        \draw[->, thick] (0,2) arc (90:65:2);
+        \draw[flecha] (0,2) arc (90:65:2);
         \node at (0.35, 1.8) {$\beta$};
 
         % Ángulo Theta (azimutal en la base)
         % Dibujamos la proyección en el "suelo"
         \draw[dashed, gray] (0,0) -- (-0.85, -0.6);
-        \draw[->, thick] (0.8, 0) arc (0:-125:0.8 and 0.4);
+        \draw[flecha] (0.8, 0) arc (0:-125:0.8 and 0.4);
         \node at (-0.5, -0.8) {$\theta$};
 
     \end{tikzpicture}
@@ -82,11 +82,11 @@ Una partícula describe una trayectoria helicoidal cónica, donde el ángulo $\t
 \begin{center}
     \begin{tikzpicture}
         % Vertical axis (solid) and horizontal axis (dashed)
-        \draw[thick, -latex] (0, 0) -- (0, 7.2) node[anchor=north east, pos=0.85, xshift=-10pt] {\huge $-\vec{e}_z$};
+        \draw[flecha] (0, 0) -- (0, 7.2) node[anchor=north east, pos=0.85, xshift=-10pt] {\huge $-\vec{e}_z$};
         \draw[dashed, ultra thick] (0, 0) -- (5.6, 0);
         
         % Vector r_P
-        \draw[ultra thick, blue!60!black, -latex] (0, 0) -- (5.6, 6.2) node[anchor=south west] {\huge $\vec{r}_P$};
+        \draw[flecha, blue!60!black] (0, 0) -- (5.6, 6.2) node[anchor=south west] {\huge $\vec{r}_P$};
         
         % Projected lines (dotted)
         \draw[dashed, thick, gray] (5.6, 0) -- (5.6, 6.2);

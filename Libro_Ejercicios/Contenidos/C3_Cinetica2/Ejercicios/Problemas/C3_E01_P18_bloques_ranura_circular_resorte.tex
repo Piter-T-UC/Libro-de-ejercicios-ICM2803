@@ -18,11 +18,11 @@ Un sistema consiste en dos pequeños bloques de masa $m_1$ y $m_2$. Los bloques 
         \def\tdos{72}     % ángulo theta_2 desde la vertical descendente [°]
 
         % --- DISCO Y SOPORTES ---
-        \draw[thick, fill=gray!10] (0,0) circle (\R+0.15);
+        \draw[disco] (0,0) circle (\R+0.15);
         \draw[thick] (0,0) circle (\R-0.1);
-        \fill[pattern=north east lines] (-0.6,\R+0.15) rectangle (0.6,\R+0.4);
+        \fill[soporte] (-0.6,\R+0.15) rectangle (0.6,\R+0.4);
         \draw[thick] (-0.6,\R+0.15) -- (0.6,\R+0.15);
-        \fill[pattern=north east lines] (-0.6,-\R-0.15) rectangle (0.6,-\R-0.4);
+        \fill[soporte] (-0.6,-\R-0.15) rectangle (0.6,-\R-0.4);
         \draw[thick] (-0.6,-\R-0.15) -- (0.6,-\R-0.15);
 
         % --- PUNTOS Y BLOQUES ---
@@ -32,8 +32,8 @@ Un sistema consiste en dos pequeños bloques de masa $m_1$ y $m_2$. Los bloques 
         \filldraw (O) circle (1.2pt) node[above left] {$O$};
         \draw[thick] (O) -- (A);
         \draw[thick] (O) -- (B) node[midway, above] {$R$};
-        \shadedraw[ball color=gray!40] (A) circle (0.11) node[below right, xshift=2pt] {$m_1$};
-        \shadedraw[ball color=gray!40] (B) circle (0.11) node[above right, xshift=2pt] {$m_2$};
+        \draw[masa] (A) circle (0.11) node[below right, xshift=2pt] {$m_1$};
+        \draw[masa] (B) circle (0.11) node[above right, xshift=2pt] {$m_2$};
 
         % --- RESORTE ---
         \draw[resorte] (A) -- (B);
@@ -47,7 +47,7 @@ Un sistema consiste en dos pequeños bloques de masa $m_1$ y $m_2$. Los bloques 
         \node at ({-90+8}:1.75) {$\theta_2$};
 
         % --- GRAVEDAD ---
-        \draw[->, thick] (2.7,1.2) -- (2.7,0.3) node[midway, right] {$\mathbf{g}$};
+        \draw[flecha] (2.7,1.2) -- (2.7,0.3) node[midway, right] {$\mathbf{g}$};
     \end{tikzpicture}
     \caption{Dos bloques en una ranura circular unidos por un resorte recto.}
     \label{fig:c3_e01_p18_ranura_resorte}

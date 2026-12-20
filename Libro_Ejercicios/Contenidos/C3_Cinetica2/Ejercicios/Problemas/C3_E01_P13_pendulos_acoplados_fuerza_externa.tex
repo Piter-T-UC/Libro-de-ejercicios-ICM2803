@@ -38,7 +38,7 @@ Considere el sistema de péndulos acoplados mostrado en la Figura \ref{fig:pendu
         \coordinate (M_R) at ($(J) + (\angRight:\Ltwo)$);  % Masa derecha
 
         % --- 1. Techo y Pivote ---
-        \fill[pattern=north east lines] (-1, 0) rectangle (1, 0.2);
+        \fill[soporte] (-1, 0) rectangle (1, 0.2);
         \draw[thick] (-1, 0) -- (1, 0);
         \filldraw[white, draw=black] (O) circle (2pt);
 
@@ -56,7 +56,7 @@ Considere el sistema de péndulos acoplados mostrado en la Figura \ref{fig:pendu
         % Línea de extensión de l2
         \draw[dashed] (M_R) -- ($(M_R) + (\angRight:1.0)$);
         % Vector Fuerza F (a un ángulo gamma respecto a la extensión)
-        \draw[->, thick] (M_R) -- ($(M_R) + ({\angRight-\angGamma}:1.2)$) node[right] {$F$};
+        \draw[flecha] (M_R) -- ($(M_R) + ({\angRight-\angGamma}:1.2)$) node[right] {$F$};
         % Arco gamma
         \draw[->] ($(M_R) + (\angRight:0.6)$) arc (\angRight:{\angRight-\angGamma}:0.6);
         \node at ($(M_R) + ({\angRight-\angGamma/2}:0.8)$) {$\gamma$};
@@ -77,7 +77,7 @@ Considere el sistema de péndulos acoplados mostrado en la Figura \ref{fig:pendu
 
 
         % --- 6. Gravedad ---
-        \draw[->, thick] (-1.5, -1.0) -- (-1.5, -2.0) node[midway, left] {$g$};
+        \draw[flecha] (-1.5, -1.0) -- (-1.5, -2.0) node[midway, left] {$g$};
 
     \end{tikzpicture}
     \caption{Sistema de péndulos acoplados con fuerza no conservativa.}

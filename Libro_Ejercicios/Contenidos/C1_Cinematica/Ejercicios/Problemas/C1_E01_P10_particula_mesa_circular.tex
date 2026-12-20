@@ -22,7 +22,7 @@ Una partícula, denotada como $P$, se desliza sobre una mesa circular como se mu
         \def\thetaAng{40}     % Ángulo theta relativo a OQ
 
         % --- 1. Mesa Circular ---
-        \shadedraw[inner color=white, outer color=gray!40, draw=black, thick] (0,0) circle (\R);
+        \draw[disco] (0,0) circle (\R);
         \filldraw (0,0) circle (1.5pt) node[below left] {$O$};
 
         % --- 2. Referencia rotatoria en la mesa (OQ) ---
@@ -32,7 +32,7 @@ Una partícula, denotada como $P$, se desliza sobre una mesa circular como se mu
         % --- 3. Posición de la partícula P ---
         % El ángulo absoluto en el dibujo es angQ + thetaAng
         \coordinate (P) at ({\angQ + \thetaAng}:\rPos);
-        \draw[->, thick] (0,0) -- (P) node[midway, left] {$r$};
+        \draw[flecha] (0,0) -- (P) node[midway, left] {$r$};
         \filldraw (P) circle (2pt) node[right, xshift=2pt] {$P$};
 
         % --- 4. Representación del Ángulo Theta ---
@@ -40,7 +40,7 @@ Una partícula, denotada como $P$, se desliza sobre una mesa circular como se mu
         \node at ({\angQ + 0.5*\thetaAng}:0.9) {$\theta$};
 
         % --- 5. Velocidad angular Omega de la mesa ---
-        \draw[->, thick] (220:0.4) arc (220:500:0.4);
+        \draw[flecha] (220:0.4) arc (220:500:0.4);
         \node[below] at (0, -0.45) {$\Omega$};
 
     \end{tikzpicture}

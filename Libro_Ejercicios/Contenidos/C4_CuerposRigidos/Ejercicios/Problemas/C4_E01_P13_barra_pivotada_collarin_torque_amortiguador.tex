@@ -46,7 +46,7 @@ respectivamente (Figura \ref{fig:c4_e01_p13_barra_collarin}).
         \draw[thick, shading=axis, left color=gray!60, right color=white] (\d, \a-0.1) rectangle ++(0.2, 0.4);
 
         % --- RESORTE (esquemático sobre la barra) ---
-        \draw[decoration={aspect=0.3, segment length=2mm, amplitude=1.5mm, coil}, decorate]
+        \draw[decoration={aspect=0.3, segment length=2mm, amplitude=1.5mm, coil}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt]
             (0.1,0.05) -- (\d, {\a+0.05});
         \node[above right] at (3.2,\a+0.25) {$\mu$};
 
@@ -57,7 +57,7 @@ respectivamente (Figura \ref{fig:c4_e01_p13_barra_collarin}).
         \draw[|<->|] (0,-0.8) -- (\d,-0.8) node[midway, fill=white] {$d$};
 
         % --- TORQUE ---
-        \draw[->, thick, rotate around={-35:(O)}] (-0.3, 0.3) arc (135:225:0.5);
+        \draw[flecha, rotate around={-35:(O)}] (-0.3, 0.3) arc (135:225:0.5);
         \node at (-0.6, 0.5) {$\tau$};
     \end{tikzpicture}
     \caption{Barra pivotada en $O$ con collarín en una guía vertical.}
@@ -98,7 +98,7 @@ partícula proporcional a su velocidad, $f_c=-cv$ (Figura \ref{fig:c4_e01_p13_am
         \draw[thick, shading=axis, left color=gray!60, right color=white] (\d, \a-0.1) rectangle ++(0.2, 0.4);
 
         % --- RESORTE (esquemático sobre la barra) ---
-        \draw[decoration={aspect=0.3, segment length=2mm, amplitude=1.5mm, coil}, decorate]
+        \draw[decoration={aspect=0.3, segment length=2mm, amplitude=1.5mm, coil}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt]
             (0.1,0.05) -- (\d, {\a+0.05});
         \node[above right] at (3.2,\a+0.25) {$\mu$};
 
@@ -109,7 +109,7 @@ partícula proporcional a su velocidad, $f_c=-cv$ (Figura \ref{fig:c4_e01_p13_am
         \draw[|<->|] (0,-0.8) -- (\d,-0.8) node[midway, fill=white] {$d$};
 
         % --- TORQUE ---
-        \draw[->, thick, rotate around={-35:(O)}] (-0.3, 0.3) arc (135:225:0.5);
+        \draw[flecha, rotate around={-35:(O)}] (-0.3, 0.3) arc (135:225:0.5);
         \node at (-0.6, 0.5) {$\tau$};
 
         % --- AMORTIGUADOR ---
@@ -255,7 +255,7 @@ Aquí es donde analizamos la razón de por qué se mueve el cuerpo; primero siem
     \draw[->, azul] (O) -- (1.5,0) node[below right] {$F_x$};
     \fill (O) circle (2pt) node[below left] {$O$};
     % Torque externo
-    \draw[->, orange, line width=1.2pt] (170:0.8) arc (170:250:0.8) node[midway, left] {$\tau$};
+    \draw[flecha, orange] (170:0.8) arc (170:250:0.8) node[midway, left] {$\tau$};
     \fill (CM) circle (1.5pt) node[above] {$CM$};
     % Normal del collarín sobre la barra (perpendicular a la barra)
     \draw[->, green!60!black] (Collar) -- ++(130:1.2) node[above left] {$N_c$};
@@ -267,7 +267,7 @@ Aquí es donde analizamos la razón de por qué se mueve el cuerpo; primero siem
 \begin{tikzpicture}[>=Latex, line width=0.8pt]
     % --- DCL DEL COLLARÍN ---
     \coordinate (C) at (0,0);
-    \draw[fill=gray!20] (-0.3,-0.4) rectangle (0.3,0.4);
+    \draw[bloque] (-0.3,-0.4) rectangle (0.3,0.4);
     \draw[->, orange] (C) -- (220:1.8) node[below left] {$F_s$};
     \draw[->, azul] (C) -- (1.5,0) node[right] {$N_v$};
     \draw[->, green!60!black] (C) -- (-50:1.5) node[right] {$N_b$};
@@ -382,7 +382,7 @@ Voy a reutilizar el desarrollo anterior para agregar en $f_{roce}$ el roce visco
 \begin{center}
 \begin{tikzpicture}[>=Latex, line width=0.8pt]
     \coordinate (C) at (0,0);
-    \draw[fill=gray!20] (-0.3,-0.4) rectangle (0.3,0.4);
+    \draw[bloque] (-0.3,-0.4) rectangle (0.3,0.4);
     \draw[->, orange] (C) -- (220:1.8) node[below left] {$F_s$};
     \draw[->, azul] (C) -- (1.5,0) node[right] {$N_v$};
     \draw[->, green!60!black] (C) -- (-50:1.5) node[right] {$N_b$};

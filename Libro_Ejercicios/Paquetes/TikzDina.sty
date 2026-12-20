@@ -20,6 +20,105 @@
 \definecolor{gris1}{RGB}{44, 62, 80}
 \definecolor{myred}{RGB}{191, 0, 0}
 
+% =========================================================================
+% ESTILO DE FIGURAS · C+ SOMBREADO DETALLADO (variante latón y madera)
+% Estilos semánticos: las figuras dicen QUÉ es cada cosa (disco, bloque,
+% fuerza...) y aquí se decide CÓMO se ve. Para cambiar de variante basta
+% con cambiar los \colorlet de materiales.
+% =========================================================================
+\usetikzlibrary{patterns.meta, shadings, shadows}
+
+% --- Materiales ------------------------------------------------------------
+\providecolor{laton}{RGB}{196,150,64}
+\providecolor{madera}{RGB}{176,122,70}
+\colorlet{cDisco}{laton}            % discos, poleas, cilindros, aros
+\colorlet{cMasa}{laton}             % esferas y masas puntuales
+\colorlet{cBloque}{madera}          % bloques, carros, barras-cuerpo
+\colorlet{cMetal}{gray!65!black}    % ejes, varillas, vigas, horquillas
+\colorlet{cCuerda}{brown!55!black}  % cuerdas
+\colorlet{cSuelo}{brown!45!gray}    % suelos, techos y paredes
+\colorlet{cFuerza}{myred}           % fuerzas
+\colorlet{cCinem}{azul2}            % velocidades, rotaciones
+\colorlet{cBase}{green!45!black}    % vectores base
+
+% --- Sombreados con reflejo (luz desde arriba a la izquierda) -------------
+\pgfdeclareradialshading[cDisco]{discoBrillo}{\pgfpoint{-11bp}{11bp}}{%
+  color(0bp)=(cDisco!6!white); color(7bp)=(cDisco!22!white);
+  color(22bp)=(cDisco!55!white); color(34bp)=(cDisco!80!black);
+  color(50bp)=(cDisco!80!black)}
+\pgfdeclareradialshading[cDisco]{cuboBrillo}{\pgfpoint{-8bp}{8bp}}{%
+  color(0bp)=(cDisco!20!white); color(25bp)=(cDisco!75!black);
+  color(50bp)=(cDisco!60!black)}
+
+% --- Estilos semánticos -----------------------------------------------------
+\tikzset{
+  % Apoyos fijos: degradado + achurado
+  soporte/.style={top color=cSuelo!70, bottom color=cSuelo!8,
+     postaction={pattern={Lines[angle=45, distance=4pt, line width=0.35pt]},
+                 pattern color=cSuelo!90!black}},
+  suelo/.style={line width=1pt, cSuelo!40!black},
+  % Cuerpos
+  disco/.style={line width=0.9pt, draw=cDisco!40!black, shading=discoBrillo,
+     drop shadow={opacity=0.3, shadow xshift=1.1pt, shadow yshift=-1.1pt}},
+  aro/.style={line width=0.6pt, draw=cDisco!45!black, opacity=0.8},
+  cubo/.style={line width=0.6pt, draw=cDisco!35!black, shading=cuboBrillo},
+  eje/.style={line width=0.5pt, draw=black, fill=cMetal!20},
+  anillo/.style={line width=0.9pt, draw=cDisco!45!black, double=cDisco!45!white,
+     double distance=2.2pt},
+  bloque/.style={line width=0.9pt, draw=cBloque!35!black,
+     top color=cBloque!18!white, bottom color=cBloque!65!white,
+     drop shadow={opacity=0.3, shadow xshift=1.1pt, shadow yshift=-1.1pt},
+     path picture={
+       \draw[white, opacity=0.75, line width=1.3pt]
+         ([shift={(1.2pt,1.2pt)}]path picture bounding box.south west)
+         |- ([shift={(-1.2pt,-1.2pt)}]path picture bounding box.north east);
+       \draw[black, opacity=0.22, line width=1.3pt]
+         ([shift={(1.2pt,1.2pt)}]path picture bounding box.south west)
+         -| ([shift={(-1.2pt,-1.2pt)}]path picture bounding box.north east);}},
+  liston/.style={line width=0.8pt, draw=cBloque!35!black,           % barra-cuerpo (rotable)
+     top color=cBloque!22!white, bottom color=cBloque!70!white,
+     drop shadow={opacity=0.3, shadow xshift=0.9pt, shadow yshift=-0.9pt}},
+  masa/.style={line width=0.7pt, draw=cMasa!35!black, ball color=cMasa!70!white,
+     drop shadow={opacity=0.3, shadow xshift=0.8pt, shadow yshift=-0.8pt}},
+  % Metal y uniones
+  barra/.style={line width=2.4pt, draw=cMetal, double=cMetal!25!white,
+     double distance=0.9pt, line cap=round},
+  varilla/.style={line width=1.3pt, draw=cMetal, line cap=round},
+  viga/.style={line width=0.8pt, draw=cMetal!80!black,
+     top color=cMetal!15!white, bottom color=cMetal!65!white},
+  rueda/.style={line width=0.7pt, draw=black, ball color=cMetal!30!white},
+  cuerda/.style={line width=1pt, draw=cCuerda,
+     postaction={draw=white, opacity=0.45, line width=0.45pt,
+                 dash pattern=on 1pt off 1.6pt}},
+  resorte/.style={decorate, decoration={coil, aspect=0.6, segment length=2.6mm,
+     amplitude=1.7mm, pre length=2mm, post length=2mm},
+     line width=0.55pt, draw=cMetal!90!black, double=cMetal!12!white,
+     double distance=0.55pt},
+  % Líneas auxiliares
+  cota/.style={line width=0.4pt, dashed, black!70},
+  ref/.style={line width=0.4pt, dashed, gray},
+  cotaflecha/.style={|-{Latex[length=2.2mm]}, line width=0.45pt},
+  ejeXY/.style={-{Latex[length=2.2mm]}, line width=0.45pt},
+  ang/.style={-{Latex[length=1.8mm]}, line width=0.45pt},
+  % Vectores (con sombra sutil)
+  sombraV/.style={preaction={draw=black, opacity=0.18,
+     transform canvas={xshift=0.7pt, yshift=-0.7pt}}},
+  fuerza/.style={sombraV, -{Latex[length=3mm, width=2.2mm]}, line width=1.4pt, cFuerza},
+  cinem/.style={sombraV, -{Latex[length=2.6mm, width=2mm]}, line width=1.2pt, cCinem},
+  base/.style={sombraV, -{Latex[length=2.6mm, width=2mm]}, line width=1.1pt, cBase},
+  % Vector genérico: conserva el color que se le dé (bases de distintos marcos)
+  flecha/.style={sombraV, -{Latex[length=2.6mm, width=2mm]}, line width=1.1pt},
+  % Cuerpo de forma libre (polígonos, elipses): madera sin bisel
+  cuerpo/.style={line width=0.8pt, draw=cBloque!35!black,
+     top color=cBloque!18!white, bottom color=cBloque!65!white,
+     drop shadow={opacity=0.25, shadow xshift=0.9pt, shadow yshift=-0.9pt}},
+  % Puntos y etiquetas
+  punto/.style={black},
+  halo/.style={fill=white, fill opacity=0.75, text opacity=1, inner sep=1.2pt,
+               rounded corners=1.5pt},
+  etqF/.style={text=cFuerza}, etqC/.style={text=cCinem}, etqB/.style={text=cBase},
+}
+
 \setcounter{tocdepth}{3}
 
 

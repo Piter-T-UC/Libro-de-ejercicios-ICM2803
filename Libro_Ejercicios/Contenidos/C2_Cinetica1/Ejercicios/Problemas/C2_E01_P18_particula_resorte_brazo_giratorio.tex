@@ -27,23 +27,23 @@ Una partícula de masa $m$ está unida a un resorte lineal con constante elásti
         \coordinate (M) at (\ang+15:{\Lbar+\Lspring});
 
         % --- 1. Soporte y Pivote ---
-        \fill[pattern=north east lines] (-0.5, 0) rectangle (0.5, 0.2);
+        \fill[soporte] (-0.5, 0) rectangle (0.5, 0.2);
         \draw[thick] (-0.5, 0) -- (0.5, 0);
         \filldraw[gray] (O) circle (2pt);
         \node[below left, xshift=-3pt] at (O) {$O$};
 
         % --- 2. Brazo Giratorio ---
-        \draw[line width=3.5pt, black,line cap=round] (O) -- (P);
-        \draw[line width=3pt, gray!40,line cap=round] (O) -- (P);
+        \draw[barra, line width=0.98pt, double distance=1.5pt] (O) -- (P);
+        \draw[barra, line width=0.84pt, double distance=1.3pt] (O) -- (P);
         \draw[thick,line cap=round ] (O) -- (P) node[midway, above right] {$l$};
         \filldraw (P) circle (0.5pt) node[below left, yshift=5pt] {$P$};
         \filldraw (O) circle (0.5pt);
 
         % --- 3. Resorte y Masa ---
-        \draw[decoration={coil, aspect=0.4, segment length=3pt, amplitude=3pt, pre length=3pt, post length=3pt}, decorate, thick] (P) -- (M);
+        \draw[decoration={coil, aspect=0.4, segment length=3pt, amplitude=3pt, pre length=3pt, post length=3pt}, decorate, thick, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] (P) -- (M);
         \node at ($(P)!0.5!(M)$) [below left=2pt] {$K$};
         
-        \shadedraw[ball color=white] (M) circle (3.5pt) node[] {$m$};
+        \draw[masa] (M) circle (3.5pt) node[] {$m$};
 
         % --- 4. Cotas y Referencias ---
         % Referencia Vertical
@@ -51,11 +51,11 @@ Una partícula de masa $m$ está unida a un resorte lineal con constante elásti
         \draw[dashed, gray] (P) -- ++ (0, -2.0);
         
         % Ángulo omega*t (Referido al brazo)
-        \draw[->, thick] (0, -0.8) arc (-90:\ang:0.8);
+        \draw[flecha] (0, -0.8) arc (-90:\ang:0.8);
         \node at ({(\ang-90)/2}:1.1) {$\omega t$};
 
         % Ángulo theta (Referido a la masa - dibujado un poco más abajo)
-        \draw[->, thick] (P)++(0,-1.6) arc (-90:\ang+30:1.6) node[midway, above] {$\theta$};
+        \draw[flecha] (P)++(0,-1.6) arc (-90:\ang+30:1.6) node[midway, above] {$\theta$};
 
         % Cota r (Longitud del resorte)
         % Calculamos puntos desplazados para la cota paralela

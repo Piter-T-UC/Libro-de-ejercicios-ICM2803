@@ -24,16 +24,16 @@ Resuelva usando trabajo y energía:
         \def\xP{4.5}      % posición de la abrazadera: x [u]
 
         % --- VARILLA Y PAREDES ---
-        \draw[line width=4pt, gray!35] (0,0) -- (\Lv,0);
-        \fill[pattern=north east lines] (-0.2,-0.45) rectangle (0,0.45);
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (0,0) -- (\Lv,0);
+        \fill[soporte] (-0.2,-0.45) rectangle (0,0.45);
         \draw[thick] (0,-0.45) -- (0,0.45);
         \draw[thick] (\Lv,-0.45) -- (\Lv,0.45);
-        \fill[pattern=north east lines] (\Lv,-0.45) rectangle ({\Lv+0.2},0.45);
+        \fill[soporte] (\Lv,-0.45) rectangle ({\Lv+0.2},0.45);
 
         % --- RESORTE, ANCLAJE Q Y ABRAZADERA P ---
-        \draw[decorate, decoration={coil, aspect=0.4, segment length=3pt, amplitude=3pt}, thick] (\xQ,0) -- (\xP,0);
-        \shadedraw[ball color=white!90] (\xQ,0) circle (0.13);
-        \shadedraw[ball color=gray!30] (\xP,0) circle (0.13);
+        \draw[decorate, decoration={coil, aspect=0.4, segment length=3pt, amplitude=3pt}, thick, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] (\xQ,0) -- (\xP,0);
+        \draw[masa] (\xQ,0) circle (0.13);
+        \draw[masa] (\xP,0) circle (0.13);
         \node[below=5pt] at (\xQ,0) {$Q$};
         \node[below=5pt] at (\xP,0) {$P$};
         \node[above=4pt] at ({(\xQ+\xP)/2},0) {$k$};
@@ -68,11 +68,11 @@ Sobre la abrazadera actúan el resorte y la reacción de la varilla. La reacció
 \textbf{Diagrama de cuerpo libre}
 \begin{center}
     \begin{tikzpicture}[>=Latex, scale=1.2]
-        \draw[line width=4pt, gray!35] (-1.5,0) -- (2.5,0);
-        \shadedraw[ball color=gray!30] (0,0) circle (0.14);
-        \draw[->, thick, myred] (0,0) -- (-1.2,0) node[midway, above] {$k\delta$};
-        \draw[->, thick, myred] (0,0) -- (0,0.9) node[above] {$N$};
-        \draw[->, thick, azul] (0,-0.3) -- (1.2,-0.3) node[midway, below] {$\dot{x}$};
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (-1.5,0) -- (2.5,0);
+        \draw[masa] (0,0) circle (0.14);
+        \draw[flecha, myred] (0,0) -- (-1.2,0) node[midway, above] {$k\delta$};
+        \draw[flecha, myred] (0,0) -- (0,0.9) node[above] {$N$};
+        \draw[flecha, azul] (0,-0.3) -- (1.2,-0.3) node[midway, below] {$\dot{x}$};
     \end{tikzpicture}
 \end{center}
 La fuerza del resorte sobre $P$ vale $\vec{F}_s=-k\delta\,\vec{e}_x$ (en la figura, con $\delta>0$, tira hacia $Q$).

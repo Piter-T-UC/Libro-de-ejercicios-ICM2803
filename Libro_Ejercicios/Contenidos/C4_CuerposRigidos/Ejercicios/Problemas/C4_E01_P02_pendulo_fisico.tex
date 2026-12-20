@@ -19,29 +19,33 @@ Una barra delgada y uniforme de masa $m$ y longitud $L$ está articulada sin fri
         % --- PARÁMETROS ---
         \def\Lb{2.2}      % Longitud de la barra
         \def\Ang{35}      % Ángulo respecto a la vertical [grados]
+        \def\hb{0.06}     % Semiancho de la barra (solo dibujo)
 
         % --- SOPORTES Y ELEMENTOS FIJOS ---
         \coordinate (O) at (0,0);
-        \draw[pattern=north east lines, pattern color=gray!60] (-0.35,0.12) rectangle (0.35,0.34);
-        \draw[thick] (-0.4,0.12) -- (0.4,0.12);
-        \draw[dashed, gray] (O) -- (0,-\Lb-0.35);
+        \path[soporte] (-0.4,0.14) rectangle (0.4,0.36);
+        \draw[suelo] (-0.4,0.14) -- (0.4,0.14);
+        \draw[viga] (-0.1,0.14) -- (0.1,0.14) -- (0.05,0) -- (-0.05,0) -- cycle;
+        \draw[ref] (O) -- (0,-\Lb-0.35);
 
         % --- GEOMETRÍA PRINCIPAL ---
         \coordinate (G) at ({\Lb/2*sin(\Ang)}, {-\Lb/2*cos(\Ang)});
         \coordinate (E) at ({\Lb*sin(\Ang)}, {-\Lb*cos(\Ang)});
-        \draw[line width=4pt, line cap=round, color=gray!30] (O) -- (E);
-        \draw[line width=2pt, line cap=round] (O) -- (E);
-        \draw[fill=white, thick] (O) circle (2pt);
+        \begin{scope}[rotate={-90+\Ang}]
+            \draw[liston] (-\hb,-\hb) rectangle (\Lb+\hb,\hb);
+        \end{scope}
+        \draw[cubo] (O) circle (2.6pt);
+        \draw[eje] (O) circle (0.8pt);
 
         % --- VECTORES Y FUERZAS ---
-        \draw[->, thick, myred] (G) -- ++(0,-0.85) node[below, color=myred] {$m\vec{g}$};
+        \draw[fuerza] (G) -- ++(0,-0.85) node[below, etqF] {$m\vec{g}$};
 
         % --- ANOTACIONES Y ETIQUETAS ---
-        \node[left=3pt] at (O) {$O$};
-        \filldraw (G) circle (1.4pt) node[right=3pt] {$G$};
-        \filldraw (E) circle (1pt);
-        \node at ($(O)!0.3!(E)+({\Ang}:0.22)$) {$L$};
-        \draw[->] (0,-0.95) arc (-90:{-90+\Ang}:0.95);
+        \node[left=4pt] at (O) {$O$};
+        \fill[punto] (G) circle (1.2pt);
+        \node[right=4pt] at (G) {$G$};
+        \node at ($(O)!0.3!(E)+({\Ang}:0.24)$) {$L$};
+        \draw[ang] (0,-0.95) arc (-90:{-90+\Ang}:0.95);
         \node at ({-90+\Ang/2}:1.17) {$\theta$};
 
     \end{tikzpicture}

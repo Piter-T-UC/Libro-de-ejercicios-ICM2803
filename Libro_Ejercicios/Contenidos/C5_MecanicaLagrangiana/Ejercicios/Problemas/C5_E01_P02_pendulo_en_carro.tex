@@ -27,39 +27,41 @@ Un carro de masa $M$ puede deslizar sin fricción a lo largo de un riel horizont
 
         % --- SOPORTES Y ELEMENTOS FIJOS ---
         % Riel: viga horizontal empotrada en ambos extremos
-        \fill[pattern=north east lines, pattern color=gray!60] (-2.25,0.95) rectangle (-2.05,1.85);
-        \fill[pattern=north east lines, pattern color=gray!60] (3.05,0.95) rectangle (3.25,1.85);
-        \draw[thick] (-2.05,0.95) -- (-2.05,1.85);
-        \draw[thick] (3.05,0.95) -- (3.05,1.85);
-        \draw[thick, fill=gray!40] (-2.05,\yV) rectangle (3.05,{\yV+0.1});
+        \path[soporte] (-2.3,0.95) rectangle (-2.05,1.85);
+        \path[soporte] (3.05,0.95) rectangle (3.3,1.85);
+        \draw[suelo] (-2.05,0.95) -- (-2.05,1.85);
+        \draw[suelo] (3.05,0.95) -- (3.05,1.85);
+        \draw[viga] (-2.05,\yV) rectangle (3.05,{\yV+0.12});
 
         % --- GEOMETRÍA PRINCIPAL ---
         % Carro: ruedas sobre la viga y cuerpo colgando bajo ella
-        \draw[thick, fill=white] (\xC-0.35,{\yV+0.1+\rw}) circle (\rw);
-        \draw[thick, fill=white] (\xC+0.35,{\yV+0.1+\rw}) circle (\rw);
-        \draw[thick] (\xC-0.35,{\yV+0.1+\rw}) -- (\xC-0.35,1.18);
-        \draw[thick] (\xC+0.35,{\yV+0.1+\rw}) -- (\xC+0.35,1.18);
-        \draw[thick, fill=gray!20] (\xC-0.6,0.78) rectangle (\xC+0.6,1.18);
-        \node at (\xC,0.98) {$M$};
+        \draw[varilla] (\xC-0.35,{\yV+0.12+\rw}) -- (\xC-0.35,1.18);
+        \draw[varilla] (\xC+0.35,{\yV+0.12+\rw}) -- (\xC+0.35,1.18);
+        \draw[rueda] (\xC-0.35,{\yV+0.12+\rw}) circle (\rw);
+        \draw[rueda] (\xC+0.35,{\yV+0.12+\rw}) circle (\rw);
+        \fill (\xC-0.35,{\yV+0.12+\rw}) circle (0.5pt);
+        \fill (\xC+0.35,{\yV+0.12+\rw}) circle (0.5pt);
+        \draw[bloque] (\xC-0.6,0.78) rectangle (\xC+0.6,1.18);
+        \node[halo] at (\xC,0.98) {$M$};
         % Péndulo
         \coordinate (O) at (\xC,0.78);
-        \draw[dashed, gray] (O) -- ($(O)+(0,-\lc-0.3)$);
+        \draw[ref] (O) -- ($(O)+(0,-\lc-0.3)$);
         \coordinate (P) at ($(O)+({\lc*sin(\Ang)}, {-\lc*cos(\Ang)})$);
-        \draw[thick] (O) -- (P);
-        \filldraw (O) circle (1.2pt);
-        \filldraw[fill=gray!25, thick] (P) circle (4pt);
+        \draw[barra] (O) -- (P);
+        \draw[cubo] (O) circle (2.6pt);
+        \draw[masa] (P) circle (5pt);
 
         % --- SISTEMAS DE COORDENADAS ---
-        \draw[gray] (\xRef,{\yV+0.1}) -- (\xRef,2.2);
-        \draw[gray] (\xC,{\yV+0.1+2*\rw+0.05}) -- (\xC,2.2);
-        \draw[->, thick] (\xRef,2.05) -- (\xC,2.05) node[midway, above] {$x$};
+        \draw[ref] (\xRef,{\yV+0.12}) -- (\xRef,2.25);
+        \draw[ref] (\xC,{\yV+0.12+2*\rw+0.05}) -- (\xC,2.25);
+        \draw[cotaflecha] (\xRef,2.1) -- (\xC,2.1) node[midway, above] {$x$};
 
         % --- ANOTACIONES Y ETIQUETAS ---
-        \node[below left=0pt] at (O) {$O$};
-        \node[right=6pt] at (P) {$m$};
-        \node at ($(O)!0.5!(P)+({\Ang}:0.17)$) {$\ell$};
-        \draw[->] ($(O)+(0,-0.6)$) arc (-90:{-90+\Ang}:0.6);
-        \node at ($(O)+({-90+\Ang/2}:0.82)$) {$\theta$};
+        \node[below left=1pt] at (O) {$O$};
+        \node[right=7pt] at (P) {$m$};
+        \node at ($(O)!0.5!(P)+({\Ang}:0.2)$) {$\ell$};
+        \draw[ang] ($(O)+(0,-0.62)$) arc (-90:{-90+\Ang}:0.62);
+        \node at ($(O)+({-90+\Ang/2}:0.84)$) {$\theta$};
 
     \end{tikzpicture}
     \caption{Péndulo de masa $m$ suspendido de un carro de masa $M$ que desliza sin fricción sobre un riel horizontal.}

@@ -20,26 +20,28 @@ Un aro delgado (anillo) homogéneo de masa $m$ y radio $R$ descansa sobre un pla
         \def\Rr{1.3}      % Radio del aro
 
         % --- SOPORTES Y ELEMENTOS FIJOS ---
-        \fill[pattern=north east lines, pattern color=gray!60] (-2.5,-0.32) rectangle (3.6,0);
-        \draw[thick] (-2.5,0) -- (3.6,0);
+        \path[soporte] (-2.5,-0.32) rectangle (3.6,0);
+        \draw[suelo] (-2.5,0) -- (3.6,0);
 
         % --- GEOMETRÍA PRINCIPAL ---
         \coordinate (G) at (0,\Rr);
         \coordinate (C) at (0,0);
-        \draw[thick] (G) circle (\Rr);
-        \draw[dashed] (G) -- ($(G)+(-45:\Rr)$);
+        \draw[anillo] (G) circle (\Rr);
+        \draw[cota] (G) -- ($(G)+(-45:\Rr)$);
+        \draw[cubo] (G) circle (2.6pt);
 
         % --- VECTORES Y FUERZAS ---
         % Rotación horaria: el aro rueda hacia la derecha
-        \draw[->, thick, azul] ([shift={(155:0.55*\Rr)}]G) arc (155:40:0.55*\Rr);
-        \draw[->, thick, azul] (G) -- ++(1.8,0) node[right, color=azul] {$\vec{F}$};
-        \draw[->, thick, myred] (G) -- ++(0,-0.55) node[left, color=myred] {$m\vec{g}$};
-        \draw[->, thick] ($(C)+(0.13,0)$) -- ++(0,0.5) node[right] {$N$};
-        \draw[->, thick, gris1] (C) -- ++(-0.95,0) node[left, color=gris1] {$f$};
+        \draw[cinem] ([shift={(155:0.55*\Rr)}]G) arc (155:40:0.55*\Rr);
+        \draw[fuerza] (G) -- ++(1.8,0) node[right, etqF] {$\vec{F}$};
+        \draw[fuerza] (G) -- ++(0,-0.55) node[left, etqF] {$m\vec{g}$};
+        \draw[fuerza] ($(C)+(0.13,0)$) -- ++(0,0.5) node[right, etqF] {$N$};
+        \draw[fuerza] (C) -- ++(-0.95,0) node[left, etqF, halo] {$f$};
 
         % --- ANOTACIONES Y ETIQUETAS ---
-        \filldraw (G) circle (1.4pt) node[above left] {$G$};
-        \filldraw (C) circle (1pt) node[below right] {$C$};
+        \node[above left=2pt] at (G) {$G$};
+        \fill[punto] (C) circle (1pt);
+        \node[halo, below right] at (C) {$C$};
         \node at ($(G)+(-45:0.62*\Rr)+(45:0.17)$) {$R$};
 
     \end{tikzpicture}

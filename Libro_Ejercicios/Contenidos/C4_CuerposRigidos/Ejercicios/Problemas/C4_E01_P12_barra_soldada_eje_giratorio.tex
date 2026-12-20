@@ -31,18 +31,18 @@ en el instante mostrado (Figura \ref{fig:c4_e01_p12_barra_eje}).
         % --- SOPORTES A Y B ---
         \draw[thick] (-3.2, 0.2) rectangle (-2.8, -0.2);
         \node at (-3, 0.4) {$A$};
-        \fill[pattern=north east lines] (-3.3, -0.2) rectangle (-2.7, -0.4);
+        \fill[soporte] (-3.3, -0.2) rectangle (-2.7, -0.4);
         \draw (-3.3, -0.2) -- (-2.7, -0.2);
 
         \draw[thick] (2.8, 0.2) rectangle (3.2, -0.2);
         \node at (3, 0.4) {$B$};
-        \fill[pattern=north east lines] (2.7, -0.2) rectangle (3.3, -0.4);
+        \fill[soporte] (2.7, -0.2) rectangle (3.3, -0.4);
         \draw (2.7, -0.2) -- (3.3, -0.2);
 
         % --- BARRA SÓLIDA ---
         \begin{scope}[rotate=\ang]
-            \draw[line width=4pt, line cap=round] (-2,0) -- (4,0);
-            \draw[line width=3pt, line cap=round, gray] (-2,0) -- (4,0);
+            \draw[barra, line width=1.1pt, double distance=1.8pt] (-2,0) -- (4,0);
+            \draw[barra, line width=0.84pt, double distance=1.3pt] (-2,0) -- (4,0);
             % Líneas de cota
             \draw[dashed, thin] (0,0) -- (0,0.5);
             \draw[dashed, thin] (4,0) -- (4,0.5);
@@ -58,7 +58,7 @@ en el instante mostrado (Figura \ref{fig:c4_e01_p12_barra_eje}).
         \node at (1.1, 0.3) {$60^\circ$};
 
         % --- VELOCIDAD ANGULAR ---
-        \draw[thick, ->] (2.2, -0.2) arc (-150:150:0.2 and 0.5);
+        \draw[flecha] (2.2, -0.2) arc (-150:150:0.2 and 0.5);
         \node at (2, -0.4) {$\omega$};
 
         % --- PUNTO DE SOLDADURA ---
@@ -109,7 +109,7 @@ Por lo tanto, la distancia entre el origen $O$ y el centro de masa es $d = \frac
     \coordinate (O) at (0,0);
     \coordinate (Inf) at (240:1.33);
     \coordinate (Sup) at (60:2.66);
-    \draw[line width=4pt, line cap=round, black!80] (Inf) -- (Sup);
+    \draw[barra, line width=1.1pt, double distance=1.8pt] (Inf) -- (Sup);
 
     % Marcación del CM
     \coordinate (CM) at (60:0.66);
@@ -123,7 +123,7 @@ Por lo tanto, la distancia entre el origen $O$ y el centro de masa es $d = \frac
         node[midway, left, font=\small] {$d = l/6$};
 
     % Eje principal transversal en CM
-    \draw[->, gray, thick] (CM) -- ($(CM)+(150:1.2)$) node[left] {$\vec{e}_2^{cm}$};
+    \draw[flecha, gray] (CM) -- ($(CM)+(150:1.2)$) node[left] {$\vec{e}_2^{cm}$};
 
     % Ángulo de inclinación de la barra y eje de rotación
     \draw[thick] (0.5,0) arc (0:60:0.5);
@@ -183,8 +183,8 @@ Para resolver por integración, definimos el eje $x$ coincidente con el eje de r
 \begin{center}
 \begin{tikzpicture}[scale=1.4, >=Latex]
     % Ejes fijos
-    \draw[->, thick, gray!80] (-1.5,0) -- (4,0) node[right, black] {$x$ (eje de rotación)};
-    \draw[->, thick, gray!80] (0,-1) -- (0,3) node[above, black] {$y$};
+    \draw[flecha, gray!80] (-1.5,0) -- (4,0) node[right, black] {$x$ (eje de rotación)};
+    \draw[flecha, gray!80] (0,-1) -- (0,3) node[above, black] {$y$};
     \node[above left] at (-0.15,-0.15) {$O$};
 
     % Coordenadas principales
@@ -193,7 +193,7 @@ Para resolver por integración, definimos el eje $x$ coincidente con el eje de r
     \coordinate (P2) at (60:2.66);
 
     % Barra sólida
-    \draw[line width=3.5pt, line cap=round, black!85] (P1) -- (P2);
+    \draw[barra, line width=0.98pt, double distance=1.5pt] (P1) -- (P2);
 
     % Elemento diferencial dm
     \coordinate (DM) at (60:1.8);
@@ -204,7 +204,7 @@ Para resolver por integración, definimos el eje $x$ coincidente con el eje de r
     \draw[dashed, myred!60, thin] (DM) -- (0,1.558) node[left, xshift=-2pt, font=\small, black] {$y = \xi \sin 60^\circ$};
 
     % Vector posición xi, desplazado lateralmente para no pisar la barra
-    \draw[->, azul, thick] (0.1,0.05) -- ($(DM)+(0.1,0.05)$) node[midway, right, xshift=2pt] {$\xi$};
+    \draw[flecha, azul] (0.1,0.05) -- ($(DM)+(0.1,0.05)$) node[midway, right, xshift=2pt] {$\xi$};
 
     % Ángulo de inclinación
     \draw[->] (0.4,0) arc (0:60:0.4) node[midway, right] {\small $60^\circ$};
@@ -216,7 +216,7 @@ Para resolver por integración, definimos el eje $x$ coincidente con el eje de r
     \end{scope}
 
     % Velocidad angular
-    \draw[->, thick] (3.5,0.5) arc (120:-120:0.3 and 0.6);
+    \draw[flecha] (3.5,0.5) arc (120:-120:0.3 and 0.6);
     \node[below] at (3.8,0) {$\omega$};
 \end{tikzpicture}
 \end{center}

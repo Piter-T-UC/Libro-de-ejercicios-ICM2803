@@ -20,31 +20,36 @@ Una esfera sólida homogénea de masa $m$ y radio $r$ rueda sin deslizar dentro 
         \def\Rb{2.2}      % Radio del cuenco
         \def\rs{0.55}     % Radio de la esfera
         \def\Ang{30}      % Ángulo phi respecto a la vertical [grados]
+        \def\ec{0.2}      % Espesor del cuenco (solo dibujo)
 
         % --- SOPORTES Y ELEMENTOS FIJOS ---
-        \draw[very thick] (205:\Rb) arc (205:335:\Rb);
+        \path[soporte] (205:\Rb) arc (205:335:\Rb) -- (335:{\Rb+\ec})
+            arc (335:205:{\Rb+\ec}) -- cycle;
+        \draw[suelo] (205:\Rb) arc (205:335:\Rb);
         \coordinate (O) at (0,0);
-        \draw[dashed, gray] (O) -- (0,-\Rb-0.2);
+        \draw[ref] (O) -- (0,-\Rb-0.2);
 
         % --- PUNTOS (G centro de la esfera, C contacto) ---
         \coordinate (G) at ({(\Rb-\rs)*sin(\Ang)}, {-(\Rb-\rs)*cos(\Ang)});
         \coordinate (C) at ({\Rb*sin(\Ang)}, {-\Rb*cos(\Ang)});
 
         % --- GEOMETRÍA PRINCIPAL ---
-        \draw[dashed] (O) -- (C);
-        \draw[thick, fill=gray!15] (G) circle (\rs);
-        \draw[dashed] (G) -- (C);
+        \draw[cota] (O) -- (G);
+        \draw[masa] (G) circle (\rs);
+        \draw[cota] (G) -- (C);
 
         % --- VECTORES Y FUERZAS ---
-        \draw[->, thick, myred] (G) -- ++(0,-0.9) node[below, color=myred] {$m\vec{g}$};
+        \draw[fuerza] (G) -- ++(0,-0.9) node[below, etqF, halo] {$m\vec{g}$};
 
         % --- ANOTACIONES Y ETIQUETAS ---
         \filldraw (O) circle (1pt) node[above=1pt] {$O$};
-        \filldraw (G) circle (1.2pt) node[above right] {$G$};
-        \filldraw (C) circle (1pt) node[below right] {$C$};
+        \fill[punto] (G) circle (1.2pt);
+        \node[halo, above right] at (G) {$G$};
+        \fill[punto] (C) circle (1pt);
+        \node[halo, below right] at (C) {$C$};
         \node at ($(O)!0.45!(G)+({90-\Ang}:0.32)$) {$R-r$};
-        \node at ($(G)!0.55!(C)+({90-\Ang}:0.16)$) {$r$};
-        \draw[->] (0,-0.85) arc (-90:{-90+\Ang}:0.85);
+        \node[halo] at ($(G)!0.55!(C)+({90-\Ang}:0.16)$) {$r$};
+        \draw[ang] (0,-0.85) arc (-90:{-90+\Ang}:0.85);
         \node at ({-90+\Ang/2}:1.05) {$\phi$};
 
     \end{tikzpicture}

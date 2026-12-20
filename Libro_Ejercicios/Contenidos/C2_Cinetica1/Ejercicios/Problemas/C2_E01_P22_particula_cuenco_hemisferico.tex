@@ -29,15 +29,15 @@ Una partícula de masa $m$ se desliza sin fricción a lo largo del interior de u
         \coordinate (M) at ({\R*cos(\ph)*(cos(\th)+\kx*sin(\th))},{\R*(cos(\ph)*\ky*sin(\th)-sin(\ph))});
 
         % --- CUENCO ---
-        \shade[inner color=gray!5, outer color=gray!35] (-\R,0) arc (180:360:\R) -- cycle;
+        \draw[cuerpo] (-\R,0) arc (180:360:\R) -- cycle;
         \draw[thick] (-\R,0) arc (180:360:\R);
         \draw[thick, domain=0:360, samples=60, smooth, variable=\t]
             plot ({\R*(cos(\t)+\kx*sin(\t))},{\R*\ky*sin(\t)}) -- cycle;
 
         % --- EJES ---
-        \draw[->, thick] (O) -- (3.0,0) node[right] {$\vec{E}_x$};
-        \draw[->, thick] (O) -- (-0.9,-0.75) node[below left] {$\vec{E}_y$};
-        \draw[->, thick] (O) -- (0,-2.9) node[below] {$\vec{E}_z$};
+        \draw[flecha] (O) -- (3.0,0) node[right] {$\vec{E}_x$};
+        \draw[flecha] (O) -- (-0.9,-0.75) node[below left] {$\vec{E}_y$};
+        \draw[flecha] (O) -- (0,-2.9) node[below] {$\vec{E}_z$};
 
         % --- ÁNGULOS ---
         \draw[dashed] (O) -- (Q);
@@ -50,12 +50,12 @@ Una partícula de masa $m$ se desliza sin fricción a lo largo del interior de u
         % --- PUNTOS Y PARTÍCULA ---
         \filldraw (O) circle (1.2pt) node[above left] {$O$};
         \filldraw (Q) circle (1.2pt) node[right] {$Q$};
-        \shadedraw[ball color=gray!20] (M) circle (3.5pt);
+        \draw[masa] (M) circle (3.5pt);
         \node[right=3pt] at (M) {$m$};
         \node[left=2pt, xshift=-4pt] at ($(O)!0.5!(M)$) {$R$};
 
         % --- GRAVEDAD ---
-        \draw[->, very thick] (3.4,1.0) -- (3.4,0.2) node[midway, right] {$\vec{g}$};
+        \draw[flecha] (3.4,1.0) -- (3.4,0.2) node[midway, right] {$\vec{g}$};
     \end{tikzpicture}
     \caption{Partícula dentro de un cuenco hemisférico fijo.}
     \label{fig:c2_e01_p22_cuenco}

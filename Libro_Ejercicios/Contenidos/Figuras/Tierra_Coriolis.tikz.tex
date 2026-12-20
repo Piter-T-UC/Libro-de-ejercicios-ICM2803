@@ -33,6 +33,21 @@
     \draw[myarr,red] (SW) to[out=-20,in=-140]++ ( 10:0.38*\E);
   \end{scope}
   
+  % --- SOPORTE DE GLOBO TERRÁQUEO (latón y madera) ---
+  \fill[black, opacity=0.12] (0,-1.86*\E) ellipse ({0.62*\E} and {0.07*\E});
+  \draw[line width=1.6pt, draw=laton!45!black, line cap=round]
+       (-101:1.12*\E) -- (0,-1.62*\E);
+  \draw[line width=0.6pt, draw=laton!45!black, top color=madera!25!white,
+        bottom color=madera!75!black]
+       (-0.5*\E,-1.85*\E) -- (0.5*\E,-1.85*\E) -- (0.22*\E,-1.62*\E)
+       -- (-0.22*\E,-1.62*\E) -- cycle;
+  \draw[line width=2.4pt, draw=laton!50!black, line cap=round]
+       (79:1.12*\E) arc (79:259:1.12*\E);
+  \draw[line width=1.1pt, draw=laton!55!white, line cap=round]
+       (79:1.12*\E) arc (79:259:1.12*\E);
+  \fill[laton!50!black] (79:1.12*\E) circle (0.025*\E)
+                        (-101:1.12*\E) circle (0.025*\E);
+
   \node at (108-11:1.2*\E) {};
   \node at (180-11:1.2*\E) {};
   \node at (   -11:1.2*\E) {};

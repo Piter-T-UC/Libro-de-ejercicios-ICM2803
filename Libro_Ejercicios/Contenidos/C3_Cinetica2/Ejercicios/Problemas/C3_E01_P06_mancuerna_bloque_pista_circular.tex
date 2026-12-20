@@ -29,18 +29,18 @@ Una mancuerna constituida por dos partículas $A$ y $B$, de masa $m$ cada una, s
 
         % --- 1. Suelo ---
         \draw[thick] (-4, -\BlockSize) -- (4, -\BlockSize);
-        \fill[pattern=north east lines] (-4, -\BlockSize-0.2) rectangle (4, -\BlockSize);
+        \fill[soporte] (-4, -\BlockSize-0.2) rectangle (4, -\BlockSize);
 
         % --- 2. Bloque M ---
         % El bloque es un rectángulo con un agujero circular
-        \fill[gray!5, even odd rule] 
+        \draw[bloque, even odd rule] 
             (-\BlockSize, -\BlockSize) rectangle (\BlockSize, \BlockSize)
             (0,0) circle (\R);
         \draw[thick] (-\BlockSize, -\BlockSize) rectangle (\BlockSize, \BlockSize);
         \draw[thick] (0,0) circle (\R);
         
         % Hachurado en el borde interior de la pista (estilo técnico)
-        \path[pattern=north east lines, pattern color=gray!80, even odd rule] (0,0) circle (\R+0.2) circle (\R+0.4);
+        \path[soporte, even odd rule] (0,0) circle (\R+0.2) circle (\R+0.4);
         \filldraw[white, draw= black] (0,0) circle (\R+0.2);
         
         % Etiqueta del Bloque
@@ -54,15 +54,15 @@ Una mancuerna constituida por dos partículas $A$ y $B$, de masa $m$ cada una, s
             \filldraw (C) circle (1pt) node[below left, font=\footnotesize] {$C$};
 
             % Barra AB (Perpendicular a OC)
-            \draw[line width=3pt, gray!40] (-\halfL, -\distA) -- (\halfL, -\distA);
+            \draw[barra, line width=0.84pt, double distance=1.3pt] (-\halfL, -\distA) -- (\halfL, -\distA);
             \draw[thick] (-\halfL, -\distA) -- (\halfL, -\distA);
 
             % Partículas
             \coordinate (A) at (-\halfL, -\distA);
             \coordinate (B) at (\halfL, -\distA);
 
-            \shadedraw[ball color=gray!40] (A) circle (0.2) node[above right, xshift=5pt] {$A$};
-            \shadedraw[ball color=gray!40] (B) circle (0.2) node[above right, xshift=5pt] {$B$};
+            \draw[masa] (A) circle (0.2) node[above right, xshift=5pt] {$A$};
+            \draw[masa] (B) circle (0.2) node[above right, xshift=5pt] {$B$};
             \node[ font=\footnotesize] at (A) {$m$};
             \node[ font=\footnotesize] at (B) {$m$};
 
@@ -86,7 +86,7 @@ Una mancuerna constituida por dos partículas $A$ y $B$, de masa $m$ cada una, s
         \draw[|->, thick] (0.5, -\BlockSize-0.5) -- (1.5, -\BlockSize-0.5) node[midway, above] {$x$};
         
         % Gravedad
-        \draw[->, thick] (3.5, 0.5) -- (3.5, -0.5) node[midway, right] {$\mathbf{g}$};
+        \draw[flecha] (3.5, 0.5) -- (3.5, -0.5) node[midway, right] {$\mathbf{g}$};
 
     \end{tikzpicture}
     \caption{Sistema de mancuerna deslizante dentro de un bloque móvil con cavidad circular.}
@@ -115,12 +115,12 @@ Para este caso podemos darnos cuenta de que tenemos dos cuerpos rígidos, el blo
     \draw[dashed, gray] (0,0) -- (0,-\R);
 
     % --- BASE FIJA (e_x hacia abajo, e_y hacia la derecha) ---
-    \draw[->, thick, myred] (0,0) -- (0,-\len) node[below left] {$\vec{e}_x$};
-    \draw[->, thick, myred] (0,0) -- (\len,0) node[right] {$\vec{e}_y$};
+    \draw[flecha, myred] (0,0) -- (0,-\len) node[below left] {$\vec{e}_x$};
+    \draw[flecha, myred] (0,0) -- (\len,0) node[right] {$\vec{e}_y$};
 
     % --- BASE MÓVIL ---
-    \draw[->, thick, azul] (0,0) -- ({-90+\ang}:\len) node[below right] {$\vec{e}_r$};
-    \draw[->, thick, azul] (0,0) -- ({\ang}:\len) node[above right] {$\vec{e}_\theta$};
+    \draw[flecha, azul] (0,0) -- ({-90+\ang}:\len) node[below right] {$\vec{e}_r$};
+    \draw[flecha, azul] (0,0) -- ({\ang}:\len) node[above right] {$\vec{e}_\theta$};
     \draw[dashed] (0,0) -- ({-90+\ang}:\R);
 
     % --- ÁNGULO ---
@@ -182,15 +182,15 @@ $$\mathbf{r}_P = \mathbf{r}_O + \mathbf{R}\,\mathbf{r}'_{P/O}, \qquad
         \filldraw (0,0) circle (1.5pt) node[above left] {$O$};
         \draw[->, gray, dashed] (0,0) -- (0, -1.5) node[right] {$\vec{e}_x$};
         \draw[->, gray, dashed] (0,0) -- (1.5, 0) node[above] {$\vec{e}_y$};
-        \draw[thick, ->, myred] (0,0) -- (0, -2.2) node[right] {$\vec{F}_g^O$};
-        \draw[thick, ->, myred] (-0.5, -\BlockSize) -- (-0.5, -\BlockSize+2) node[left] {$\vec{N}_O$};
+        \draw[flecha, myred] (0,0) -- (0, -2.2) node[right] {$\vec{F}_g^O$};
+        \draw[flecha, myred] (-0.5, -\BlockSize) -- (-0.5, -\BlockSize+2) node[left] {$\vec{N}_O$};
         \begin{scope}[rotate=-\ang]
             \coordinate (posA) at (-\halfL, -\distA);
             \coordinate (posB) at (\halfL, -\distA);
         \end{scope}
-        \draw[thick, ->, myred] (posA) -- ($(posA)!-1.3cm!(0,0)$) node[left] {$-\vec{N}_A$};
+        \draw[flecha, myred] (posA) -- ($(posA)!-1.3cm!(0,0)$) node[left] {$-\vec{N}_A$};
         \draw[dashed, gray] (0,0) -- (posA);
-        \draw[thick, ->, myred] (posB) -- ($(posB)!-1.3cm!(0,0)$) node[right] {$-\vec{N}_B$};
+        \draw[flecha, myred] (posB) -- ($(posB)!-1.3cm!(0,0)$) node[right] {$-\vec{N}_B$};
         \draw[dashed, gray] (0,0) -- (posB);
     \end{scope}
 
@@ -198,14 +198,14 @@ $$\mathbf{r}_P = \mathbf{r}_O + \mathbf{R}\,\mathbf{r}'_{P/O}, \qquad
     \begin{scope}[xshift=-6cm, yshift=-8cm]
         \node[font=\bfseries] at (0, 2.5) {DCL: Partícula $A$};
         \coordinate (A) at (0,0);
-        \shadedraw[ball color=gray!40] (A) circle (0.3) node[above right, xshift=5pt] {$A$};
-        \draw[thick, ->, myred] (A) -- (0, -2) node[right] {$\vec{F}_g^A$};
+        \draw[masa] (A) circle (0.3) node[above right, xshift=5pt] {$A$};
+        \draw[flecha, myred] (A) -- (0, -2) node[right] {$\vec{F}_g^A$};
         \begin{scope}[rotate=-\ang]
             \coordinate (dirOA) at (\halfL, \distA);
             \draw[dashed, gray] (A) -- ($(A)!2cm!(dirOA)$) node[above] {hacia $O$};
-            \draw[thick, ->, myred] (A) -- ($(A)!1.5cm!(dirOA)$) node[right] {$\vec{N}_A$};
+            \draw[flecha, myred] (A) -- ($(A)!1.5cm!(dirOA)$) node[right] {$\vec{N}_A$};
             \draw[dashed, gray] (1.5, 0) -- (-2, 0);
-            \draw[thick, ->, myred] (A) -- (-1.8, 0) node[above] {$\vec{R}_A$};
+            \draw[flecha, myred] (A) -- (-1.8, 0) node[above] {$\vec{R}_A$};
         \end{scope}
     \end{scope}
 
@@ -213,14 +213,14 @@ $$\mathbf{r}_P = \mathbf{r}_O + \mathbf{R}\,\mathbf{r}'_{P/O}, \qquad
     \begin{scope}[xshift=6cm, yshift=-8cm]
         \node[font=\bfseries] at (0, 2.5) {DCL: Partícula $B$};
         \coordinate (B) at (0,0);
-        \shadedraw[ball color=gray!40] (B) circle (0.3) node[above left, xshift=-5pt] {$B$};
-        \draw[thick, ->, myred] (B) -- (0, -2) node[right] {$\vec{F}_g^B$};
+        \draw[masa] (B) circle (0.3) node[above left, xshift=-5pt] {$B$};
+        \draw[flecha, myred] (B) -- (0, -2) node[right] {$\vec{F}_g^B$};
         \begin{scope}[rotate=-\ang]
             \coordinate (dirOB) at (-\halfL, \distA);
             \draw[dashed, gray] (B) -- ($(B)!2cm!(dirOB)$) node[below right] {hacia $O$};
-            \draw[thick, ->, myred] (B) -- ($(B)!1.5cm!(dirOB)$) node[left] {$\vec{N}_B$};
+            \draw[flecha, myred] (B) -- ($(B)!1.5cm!(dirOB)$) node[left] {$\vec{N}_B$};
             \draw[dashed, gray] (1.5, 0) -- (-2, 0);
-            \draw[thick, ->, myred] (B) -- (1.8, 0) node[above] {$\vec{R}_B$};
+            \draw[flecha, myred] (B) -- (1.8, 0) node[above] {$\vec{R}_B$};
         \end{scope}
     \end{scope}
 \end{tikzpicture}

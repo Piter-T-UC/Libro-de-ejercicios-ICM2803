@@ -22,25 +22,25 @@ Una barra delgada de longitud $l$ está articulada a un aro como se muestra en l
 
         % --- 1. Pista Horizontal (Fija) ---
         % Sombreado de los extremos fijos
-        \fill[pattern=north east lines, pattern color=gray!60] (-2.5, -0.3) rectangle (-2.3, 0.3);
+        \fill[soporte] (-2.5, -0.3) rectangle (-2.3, 0.3);
         \draw[-,thick] (-2.3,-0.3)--++(0,0.6);
-        \fill[pattern=north east lines, pattern color=gray!60] (2.3, -0.3) rectangle (2.5, 0.3);
+        \fill[soporte] (2.3, -0.3) rectangle (2.5, 0.3);
         \draw[-,thick] (2.3,-0.3)--++(0,0.6);
         
         % Cuerpo de la pista (dos líneas paralelas para dar volumen)
-        \draw[thick, fill=gray!10] (-2.3, -0.08) rectangle (2.3, 0.08);
+        \draw[bloque] (-2.3, -0.08) rectangle (2.3, 0.08);
 
         % --- 2. Aro Deslizante (Punto O) ---
         \coordinate (O) at (0,0);
-        \shadedraw[inner color=white, outer color=gray!60, rounded corners=2pt] (-0.2,-0.15) rectangle (0.2,0.15);
+        \draw[bloque, rounded corners=2pt] (-0.2,-0.15) rectangle (0.2,0.15);
         \filldraw (O) circle (1.5pt) node[below left, yshift=-2pt] {$O$};
 
         % --- 3. Barra delgada (Punto O a P) ---
         \coordinate (P) at ({\L*sin(\ThetaAng)}, {\L*cos(\ThetaAng)});
         
         % Dibujo de la barra con grosor y degradado
-        \draw[line width=5pt, line cap=round, black] (O) -- (P);
-        \draw[line width=4pt, line cap=round, gray!30] (O) -- (P);
+        \draw[barra, line width=1.4pt, double distance=2.2pt] (O) -- (P);
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (O) -- (P);
         \node[below right] at ($(O)!0.5!(P)$) {$l$};
         \filldraw (P) circle (0.8pt) node[above right] {$P$};
 

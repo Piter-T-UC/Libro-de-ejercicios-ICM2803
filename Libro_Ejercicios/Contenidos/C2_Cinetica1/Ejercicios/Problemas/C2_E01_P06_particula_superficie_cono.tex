@@ -44,12 +44,12 @@ donde $B$ es una constante conocida y $\rho$ es la coordenada radial cilíndrica
         \coordinate (V) at (0, \Hcone); % Vértice
         \coordinate (P) at (1.2, {\Hcone - 1.2}); % Punto en la superficie
         
-        \filldraw[shading=ball, ball color=black] (P) circle (2.5pt) node[right, xshift=3pt] {$P$};
+        \draw[masa, shading=ball] (P) circle (2.5pt) node[right, xshift=3pt] {$P$};
         
         % Vector e_r (A lo largo del cono)
-        \draw[->, thick] (P) -- +(135:-0.8) node[right] {$\vec{e}_r$};
+        \draw[flecha] (P) -- +(135:-0.8) node[right] {$\vec{e}_r$};
         % Vector e_phi (Perpendicular a la superficie)
-        \draw[->, thick] (P) -- +(45:0.8) node[right] {$\vec{e}_\phi$};
+        \draw[flecha] (P) -- +(45:0.8) node[right] {$\vec{e}_\phi$};
         
         % Líneas auxiliares para rho
         \draw[dashed, gray] (P) -- (0, {\Hcone - 1.2});

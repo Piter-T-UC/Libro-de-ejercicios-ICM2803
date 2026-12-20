@@ -19,11 +19,11 @@ Una partícula de masa $m_2$ está suspendida de una barra rígida sin masa de l
         \def\ang{25}      % ángulo theta [°]
 
         % --- PAREDES Y GUÍA ---
-        \fill[pattern=north east lines] (-0.3,-0.5) rectangle (0,0.6);
+        \fill[soporte] (-0.3,-0.5) rectangle (0,0.6);
         \draw[thick] (0,-0.5) -- (0,0.6);
-        \fill[pattern=north east lines] (\Lg,-0.5) rectangle (\Lg+0.3,0.6);
+        \fill[soporte] (\Lg,-0.5) rectangle (\Lg+0.3,0.6);
         \draw[thick] (\Lg,-0.5) -- (\Lg,0.6);
-        \draw[line width=3pt, gray!50] (0,0) -- (\Lg,0);
+        \draw[barra, line width=0.84pt, double distance=1.3pt] (0,0) -- (\Lg,0);
         \draw[thick] (0,0.04) -- (\Lg,0.04);
         \draw[thick] (0,-0.04) -- (\Lg,-0.04);
 
@@ -33,15 +33,15 @@ Una partícula de masa $m_2$ está suspendida de una barra rígida sin masa de l
 
         % --- COLLARÍN ---
         \coordinate (O) at (\xc,0);
-        \draw[thick, fill=gray!20] (\xc,0) circle (0.2);
+        \draw[disco] (\xc,0) circle (0.2);
         \node[above right] at (\xc+0.1,0.15) {$m_1$};
         \filldraw (O) circle (1.2pt) node[below left, xshift=-1pt] {$O$};
 
         % --- BARRA Y PARTÍCULA ---
         \coordinate (P) at ({\xc+\Lbar*sin(\ang)},{-\Lbar*cos(\ang)});
-        \draw[line width=4pt] (O) -- (P);
-        \draw[line width=3pt, gray!40, line cap=round] (O) -- (P);
-        \shadedraw[ball color=gray!40] (P) circle (0.2);
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (O) -- (P);
+        \draw[barra, line width=0.84pt, double distance=1.3pt] (O) -- (P);
+        \draw[masa] (P) circle (0.2);
         \node[below right] at ($(P)+(0.1,-0.1)$) {$m_2$};
         \node[above right, xshift=2pt] at ($(O)!0.55!(P)$) {$l$};
         \node[below left] at (P) {$P$};
@@ -57,7 +57,7 @@ Una partícula de masa $m_2$ está suspendida de una barra rígida sin masa de l
         \draw[dotted] (\xc,0.2) -- (\xc,1.0);
 
         % --- GRAVEDAD ---
-        \draw[->, thick] (-0.9,-0.6) -- (-0.9,-1.5) node[midway, left] {$\mathbf{g}$};
+        \draw[flecha] (-0.9,-0.6) -- (-0.9,-1.5) node[midway, left] {$\mathbf{g}$};
     \end{tikzpicture}
     \caption{Collarín con resorte en una guía horizontal y péndulo suspendido.}
     \label{fig:c3_e01_p19_collarin_pendulo}

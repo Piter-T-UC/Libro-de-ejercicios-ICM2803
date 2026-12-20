@@ -42,15 +42,15 @@ Se pide determinar para un observador fijo al suelo:
 
         % --- 1. Soporte y Ejes ---
        \begin{scope}[canvas is xy plane at z=0]
-            \fill[pattern=north east lines] (0,0) circle (0.15);
+            \fill[soporte] (0,0) circle (0.15);
             \draw[thick] (0,0) circle (0.15);
         \end{scope}
         \filldraw (O) circle (0.8pt) node[above left] {$O$};
 
         % Ejes
-        \draw[->, thick] (O) -- (1.8,0,0) node[right] {$E_x$};
-        \draw[->, thick] (O) -- (0,1.8,0) node[left] {$E_y$};
-        \draw[->, thick, -{Latex[length=3mm]}] (O) -- (0,0,2.2) node[below] {$E_z$};
+        \draw[flecha] (O) -- (1.8,0,0) node[right] {$E_x$};
+        \draw[flecha] (O) -- (0,1.8,0) node[left] {$E_y$};
+        \draw[flecha] (O) -- (0,0,2.2) node[below] {$E_z$};
 
         % --- 2. Proyecciones y Varilla ---
         \draw[dashed, thin, gray!70] (O) -- (Q);
@@ -59,7 +59,7 @@ Se pide determinar para un observador fijo al suelo:
 
         % Varilla y Partícula
         \draw[line width=1.5pt, color=gray!70] (O) -- (P) node[midway, right, xshift=2pt] {$L$};
-        \filldraw[shading=ball, ball color=gray!40] (P) circle (3pt) node[right, xshift=4pt] {$P$};
+        \draw[masa, shading=ball] (P) circle (3pt) node[right, xshift=4pt] {$P$};
         \filldraw[gray] (Q) circle (1pt) node[right] {$Q$};
 
         % --- 3. Ángulos (CORREGIDOS EN 3D) ---

@@ -46,13 +46,26 @@
 \newif\ifmostrarResumen  \mostrarResumentrue  % entorno `resumen`
 
 % =========================================================================
-% SOLUCIÓN: una sola caja gris, condicionada por \ifmostrarSolucion
+% SOLUCIÓN: una sola caja, condicionada por \ifmostrarSolucion
 %   \begin{solucion}{Nombre del problema} ... \end{solucion}
+%   Colores a juego con las figuras (latón y madera, ver TikzDina.sty).
 % =========================================================================
+\definecolor{laton}{RGB}{196,150,64}
+\definecolor{madera}{RGB}{176,122,70}
+\colorlet{solBorde}{madera!55!black}
+\colorlet{solTitulo}{madera!70!black}
+\colorlet{solFondo}{laton!5!white}
+\colorlet{solRespBorde}{laton!75!black}
+\colorlet{solRespFondo}{laton!14!white}
+
 \NewDocumentEnvironment{solucion}{m +b}{%
   \ifmostrarSolucion
-    \begin{tcolorbox}[colframe=black!50!white, colback=white,
-                      title={Solución: #1}, breakable]
+    \begin{tcolorbox}[enhanced, breakable,
+                      colframe=solBorde, colback=solFondo,
+                      colbacktitle=solTitulo, coltitle=white,
+                      fonttitle=\bfseries, boxrule=0.8pt, arc=2pt,
+                      leftrule=3pt,
+                      title={Solución: #1}]
     #2
     \end{tcolorbox}%
   \fi}{}
@@ -60,7 +73,8 @@
 % Resultado final destacado (en vez de \boxed)
 \newcommand{\respuesta}[1]{%
   \begin{center}
-    \fcolorbox{black!50!white}{black!3}{\parbox{0.9\linewidth}{\centering #1}}
+    \setlength{\fboxrule}{0.8pt}%
+    \fcolorbox{solRespBorde}{solRespFondo}{\parbox{0.9\linewidth}{\centering #1}}
   \end{center}}
 
 % --- COMANDOS PERSONALIZADOS (MAT/CIN) ---

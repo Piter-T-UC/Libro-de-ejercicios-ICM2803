@@ -23,21 +23,21 @@ Un disco sin masa de radio $R$ rueda sin resbalar con velocidad angular constant
         \def\rr{1.2}      % distancia r de la partícula a O [u]
 
         % --- SUELO ---
-        \fill[pattern=north east lines] (-3,-0.25) rectangle (3,0);
+        \fill[soporte] (-3,-0.25) rectangle (3,0);
         \draw[thick] (-3,0) -- (3,0);
         \node[font=\small, anchor=west] at (3.1,0.35) {sin deslizar};
         \draw (3.1,0.3) -- (0.9,0.0);
 
         % --- DISCO ---
         \coordinate (O) at (0,\R);
-        \shadedraw[inner color=white, outer color=gray!25, draw=black, thick] (O) circle (\R);
+        \draw[disco] (O) circle (\R);
         \draw[dashed] (O) -- ++(0,2.1);
 
         % --- RANURA, RESORTE Y PARTÍCULA ---
         \begin{scope}[shift={(O)}, rotate={90-\ang}]
             \draw[thick, fill=white] (0,-0.12) rectangle (1.7,0.12);
-            \draw[decoration={coil, aspect=0.5, segment length=3pt, amplitude=2.5pt}, decorate] (0,0) -- (\rr,0);
-            \shadedraw[ball color=gray!20] (\rr,0) circle (4pt);
+            \draw[decoration={coil, aspect=0.5, segment length=3pt, amplitude=2.5pt}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] (0,0) -- (\rr,0);
+            \draw[masa] (\rr,0) circle (4pt);
             \node[above=5pt] at (\rr,0) {$m$};
             \node[above] at (0.55,0.1) {$K$};
             \draw[|<->|, thin] (0,-0.4) -- (\rr,-0.4) node[midway, below] {$r$};
@@ -50,7 +50,7 @@ Un disco sin masa de radio $R$ rueda sin resbalar con velocidad angular constant
 
         % --- RADIO R Y GRAVEDAD ---
         \draw[<->] (O) -- ({-\R*cos(40)},{\R-\R*sin(40)}) node[midway, below left] {$R$};
-        \draw[->, very thick] (3.2,3.9) -- (3.2,3.1) node[midway, right] {$\vec{g}$};
+        \draw[flecha] (3.2,3.9) -- (3.2,3.1) node[midway, right] {$\vec{g}$};
     \end{tikzpicture}
     \caption{Partícula en una ranura radial con fluido y resorte, en un disco que rueda sin deslizar.}
     \label{fig:c2_e01_p25_disco_ranura}
@@ -70,10 +70,10 @@ Lo primero, como en todo ejercicio, es definir los marcos de referencia.
 \begin{tikzpicture}[>=Latex, scale=1.1]
     \def\ang{35}   % ángulo wt desde la vertical [°]
     \draw[thin] (0,0) circle (1.9);
-    \draw[azul, ultra thick, -{Latex}] (0,0) -- (0,1.5) node[above] {$\vec{e}_x$};
-    \draw[azul, ultra thick, -{Latex}] (0,0) -- (1.5,0) node[right] {$\vec{e}_y$};
-    \draw[myred, ultra thick, -{Latex}] (0,0) -- ({90-\ang}:1.5) node[above right] {$\vec{e}_r$};
-    \draw[myred, ultra thick, -{Latex}] (0,0) -- ({-\ang}:1.5) node[below right] {$\vec{e}_\theta$};
+    \draw[flecha, azul] (0,0) -- (0,1.5) node[above] {$\vec{e}_x$};
+    \draw[flecha, azul] (0,0) -- (1.5,0) node[right] {$\vec{e}_y$};
+    \draw[flecha, myred] (0,0) -- ({90-\ang}:1.5) node[above right] {$\vec{e}_r$};
+    \draw[flecha, myred] (0,0) -- ({-\ang}:1.5) node[below right] {$\vec{e}_\theta$};
     \draw[->] (0,0.8) arc (90:{90-\ang}:0.8) node[left=2pt, pos=0.4] {$\omega t$};
     \draw (0,0) circle (0.14); \draw (-0.1,-0.1) -- (0.1,0.1); \draw (-0.1,0.1) -- (0.1,-0.1);
     \node[below left] at (0,0) {$\vec{e}_z$ (entra)};
@@ -115,12 +115,12 @@ $$ \marc{\vec{a}_P}{N} = \big(\ddot{r} - r\omega^2\big)\vec{e}_r + 2\dot{r}\omeg
 \begin{tikzpicture}[>=Latex, scale=1.8]
     \def\ang{35}
     % Partícula
-    \shadedraw[ball color=gray!30] (0,0) circle (0.1);
+    \draw[masa] (0,0) circle (0.1);
     % Fuerzas
-    \draw[->, thick, myred] (0,0) -- (0,-0.9) node[below] {$\vec{F}_g$};
-    \draw[->, thick, myred] (0,0) -- ({-\ang}:0.8) node[right] {$\vec{N}$};
-    \draw[->, thick, myred] (0,0) -- ({90-\ang+180}:0.9) node[below left] {$\vec{F}_s$};
-    \draw[->, thick, myred, shift={(0.05,0.12)}] (0,0) -- ({90-\ang+180}:0.55) node[above left] {$\vec{F}_f$};
+    \draw[flecha, myred] (0,0) -- (0,-0.9) node[below] {$\vec{F}_g$};
+    \draw[flecha, myred] (0,0) -- ({-\ang}:0.8) node[right] {$\vec{N}$};
+    \draw[flecha, myred] (0,0) -- ({90-\ang+180}:0.9) node[below left] {$\vec{F}_s$};
+    \draw[flecha, myred, shift={(0.05,0.12)}] (0,0) -- ({90-\ang+180}:0.55) node[above left] {$\vec{F}_f$};
     % Ejes del disco
     \draw[->, dashed, gray] (0,0) -- ({90-\ang}:0.7) node[above right] {$\vec{e}_r$};
 \end{tikzpicture}

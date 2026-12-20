@@ -31,7 +31,7 @@ Resuelva usando trabajo y energía:
 
         % --- 2. Punto Fijo A ---
         \coordinate (A) at (-\distA, 0);
-        \fill[pattern=north east lines] (-\distA-0.3, -0.2) rectangle (-\distA, 0.2);
+        \fill[soporte] (-\distA-0.3, -0.2) rectangle (-\distA, 0.2);
         \draw[thick] (-\distA, -0.2) -- (-\distA, 0.2);
         \filldraw (A) circle (2pt) node[below right] {$A$};
 
@@ -45,18 +45,18 @@ Resuelva usando trabajo y energía:
         \node at (0.4, 0.4) {$R$};
 
         % --- 4. Resorte ---
-        \draw[decoration={aspect=0.3, segment length=3pt, amplitude=2.5pt, coil}, decorate] 
+        \draw[decoration={aspect=0.3, segment length=3pt, amplitude=2.5pt, coil}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
             (A) -- (M);
         \node[above] at ($(A)!0.5!(M)$) {$K$};
 
         % --- 5. Masa m (Collar) ---
-        \shadedraw[ball color=gray!30] (M) circle (0.15);
+        \draw[masa] (M) circle (0.15);
         \node[above right] at (M) {$m$};
 
         % --- 6. Vector de Gravedad (indicativo de plano horizontal) ---
         % Nota: El enunciado dice sin gravedad, pero se incluye el vector 
         % tachado o lateral para cumplir con la regla de formato visual.
-        %\draw[->, thick] (2, 1) -- (2, 0.5) node[midway, right] {$\mathbf{g}$};
+        %\draw[flecha] (2, 1) -- (2, 0.5) node[midway, right] {$\mathbf{g}$};
 
     \end{tikzpicture}
     \caption{Diagrama de un collar de masa $m$ deslizando en un riel circular con vínculo elástico desde un punto exterior.}
@@ -126,9 +126,9 @@ Siempre se parte por un DCL:
     \filldraw (A) circle (1.5pt) node[below] {$A$};
     \filldraw (0,0) circle (1pt) node[below] {$O$};
     \draw[dashed, gray] (A) -- (M);
-    \draw[->, very thick, orange!80!black] (M) -- ($(M)!0.45!(A)$) node[below, pos=0.9] {$\vec{F}_s$};
-    \draw[->, very thick, violet!80!black] (M) -- ++(\ang:0.9) node[above right] {$\vec{N}$};
-    \shadedraw[ball color=gray!30] (M) circle (4pt);
+    \draw[flecha, orange!80!black] (M) -- ($(M)!0.45!(A)$) node[below, pos=0.9] {$\vec{F}_s$};
+    \draw[flecha, violet!80!black] (M) -- ++(\ang:0.9) node[above right] {$\vec{N}$};
+    \draw[masa] (M) circle (4pt);
 \end{tikzpicture}
 \end{center}
 Después del DCL se caracteriza cada fuerza vectorialmente:

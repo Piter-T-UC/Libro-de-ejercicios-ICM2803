@@ -26,21 +26,21 @@ interesa la dinámica.
         \def\ThetaAng{45}   % ángulo theta
 
         % --- PISTA HORIZONTAL (FIJA) ---
-        \fill[pattern=north east lines, pattern color=gray!60] (-2.5, -0.3) rectangle (-2.3, 0.3);
+        \fill[soporte] (-2.5, -0.3) rectangle (-2.3, 0.3);
         \draw[thick] (-2.3,-0.3) -- ++(0,0.6);
-        \fill[pattern=north east lines, pattern color=gray!60] (2.3, -0.3) rectangle (2.5, 0.3);
+        \fill[soporte] (2.3, -0.3) rectangle (2.5, 0.3);
         \draw[thick] (2.3,-0.3) -- ++(0,0.6);
-        \draw[thick, fill=gray!10] (-2.3, -0.08) rectangle (2.3, 0.08);
+        \draw[bloque] (-2.3, -0.08) rectangle (2.3, 0.08);
 
         % --- ARO DESLIZANTE (PUNTO O) ---
         \coordinate (O) at (0,0);
-        \shadedraw[inner color=white, outer color=gray!60, rounded corners=2pt] (-0.2,-0.15) rectangle (0.2,0.15);
+        \draw[bloque, rounded corners=2pt] (-0.2,-0.15) rectangle (0.2,0.15);
         \filldraw (O) circle (1.5pt) node[below left, yshift=-2pt] {$O$};
 
         % --- BARRA DELGADA (O A P) ---
         \coordinate (P) at ({\L*sin(\ThetaAng)}, {\L*cos(\ThetaAng)});
-        \draw[line width=5pt, line cap=round, black] (O) -- (P);
-        \draw[line width=4pt, line cap=round, gray!30] (O) -- (P);
+        \draw[barra, line width=1.4pt, double distance=2.2pt] (O) -- (P);
+        \draw[barra, line width=1.1pt, double distance=1.8pt] (O) -- (P);
         \node[below right] at ($(O)!0.5!(P)$) {$l$};
         \filldraw (P) circle (0.8pt) node[above right] {$P$};
 
@@ -51,7 +51,7 @@ interesa la dinámica.
 
         % --- DESPLAZAMIENTO Y GRAVEDAD ---
         \draw[|->, thick] (0, -0.5) -- (1.0, -0.5) node[right] {$x$};
-        \draw[->, thick] (-1, 1) -- (-1.0, 0.5) node[right] {$\vec{g}$};
+        \draw[flecha] (-1, 1) -- (-1.0, 0.5) node[right] {$\vec{g}$};
     \end{tikzpicture}
     \caption{Barra de longitud $l$ articulada a un aro que se desplaza horizontalmente una distancia $x$.}
     \label{fig:c4_e01_p14_barra_aro}
@@ -125,24 +125,24 @@ Obtenemos ahora la ecuación en $\theta$ sin usar energía, con la misma cinemá
   \coordinate (O) at (0,0);
   \coordinate (P) at ({3*sin(40)},{3*cos(40)});
   \coordinate (G) at ($(O)!0.5!(P)$);
-  \draw[line width=4pt, gray!40] (O) -- (P);
+  \draw[barra, line width=1.1pt, double distance=1.8pt] (O) -- (P);
   \draw[thick] (O) -- (P);
   \fill (G) circle (1.5pt) node[left=2pt] {$G$};
   \fill (O) circle (1.5pt) node[below right] {$O$};
-  \draw[->, thick, myred] (G) -- ++(0,-1.0) node[below] {$mg$};
-  \draw[->, thick, myred] (-1.1,0) -- (O) node[pos=0, left] {$H$};
-  \draw[->, thick, myred] (0,-1.1) -- (O) node[pos=0, below] {$V$};
+  \draw[flecha, myred] (G) -- ++(0,-1.0) node[below] {$mg$};
+  \draw[flecha, myred] (-1.1,0) -- (O) node[pos=0, left] {$H$};
+  \draw[flecha, myred] (0,-1.1) -- (O) node[pos=0, below] {$V$};
   \draw[dashed, gray] (O) -- (0,2.2);
   \draw[->, gray] (0,1.6) arc (90:50:1.6) node[midway, above] {$\theta$};
   \node at (0.9,-1.7) {Barra};
   % --- DCL DEL ARO ---
   \begin{scope}[xshift=5.5cm]
-    \draw[thick, fill=gray!20, rounded corners=2pt] (-0.4,-0.3) rectangle (0.4,0.3);
+    \draw[bloque, rounded corners=2pt] (-0.4,-0.3) rectangle (0.4,0.3);
     \fill (0,0) circle (1.5pt);
-    \draw[->, thick, myred] (-0.4,0) -- ++(-1,0) node[left] {$H$};
-    \draw[->, thick, myred] (0,1.2) -- (0,0.3) node[pos=0, above] {$V$};
-    \draw[->, thick, myred] (0.2,-0.3) -- ++(0,-1.0) node[below right] {$Mg$};
-    \draw[->, thick, myred] (-0.2,-1.3) -- (-0.2,-0.3) node[pos=0, below left] {$N_p$};
+    \draw[flecha, myred] (-0.4,0) -- ++(-1,0) node[left] {$H$};
+    \draw[flecha, myred] (0,1.2) -- (0,0.3) node[pos=0, above] {$V$};
+    \draw[flecha, myred] (0.2,-0.3) -- ++(0,-1.0) node[below right] {$Mg$};
+    \draw[flecha, myred] (-0.2,-1.3) -- (-0.2,-0.3) node[pos=0, below left] {$N_p$};
     \node at (1.3,0.9) {Aro};
   \end{scope}
 \end{tikzpicture}

@@ -36,12 +36,12 @@ El punto de unión $P$ entre un pistón y una biela de longitud $D$ se mueve a l
         \draw[thick] (-0.2,0) -- (6.0,0); % Eje de guía x
         
         % Velocidad angular omega
-        \draw[->, thick] (0.5, 0.8) arc (40:140:0.6);
+        \draw[flecha] (0.5, 0.8) arc (40:140:0.6);
         \node[below] at (0, 0.8) {$\omega$};
 
         % --- 2. Barra OA (Cigüeñal) ---
         \begin{scope}[rotate=\phiAng]
-            \shadedraw[inner color=white, outer color=gray!40, draw=black, rounded corners=2pt] 
+            \draw[bloque, rounded corners=2pt] 
                 (-0.1, -\BarThick) rectangle ({\R+0.1}, \BarThick);
         \end{scope}
         \node[above left] at ($(O)!0.5!(A)$) {$R$};
@@ -50,19 +50,19 @@ El punto de unión $P$ entre un pistón y una biela de longitud $D$ se mueve a l
         % Ángulo de la biela con la horizontal (beta)
         \pgfmathsetmacro{\betaAng}{asin(\R*sin(\phiAng)/\D)}
         \begin{scope}[shift={(A)}, rotate=-\betaAng]
-            \shadedraw[inner color=white, outer color=gray!40, draw=black, rounded corners=2pt] 
+            \draw[bloque, rounded corners=2pt] 
                 (-0.1, -\BarThick) rectangle ({\D+0.1}, \BarThick);
         \end{scope}
         \node[above] at ($(A)!0.5!(P)$) {$D$};
 
         % --- 4. El Pistón (P) ---
-        \shadedraw[top color=gray!10, bottom color=gray!80, draw=black, thick] 
+        \draw[bloque] 
             ($ (P) + (-0.2, -0.15) $) rectangle ($ (P) + (0.2, 0.15) $);
         
         % --- 5. Articulaciones (Gris oscuro) ---
-        \filldraw[fill=gray!80, draw=black] (O) circle (1.8pt) node[below left] {$O$};
-        \filldraw[fill=gray!80, draw=black] (A) circle (1.8pt) node[above right] {$A$};
-        \filldraw[fill=gray!80, draw=black] (P) circle (1.2pt) node[above right, yshift=2pt] {$P$};
+        \draw[cubo] (O) circle (1.8pt) node[below left] {$O$};
+        \draw[cubo] (A) circle (1.8pt) node[above right] {$A$};
+        \draw[cubo] (P) circle (1.2pt) node[above right, yshift=2pt] {$P$};
 
         % --- 6. Cotas y Referencias ---
         % Ángulo phi

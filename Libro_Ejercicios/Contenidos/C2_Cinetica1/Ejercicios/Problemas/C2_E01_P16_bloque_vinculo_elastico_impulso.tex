@@ -19,20 +19,20 @@ Un bloque de masa $m$ está conectado a un resorte lineal de constante $k$ y lon
         \centering
         \begin{tikzpicture}[>=Latex, scale=1.3]
             % --- Suelo y Pared ---
-            \fill[pattern=north east lines] (-0.7,-0.2) rectangle (4.5,0);
+            \fill[soporte] (-0.7,-0.2) rectangle (4.5,0);
             \draw[thick] (-0.5,0) -- (4.5,0);
-            \fill[pattern=north east lines] (-0.7,0) rectangle (-0.5,1.5);
+            \fill[soporte] (-0.7,0) rectangle (-0.5,1.5);
             \draw[thick] (-0.5,0) -- (-0.5,1.5);
 
             % --- Resorte ---
-            \draw[decoration={aspect=0.3, segment length=4pt, amplitude=4pt, coil}, decorate] 
+            \draw[decoration={aspect=0.3, segment length=4pt, amplitude=4pt, coil}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] 
                 (-0.5, 0.5) -- (1.5, 0.5);
             \node[above] at (0.5, 0.7) {$K$};
             \node[above right, xshift=-3pt, yshift=1pt] at (-0.5, 0.5) {$Q$};
             \filldraw[] (-0.5,0.5) circle (1pt);
 
             % --- Bloque ---
-            \draw[thick, fill=gray!20] (1.5, 0) rectangle (2.7, 1);
+            \draw[bloque] (1.5, 0) rectangle (2.7, 1);
             \node at (2.1, 0.5) {$m$};
             \filldraw[] (1.5,0.5) circle (1pt);
 
@@ -44,7 +44,7 @@ Un bloque de masa $m$ está conectado a un resorte lineal de constante $k$ y lon
             \draw[<- ,ultra thick] (2.7, 0.5) -- (3.7, 0.5) node[right] {$\mathbf{\hat{P}}$};
 
             % --- Gravedad ---
-            \draw[->, thick] (4.2, 1.2) -- (4.2, 0.4) node[midway, right] {$\mathbf{g}$};
+            \draw[flecha] (4.2, 1.2) -- (4.2, 0.4) node[midway, right] {$\mathbf{g}$};
         \end{tikzpicture}
     \end{minipage}
     \caption{Esquema de un bloque de masa $m$ sujeto a un resorte bajo la acción de un impulso $\hat{P}$.}
