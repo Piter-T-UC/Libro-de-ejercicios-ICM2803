@@ -24,50 +24,45 @@ centro es $I=\tfrac25 mr^2$.
 \begin{figure}[!ht]
     \centering
     \begin{tikzpicture}[>=Latex, scale=1.1]
-
-        % --- PARAMETROS ---
-        \def\B{28}       % Angulo de la ladera
+        % --- PARÁMETROS ---
+        \def\B{28}       % Ángulo de la ladera [grados]
         \def\r{0.7}      % Radio de la roca
+        \def\Ls{7.2}     % Largo de la ladera
 
-        % --- SUELO HORIZONTAL ---
-        \draw[thick] (-0.3,0) -- (7.5,0);
+        % --- SOPORTES Y ELEMENTOS FIJOS ---
+        \path[soporte] (-0.3,-0.25) rectangle (7.5,0);
+        \path[soporte] (0,0) -- ({\Ls*cos(\B)},{\Ls*sin(\B)}) -- ({\Ls*cos(\B)},0) -- cycle;
+        \draw[suelo] (-0.3,0) -- (7.5,0);
+        \draw[suelo] (0,0) -- ({\Ls*cos(\B)},{\Ls*sin(\B)});
 
-        % --- LADERA (rotada) ---
+        % --- GEOMETRÍA PRINCIPAL ---
         \begin{scope}[rotate=\B]
-            % superficie inclinada
-            \draw[thick] (0,0) -- (7.2,0);
-            \foreach \x in {0.3,0.7,...,7.0} { \draw (\x,0) -- ++(-0.18,-0.18); }
-
-            % roca (esfera)
+            % Roca esférica
             \coordinate (O) at (3.4,\r);
-            \draw[disco] (O) circle (\r);
-            \filldraw (O) circle (1pt) node[above right=-1pt] {$O$};
-            \draw (O) -- ++(-40:\r) node[midway, below left=-3pt] {$r$};
+            \draw[masa] (O) circle (\r);
+            \draw[cota] (O) -- ++(-40:\r);
+            % Hoja de la topadora (placa), cuesta abajo de la roca
+            \draw[bloque] ({3.4-\r-0.2},-0.02) rectangle ({3.4-\r-0.05},{2*\r});
 
-            % hoja de la topadora (placa) del lado cuesta abajo
-            \draw[barra, line width=0.7pt, double distance=1.1pt] ({3.4-\r-0.05},-0.05) -- ({3.4-\r-0.05},{2*\r});
-            \node[gris1] at ({3.4-\r-0.6},{1.5*\r}) {topadora};
+            % --- VECTORES Y FUERZAS ---
+            \draw[fuerza] ($(O)+(-2.25,0)$) -- ($(O)+(-0.97,0)$)
+                node[midway, above, etqF] {$\vec{P}$};
 
-            % fuerza P paralela a la pendiente por el centro
-            \draw[flecha, myred] ($(O)+(-1.6,0)$) -- ($(O)+(-0.75,0)$) node[midway, above] {$\mathbf{P}$};
+            % --- SISTEMAS DE COORDENADAS ---
+            \draw[cotaflecha] (4.6,-0.9) -- (5.6,-0.9) node[right] {$x$};
 
-            % coordenada x a lo largo de la pendiente
-            \draw[->] (4.6,-0.9) -- (5.6,-0.9) node[right] {$x$};
-
-            % contacto sin deslizar
-            \node[font=\small] at (5.2,0.5) {no desliza};
-            \draw (4.9,0.35) -- (3.9,0.02);
-
-            % friccion en la hoja
-            \node[font=\small] at (2.0,{2.2*\r}) {fricción $\mu$};
+            % --- ANOTACIONES Y ETIQUETAS ---
+            \fill[punto] (O) circle (1.1pt);
+            \node[halo, above=2pt] at (O) {$O$};
+            \node[halo] at ($(O)+(-40:0.62*\r)+(50:0.2)$) {$r$};
+            \node[halo, font=\small] at (5.2,0.55) {no desliza};
+            \draw[line width=0.4pt] (4.85,0.38) -- (3.9,0.03);
+            \node[font=\small] at ({3.4-\r-0.1},{2.45*\r}) {fricción $\mu$};
+            \node[gris1, font=\small, halo] at ({3.4-\r-0.75},0.22) {topadora};
         \end{scope}
-
-        % --- ANGULO BETA ---
-        \draw[->] (1.6,0) arc (0:\B:1.6);
+        \draw[ang] (1.6,0) arc (0:\B:1.6);
         \node at ({\B/2}:1.85) {$\beta$};
-
-        % --- GRAVEDAD ---
-        \draw[flecha] (7.0,2.2) -- (7.0,1.4) node[right, midway] {$\mathbf{g}$};
+        \draw[ejeXY] (7.0,2.2) -- (7.0,1.4) node[right, midway] {$\vec{g}$};
 
     \end{tikzpicture}
     \caption{Roca esférica ($m,r$) empujada con fuerza $\mathbf{P}$ paralela a una ladera de inclinación $\beta$; rueda sin deslizar sobre la ladera.}

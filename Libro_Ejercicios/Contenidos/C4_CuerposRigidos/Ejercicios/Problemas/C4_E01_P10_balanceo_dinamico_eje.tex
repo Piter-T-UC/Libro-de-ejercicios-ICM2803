@@ -19,54 +19,60 @@ eje balanceado tanto estática como dinámicamente.
 
 \begin{figure}[!ht]
     \centering
-    \begin{tikzpicture}[>=Latex, scale=1.1]
+    \begin{tikzpicture}[>=Latex, scale=1.1,
+        cotaD/.style={{Latex[length=2mm]}-{Latex[length=2mm]}, line width=0.4pt}]
+        % --- PARÁMETROS ---
+        \def\re{0.1}     % Radio del eje (solo dibujo)
 
-        % --- EJE PRINCIPAL ---
-        \draw[thick] (-4.5, -0.1) rectangle (4.5, 0.1);
+        % --- SOPORTES Y ELEMENTOS FIJOS ---
+        % Descansos A y B: caja de rodamiento sobre una base
+        \foreach \xb/\lab in {-4/A, 4/B} {
+            \path[soporte] (\xb-0.45,-0.75) rectangle (\xb+0.45,-0.6);
+            \draw[suelo] (\xb-0.45,-0.6) -- (\xb+0.45,-0.6);
+            \draw[viga] (\xb-0.3,-0.6) -- (\xb+0.3,-0.6) -- (\xb+0.18,-0.18) -- (\xb-0.18,-0.18) -- cycle;
+            \draw[bloque] (\xb-0.22,-0.2) rectangle (\xb+0.22,0.2);
+            \node[below=6pt] at (\xb,-0.75) {$\lab$};
+        }
 
-        % --- SISTEMA DE COORDENADAS ---
-        \draw[flecha] (4.5, 0) -- (5.5, 0) node[below] {$x$};
-        \draw[flecha] (0, 0.1) -- (0, 3) node[left] {$y$};
-        \draw[thick] (0, -0.1) -- (0, -1.8);
+        % --- GEOMETRÍA PRINCIPAL ---
+        % Eje giratorio
+        \draw[viga] (-4.5,-\re) rectangle (4.5,\re);
+        % Masa excéntrica m_e
+        \draw[varilla] (-3,\re) -- (-3,1.2);
+        \draw[masa] (-3,1.35) circle (0.15);
+        % Masa m_1 (hacia abajo)
+        \draw[varilla] (-1.5,-\re) -- (-1.5,-2.0);
+        \draw[masa] (-1.5,-2.2) circle (0.2);
+        % Masa m_2 (hacia arriba)
+        \draw[varilla] (1.5,\re) -- (1.5,2.5);
+        \draw[masa] (1.5,2.7) circle (0.2);
+        % Uniones al eje
+        \foreach \xm/\ym in {-3/\re, -1.5/-\re, 1.5/\re} \draw[cubo] (\xm,\ym) circle (2pt);
 
-        % --- DESCANSOS A y B ---
-        \draw[thick] (-4, -0.1) -- (-4.2, -0.4) -- (-3.8, -0.4) -- cycle;
-        \node at (-4,-0.65) {$A$};
-        \draw[thick] (4, -0.1) -- (3.8, -0.4) -- (4.2, -0.4) -- cycle;
-        \node at (4,-0.65) {$B$};
-
-        % --- MASA EXCENTRICA m_e ---
-        \draw[thick] (-3, 0.1) -- (-3, 1.2);
-        \draw[thick, fill=white] (-3, 1.35) circle (0.15);
-        \fill (-3, 1.35) circle (1pt);
-        \node[above=2pt] at (-3, 1.5) {$m_e$};
-
-        % --- MASA m_1 ---
-        \draw[thick] (-1.5, -0.1) -- (-1.5, -2);
-        \draw[thick, fill=white] (-1.5, -2.2) circle (0.2);
-        \fill (-1.5, -2.2) circle (1pt);
-        \node[below left=2pt] at (-1.5, -2.2) {$m_1$};
-
-        % --- MASA m_2 ---
-        \draw[thick] (1.5, 0.1) -- (1.5, 2.5);
-        \draw[thick, fill=white] (1.5, 2.7) circle (0.2);
-        \fill (1.5, 2.7) circle (1pt);
-        \node[above=2pt] at (1.5, 2.9) {$m_2$};
+        % --- SISTEMAS DE COORDENADAS ---
+        \draw[ejeXY] (4.5,0) -- (5.5,0) node[below] {$x$};
+        \draw[ejeXY] (0,\re) -- (0,3) node[left] {$y$};
+        \draw[ref] (0,-\re) -- (0,-1.8);
 
         % --- COTAS ---
-        \draw (-3, 1.35) -- (-3.7, 1.35);
-        \draw[<->] (-3.5, 0.1) -- (-3.5, 1.35) node[midway, left] {$e$};
-        \draw[<->] (-3, 0.5) -- (0, 0.5) node[midway, above] {$b$};
-        \draw (-1.5, -2.2) -- (-0.6, -2.2);
-        \draw[<->] (-0.8, -0.1) -- (-0.8, -2.2) node[midway, right] {$c$};
-        \draw (1.5, 2.7) -- (2.4, 2.7);
-        \draw[<->] (2.2, 0.1) -- (2.2, 2.7) node[midway, right] {$c$};
-        \draw (-1.5, -2.4) -- (-1.5, -3.2);
-        \draw (1.5, -0.1) -- (1.5, -3.2);
-        \draw[<->] (-1.5, -3) -- (1.5, -3) node[midway, above] {$2a$};
-        \draw (-4, -0.4) -- (-4, -4);
-        \draw (4, -0.4) -- (4, -4);
-        \draw[<->] (-4, -3.7) -- (4, -3.7) node[midway, above] {$\ell$};
+        \draw[ref] (-3,1.35) -- (-3.7,1.35);
+        \draw[cotaD] (-3.5,\re) -- (-3.5,1.35) node[midway, left] {$e$};
+        \draw[cotaD] (-3,0.5) -- (0,0.5) node[midway, above] {$b$};
+        \draw[ref] (-1.5,-2.2) -- (-0.6,-2.2);
+        \draw[cotaD] (-0.8,-\re) -- (-0.8,-2.2) node[midway, right] {$c$};
+        \draw[ref] (1.5,2.7) -- (2.4,2.7);
+        \draw[cotaD] (2.2,\re) -- (2.2,2.7) node[midway, right] {$c$};
+        \draw[ref] (-1.5,-2.4) -- (-1.5,-3.2);
+        \draw[ref] (1.5,-\re) -- (1.5,-3.2);
+        \draw[cotaD] (-1.5,-3) -- (1.5,-3) node[midway, above] {$2a$};
+        \draw[ref] (-4,-1.1) -- (-4,-4);
+        \draw[ref] (4,-1.1) -- (4,-4);
+        \draw[cotaD] (-4,-3.7) -- (4,-3.7) node[midway, above] {$\ell$};
+
+        % --- ANOTACIONES Y ETIQUETAS ---
+        \node[above=4pt] at (-3,1.35) {$m_e$};
+        \node[below left=4pt] at (-1.5,-2.2) {$m_1$};
+        \node[above=4pt] at (1.5,2.7) {$m_2$};
 
     \end{tikzpicture}
     \caption{Eje rotatorio con masa excéntrica $m_e$ y masas correctoras $m_1,m_2$ para el balanceo.}

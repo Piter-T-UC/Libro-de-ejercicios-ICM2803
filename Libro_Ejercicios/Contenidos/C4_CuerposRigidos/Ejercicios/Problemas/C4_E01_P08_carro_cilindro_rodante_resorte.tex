@@ -22,46 +22,49 @@ abajo.
 \begin{figure}[!ht]
     \centering
     \begin{tikzpicture}[>=Latex, scale=1.2]
-
-        % --- PARAMETROS ---
+        % --- PARÁMETROS ---
         \def\r{0.8}      % Radio del cilindro
+        \def\rw{0.12}    % Radio de los rodillos bajo el carro
 
-        % --- SUELO ---
-        \draw[thick] (-2.2,0) -- (6.2,0);
+        % --- SOPORTES Y ELEMENTOS FIJOS ---
+        \path[soporte] (-2.2,-0.22) rectangle (6.2,0);
+        \draw[suelo] (-2.2,0) -- (6.2,0);
 
-        % --- RUEDAS DEL CARRO (rodillos) ---
-        \foreach \x in {-1.5,-1.0,-0.5,0,0.5,1,1.5,2,2.5,3,3.5,4,4.5,5} {
-            \draw (\x,0.12) circle (0.12);
+        % --- GEOMETRÍA PRINCIPAL ---
+        % Rodillos del carro (con su eje)
+        \foreach \x in {-1.5,-1.0,...,5.0} {
+            \draw[rueda] (\x,\rw) circle (\rw);
+            \fill (\x,\rw) circle (0.5pt);
         }
-
-        % --- CARRO EN L ---
-        \draw[bloque] (-1.7,0.24) rectangle (5.4,0.5);      % base
-        \draw[bloque] (-1.7,0.5) rectangle (-1.35,2.6);     % pared
-        \node at (-1.52,1.0) {$m$};
-
-        % --- CILINDRO ---
+        % Carro en L (masa m)
+        \draw[bloque] (-1.7,0.24) rectangle (5.4,0.5);       % base
+        \draw[bloque] (-1.7,0.5) rectangle (-1.35,2.6);      % pared
+        \node[halo] at (-1.52,1.0) {$m$};
+        % Cilindro (masa m, radio r) rodando sobre la base
         \coordinate (C) at (3.2,{0.5+\r});
         \draw[disco] (C) circle (\r);
-        \filldraw (C) circle (1pt);
-        \draw (C) -- ++(35:\r) node[midway, above left=-3pt] {$r$};
-        \node at (3.2,0.9) {$m$};
+        \draw[aro] (C) circle (0.86*\r);
+        % Resorte: soporte en la pared -> eje del cilindro
+        \draw[viga] (-1.35,{0.5+\r-0.12}) rectangle (-1.2,{0.5+\r+0.12});
+        \draw[resorte] (-1.2,{0.5+\r}) -- ($(C)+(-0.17,0)$);
+        \draw[cubo] (C) circle (0.2*\r);
+        \draw[eje] (C) circle (0.06*\r);
+        \draw[cota] (C) -- ++(35:\r);
 
-        % --- RESORTE pared -> centro cilindro ---
-        \draw[thick, decoration={coil, aspect=0.5, segment length=5pt, amplitude=4pt, pre length=4pt, post length=4pt}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt]
-            (-1.35,{0.5+\r}) -- (C);
-        \node at (0.9,{0.5+\r+0.35}) {$k$};
+        % --- VECTORES Y FUERZAS ---
+        \draw[fuerza] (-2.65,1.4) -- (-1.74,1.4) node[midway, above, etqF] {$f_1(t)$};
 
-        % --- FUERZA f1 ---
-        \draw[flecha] (-2.6,1.4) -- (-1.72,1.4) node[midway, above] {$f_1(t)$};
+        % --- SISTEMAS DE COORDENADAS ---
+        \draw[cotaflecha] (-1.35,2.35) -- (-0.2,2.35) node[right] {$x_1$};
+        \draw[ref] (C) ++(0,0.25*\r) -- ++(0,1.05);
+        \draw[cotaflecha] ($(C)+(0,0.95)$) -- ++(0.9,0) node[right] {$x_2$};
 
-        % --- COORDENADAS ---
-        \draw[->] (-1.35,2.35) -- (-0.2,2.35) node[right] {$x_1$};
-        \draw[->] (C) ++(0,0.95) -- ++(0.9,0) node[right] {$x_2$};
-        \draw[dashed, gray] (C) -- ++(0,1.05);
-
-        % --- ANOTACION rodadura ---
-        \node[font=\small] at (5.0,0.95) {rueda sin resbalar};
-        \draw (4.55,0.78) -- (3.85,0.53);
+        % --- ANOTACIONES Y ETIQUETAS ---
+        \node[halo] at ($(C)+(35:0.55*\r)+(125:0.17)$) {$r$};
+        \node[halo] at ($(C)+(-90:0.55*\r)$) {$m$};
+        \node[halo] at (0.9,{0.5+\r+0.38}) {$k$};
+        \node[font=\small] at (5.05,1.0) {rueda sin resbalar};
+        \draw[line width=0.4pt] (4.6,0.82) -- (3.75,0.53);
 
     \end{tikzpicture}
     \caption{Cilindro de masa $m$ que rueda sin resbalar sobre un carro de masa $m$, ligado a su pared por un resorte.}

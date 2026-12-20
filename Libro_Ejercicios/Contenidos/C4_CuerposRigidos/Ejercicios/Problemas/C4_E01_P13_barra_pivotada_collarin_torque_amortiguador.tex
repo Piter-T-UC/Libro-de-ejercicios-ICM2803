@@ -24,41 +24,53 @@ respectivamente (Figura \ref{fig:c4_e01_p13_barra_collarin}).
     \centering
     \begin{tikzpicture}[>=Latex, scale=1.0]
         % --- PARÁMETROS ---
-        \def\thetaang{35}   % ángulo de dibujo [°]
-        \def\d{3}           % distancia horizontal pivote-guía
-        \def\L{5}           % largo de la barra
+        \def\thetaang{35}   % Ángulo de dibujo [grados]
+        \def\d{3}           % Distancia horizontal pivote-guía
+        \def\L{5}           % Largo de la barra
+        \def\hb{0.07}       % Semiancho de la barra (solo dibujo)
         \coordinate (O) at (0,0);
         \pgfmathsetmacro{\a}{\d*tan(\thetaang)}
 
-        % --- EJES EN O ---
-        \draw[->, thin] (0,-0.5) -- (0,1) node[left] {$y$};
-        \draw[->, thin] (-0.5,0) -- (1,0) node[below] {$x$};
+        % --- SOPORTES Y ELEMENTOS FIJOS ---
+        % Base del pivote O
+        \path[soporte] (-0.45,-0.42) rectangle (0.45,-0.28);
+        \draw[suelo] (-0.45,-0.28) -- (0.45,-0.28);
+        \draw[viga] (-0.22,-0.28) -- (0.22,-0.28) -- (0.08,0) -- (-0.08,0) -- cycle;
+        % Guía vertical (dos rieles)
+        \path[soporte] (\d-0.25,4) rectangle (\d+0.45,4.18);
+        \draw[suelo] (\d-0.25,4) -- (\d+0.45,4);
+        \draw[viga] (\d-0.12,-1) rectangle (\d-0.04,4);
+        \draw[viga] (\d+0.24,-1) rectangle (\d+0.32,4);
+        \draw[ref] (O) -- (\d,0);
 
-        % --- GUÍA VERTICAL ---
-        \draw[thick] (\d-0.05, -1) -- (\d-0.05, 4);
-        \draw[thick] (\d+0.25, -1) -- (\d+0.25, 4);
-        \draw[dashed] (0,0) -- (\d,0);
+        % --- GEOMETRÍA PRINCIPAL ---
+        % Resorte esquemático sobre la barra (de O al collarín)
+        \draw[resorte, decoration={coil, aspect=0.35, segment length=2mm, amplitude=1.5mm,
+              pre length=2mm, post length=1mm}] (0.1,0.05) -- (\d, {\a+0.05});
+        % Barra (L, rho)
+        \begin{scope}[rotate around={\thetaang:(O)}]
+            \draw[liston, opacity=0.9] (0,-\hb) rectangle (\L,\hb);
+        \end{scope}
+        \node[below right] at (\thetaang:\L) {$L,\,\rho$};
+        % Collarín sobre la guía (roce mu)
+        \draw[bloque] (\d-0.04, \a-0.18) rectangle (\d+0.24, \a+0.32);
+        % Pasador en O
+        \draw[cubo] (O) circle (3pt);
+        \draw[eje] (O) circle (0.9pt);
+        % --- VECTORES Y FUERZAS ---
+        \draw[fuerza, line width=1.2pt] (145:0.55) arc (145:235:0.55);
+        \node[etqF] at (-0.82,0.2) {$\tau$};
 
-        % --- BARRA ---
-        \draw[double, double distance=2pt, rotate around={\thetaang:(O)}] (O) -- (\L,0) node[below right] {$L, \rho$};
+        % --- SISTEMAS DE COORDENADAS ---
+        \draw[ejeXY] (0,0.1) -- (0,1) node[left] {$y$};
+        \draw[ejeXY] (0.1,0) -- (1,0) node[below] {$x$};
 
-        % --- COLLARÍN ---
-        \draw[thick, shading=axis, left color=gray!60, right color=white] (\d, \a-0.1) rectangle ++(0.2, 0.4);
-
-        % --- RESORTE (esquemático sobre la barra) ---
-        \draw[decoration={aspect=0.3, segment length=2mm, amplitude=1.5mm, coil}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt]
-            (0.1,0.05) -- (\d, {\a+0.05});
-        \node[above right] at (3.2,\a+0.25) {$\mu$};
-
-        % --- COTAS Y ÁNGULOS ---
-        \draw[->] (1.5,0) arc (0:\thetaang:1.5);
+        % --- ANOTACIONES Y ETIQUETAS ---
+        \node[halo, above right] at (\d+0.28,\a+0.2) {$\mu$};
+        \draw[ang] (1.5,0) arc (0:\thetaang:1.5);
         \node at (1.8, 0.4) {$\theta$};
-        \fill (0,0) circle (2pt) node[below left] {$O$};
-        \draw[|<->|] (0,-0.8) -- (\d,-0.8) node[midway, fill=white] {$d$};
-
-        % --- TORQUE ---
-        \draw[flecha, rotate around={-35:(O)}] (-0.3, 0.3) arc (135:225:0.5);
-        \node at (-0.6, 0.5) {$\tau$};
+        \node[below left=2pt] at (O) {$O$};
+        \draw[|<->|, line width=0.4pt] (0,-0.8) -- (\d,-0.8) node[midway, fill=white] {$d$};
     \end{tikzpicture}
     \caption{Barra pivotada en $O$ con collarín en una guía vertical.}
     \label{fig:c4_e01_p13_barra_collarin}
@@ -76,49 +88,59 @@ partícula proporcional a su velocidad, $f_c=-cv$ (Figura \ref{fig:c4_e01_p13_am
     \centering
     \begin{tikzpicture}[>=Latex, scale=1.0]
         % --- PARÁMETROS ---
-        \def\thetaang{35}   % ángulo de dibujo [°]
-        \def\d{3}           % distancia horizontal pivote-guía
-        \def\L{5}           % largo de la barra
+        \def\thetaang{35}   % Ángulo de dibujo [grados]
+        \def\d{3}           % Distancia horizontal pivote-guía
+        \def\L{5}           % Largo de la barra
+        \def\hb{0.07}       % Semiancho de la barra (solo dibujo)
         \coordinate (O) at (0,0);
         \pgfmathsetmacro{\a}{\d*tan(\thetaang)}
 
-        % --- EJES EN O ---
-        \draw[->, thin] (0,-0.5) -- (0,1) node[left] {$y$};
-        \draw[->, thin] (-0.5,0) -- (1,0) node[below] {$x$};
+        % --- SOPORTES Y ELEMENTOS FIJOS ---
+        % Base del pivote O
+        \path[soporte] (-0.45,-0.42) rectangle (0.45,-0.28);
+        \draw[suelo] (-0.45,-0.28) -- (0.45,-0.28);
+        \draw[viga] (-0.22,-0.28) -- (0.22,-0.28) -- (0.08,0) -- (-0.08,0) -- cycle;
+        % Guía vertical (dos rieles)
+        \path[soporte] (\d-0.25,4) rectangle (\d+0.45,4.18);
+        \draw[suelo] (\d-0.25,4) -- (\d+0.45,4);
+        \draw[viga] (\d-0.12,-1) rectangle (\d-0.04,4);
+        \draw[viga] (\d+0.24,-1) rectangle (\d+0.32,4);
+        \draw[ref] (O) -- (\d,0);
 
-        % --- GUÍA VERTICAL ---
-        \draw[thick] (\d-0.05, -1) -- (\d-0.05, 4);
-        \draw[thick] (\d+0.25, -1) -- (\d+0.25, 4);
-        \draw[dashed] (0,0) -- (\d,0);
+        % --- GEOMETRÍA PRINCIPAL ---
+        % Resorte esquemático sobre la barra (de O al collarín)
+        \draw[resorte, decoration={coil, aspect=0.35, segment length=2mm, amplitude=1.5mm,
+              pre length=2mm, post length=1mm}] (0.1,0.05) -- (\d, {\a+0.05});
+        % Barra (L, rho)
+        \begin{scope}[rotate around={\thetaang:(O)}]
+            \draw[liston, opacity=0.9] (0,-\hb) rectangle (\L,\hb);
+        \end{scope}
+        \node[below right] at (\thetaang:\L) {$L,\,\rho$};
+        % Collarín sobre la guía (roce mu)
+        \draw[bloque] (\d-0.04, \a-0.18) rectangle (\d+0.24, \a+0.32);
+        % Pasador en O
+        \draw[cubo] (O) circle (3pt);
+        \draw[eje] (O) circle (0.9pt);
+        % Amortiguador bajo el collarín: cilindro, vástago y anclaje
+        \path[soporte] (\d-0.05,-1.32) rectangle (\d+0.25,-1.18);
+        \draw[suelo] (\d-0.05,-1.18) -- (\d+0.25,-1.18);
+        \draw[varilla, line width=1pt] (\d+0.1, \a-0.18) -- (\d+0.1, -0.5);
+        \draw[bloque] (\d+0.0,-1.18) rectangle (\d+0.2,-0.45);
+        \draw[line width=1.2pt, cMetal] (\d+0.02,-0.62) -- (\d+0.18,-0.62);
+        % --- VECTORES Y FUERZAS ---
+        \draw[fuerza, line width=1.2pt] (145:0.55) arc (145:235:0.55);
+        \node[etqF] at (-0.82,0.2) {$\tau$};
 
-        % --- BARRA ---
-        \draw[double, double distance=2pt, rotate around={\thetaang:(O)}] (O) -- (\L,0) node[below right] {$L, \rho$};
+        % --- SISTEMAS DE COORDENADAS ---
+        \draw[ejeXY] (0,0.1) -- (0,1) node[left] {$y$};
+        \draw[ejeXY] (0.1,0) -- (1,0) node[below] {$x$};
 
-        % --- COLLARÍN ---
-        \draw[thick, shading=axis, left color=gray!60, right color=white] (\d, \a-0.1) rectangle ++(0.2, 0.4);
-
-        % --- RESORTE (esquemático sobre la barra) ---
-        \draw[decoration={aspect=0.3, segment length=2mm, amplitude=1.5mm, coil}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt]
-            (0.1,0.05) -- (\d, {\a+0.05});
-        \node[above right] at (3.2,\a+0.25) {$\mu$};
-
-        % --- COTAS Y ÁNGULOS ---
-        \draw[->] (1.5,0) arc (0:\thetaang:1.5);
+        % --- ANOTACIONES Y ETIQUETAS ---
+        \node[halo, above right] at (\d+0.28,\a+0.2) {$\mu$};
+        \draw[ang] (1.5,0) arc (0:\thetaang:1.5);
         \node at (1.8, 0.4) {$\theta$};
-        \fill (0,0) circle (2pt) node[below left] {$O$};
-        \draw[|<->|] (0,-0.8) -- (\d,-0.8) node[midway, fill=white] {$d$};
-
-        % --- TORQUE ---
-        \draw[flecha, rotate around={-35:(O)}] (-0.3, 0.3) arc (135:225:0.5);
-        \node at (-0.6, 0.5) {$\tau$};
-
-        % --- AMORTIGUADOR ---
-        \draw[thick] (\d+0.1, \a-0.1) -- (\d+0.1, -0.6);              % vástago
-        \draw[thick] (\d+0.1-0.06, -0.6) -- (\d+0.1+0.06, -0.6);      % pistón
-        \draw[thick] (\d+0.1-0.08, -0.9) -- (\d+0.1-0.08, -0.5);      % paredes
-        \draw[thick] (\d+0.1+0.08, -0.9) -- (\d+0.1+0.08, -0.5);
-        \draw[thick] (\d+0.1-0.08, -0.9) -- (\d+0.1+0.08, -0.9);      % base
-        \draw[thick] (\d+0.1, -0.9) -- (\d+0.1, -1);                  % soporte
+        \node[below left=2pt] at (O) {$O$};
+        \draw[|<->|, line width=0.4pt] (0,-0.8) -- (\d,-0.8) node[midway, fill=white] {$d$};
     \end{tikzpicture}
     \caption{Mismo sistema con un amortiguador viscoso conectado al collarín.}
     \label{fig:c4_e01_p13_amortiguador}
@@ -249,16 +271,16 @@ Aquí es donde analizamos la razón de por qué se mueve el cuerpo; primero siem
     \coordinate (End) at (40:5);
     \coordinate (CM) at (40:2.5);
     \coordinate (Collar) at (40:3.5);
-    \draw[line width=2pt, gray!70] (O) -- (End);
+    \draw[liston, rotate around={40:(O)}] (0,-0.06) rectangle (5,0.06);
     % Reacciones en O
-    \draw[->, azul] (O) -- (0,1.5) node[above] {$F_y$};
-    \draw[->, azul] (O) -- (1.5,0) node[below right] {$F_x$};
+    \draw[flecha, azul] (O) -- (0,1.5) node[above] {$F_y$};
+    \draw[flecha, azul] (O) -- (1.5,0) node[below right] {$F_x$};
     \fill (O) circle (2pt) node[below left] {$O$};
     % Torque externo
     \draw[flecha, orange] (170:0.8) arc (170:250:0.8) node[midway, left] {$\tau$};
     \fill (CM) circle (1.5pt) node[above] {$CM$};
     % Normal del collarín sobre la barra (perpendicular a la barra)
-    \draw[->, green!60!black] (Collar) -- ++(130:1.2) node[above left] {$N_c$};
+    \draw[flecha, green!60!black] (Collar) -- ++(130:1.2) node[above left] {$N_c$};
     % Ángulo theta
     \draw[dashed] (O) -- (2,0);
     \draw (0.8,0) arc (0:40:0.8) node[midway, right, xshift=2pt] {$\theta$};
@@ -268,10 +290,10 @@ Aquí es donde analizamos la razón de por qué se mueve el cuerpo; primero siem
     % --- DCL DEL COLLARÍN ---
     \coordinate (C) at (0,0);
     \draw[bloque] (-0.3,-0.4) rectangle (0.3,0.4);
-    \draw[->, orange] (C) -- (220:1.8) node[below left] {$F_s$};
-    \draw[->, azul] (C) -- (1.5,0) node[right] {$N_v$};
-    \draw[->, green!60!black] (C) -- (-50:1.5) node[right] {$N_b$};
-    \draw[->, myred] (C) -- (-90:1.5) node[right] {$f_r$};
+    \draw[flecha, orange] (C) -- (220:1.8) node[below left] {$F_s$};
+    \draw[flecha, azul] (C) -- (1.5,0) node[right] {$N_v$};
+    \draw[flecha, green!60!black] (C) -- (-50:1.5) node[right] {$N_b$};
+    \draw[flecha, myred] (C) -- (-90:1.5) node[right] {$f_r$};
     \draw[dashed, gray] (C) -- (0,2);
     \draw[dashed, gray] (C) -- (-2,0);
 \end{tikzpicture}
@@ -383,11 +405,11 @@ Voy a reutilizar el desarrollo anterior para agregar en $f_{roce}$ el roce visco
 \begin{tikzpicture}[>=Latex, line width=0.8pt]
     \coordinate (C) at (0,0);
     \draw[bloque] (-0.3,-0.4) rectangle (0.3,0.4);
-    \draw[->, orange] (C) -- (220:1.8) node[below left] {$F_s$};
-    \draw[->, azul] (C) -- (1.5,0) node[right] {$N_v$};
-    \draw[->, green!60!black] (C) -- (-50:1.5) node[right] {$N_b$};
-    \draw[->, myred] (C) -- (-90:1.5) node[right] {$f_r$};
-    \draw[->, magenta] (C) -- (-90:1) node[left] {$f_c$};
+    \draw[flecha, orange] (C) -- (220:1.8) node[below left] {$F_s$};
+    \draw[flecha, azul] (C) -- (1.5,0) node[right] {$N_v$};
+    \draw[flecha, green!60!black] (C) -- (-50:1.5) node[right] {$N_b$};
+    \draw[flecha, myred] (C) -- (-90:1.5) node[right] {$f_r$};
+    \draw[flecha, magenta] (C) -- (-90:1) node[left] {$f_c$};
     \draw[dashed, gray] (C) -- (0,2);
     \draw[dashed, gray] (C) -- (-2,0);
 \end{tikzpicture}

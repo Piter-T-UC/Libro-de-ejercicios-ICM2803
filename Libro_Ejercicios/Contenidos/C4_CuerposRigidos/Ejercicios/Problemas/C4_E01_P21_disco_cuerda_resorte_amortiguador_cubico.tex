@@ -19,51 +19,57 @@ Asumiendo que la cuerda permanece siempre tensa, que el resorte no está estirad
 \begin{figure}[!ht]
     \centering
     \begin{tikzpicture}[>=Latex, scale=1.1]
-        % Soportes superiores (Techos O y P)
-        \fill[soporte] (-2.2, 4.5) rectangle (-0.8, 4.75);
-        \draw[thick] (-2.2, 4.5) -- (-0.8, 4.5);
-        \node[below left] at (-1.5, 4.5) {$O$};
+        % --- PARÁMETROS ---
+        \def\Rd{1.5}     % Radio del disco
+        \def\yT{4.5}     % Altura del techo
 
-        \fill[soporte] (0.8, 4.5) rectangle (2.2, 4.75);
-        \draw[thick] (0.8, 4.5) -- (2.2, 4.5);
-        \node[below right] at (1.5, 4.5) {$P$};
+        % --- SOPORTES Y ELEMENTOS FIJOS ---
+        \path[soporte] (-2.2,\yT) rectangle (-0.8,{\yT+0.25});
+        \draw[suelo] (-2.2,\yT) -- (-0.8,\yT);
+        \path[soporte] (0.8,\yT) rectangle (2.2,{\yT+0.25});
+        \draw[suelo] (0.8,\yT) -- (2.2,\yT);
+        % Anclajes en O y P
+        \draw[viga] (-1.62,\yT) rectangle (-1.38,{\yT-0.12});
+        \draw[viga] (1.38,\yT) rectangle (1.62,{\yT-0.12});
 
-        % Disco homogéneo con sombreado radial
-        \draw[disco] (0,0) circle (1.5cm);
-    
-        % Centro C y radio r
-        \fill (0,0) circle (2pt) node[left] {$C$};
-        \draw[flecha] (0,0) -- (45:1.5) node[midway, below right] {$r$};
+        % --- GEOMETRÍA PRINCIPAL ---
+        % Cuerda izquierda: O -> A (tangente al disco)
+        \draw[cuerda] (-\Rd,{\yT-0.12}) -- (-\Rd,0);
+        % Conexión derecha: B -> marco inferior; marco superior -> P
+        \draw[varilla, line width=1pt] (\Rd,0) -- (\Rd,1.3);
+        \draw[varilla, line width=1pt] (\Rd,3.2) -- (\Rd,{\yT-0.12});
+        \draw[viga] (1.17,1.24) rectangle (1.83,1.36);              % travesaño inferior
+        \draw[viga] (1.17,3.14) rectangle (1.83,3.26);              % travesaño superior
+        % Amortiguador c (izquierda): cilindro, pistón y vástagos
+        \draw[varilla, line width=0.9pt] (1.32,1.36) -- (1.32,2.15);
+        \draw[bloque] (1.2,2.0) rectangle (1.44,2.7);
+        \draw[line width=1.2pt, cMetal] (1.22,2.15) -- (1.42,2.15);
+        \draw[varilla, line width=0.9pt] (1.32,2.7) -- (1.32,3.14);
+        % Resorte K (derecha)
+        \draw[resorte, decoration={coil, aspect=0.4, segment length=2mm, amplitude=1.2mm,
+              pre length=1.5mm, post length=1.5mm}] (1.68,1.36) -- (1.68,3.14);
+        % Disco homogéneo (m, r)
+        \draw[disco] (0,0) circle (\Rd);
+        \draw[aro] (0,0) circle (0.9*\Rd);
+        \draw[cota] (0,0) -- (45:\Rd);
+        \draw[cubo] (0,0) circle (0.12*\Rd);
+        \draw[eje] (0,0) circle (0.04*\Rd);
 
-        % Puntos A y B
-        \node[right] at (-1.5, 0) {$A$};
-        \node[left] at (1.5, 0) {$B$};
+        % --- VECTORES Y FUERZAS ---
+        \draw[cinem] (285:1.85) arc (285:255:1.85) node[midway, below, etqC] {$\theta$};
 
-        % Cuerda izquierda (O a A)
-        \draw[thick] (-1.5, 4.5) -- (-1.5, 0);
-
-        % Conexión derecha (B al sistema resorte-amortiguador y a P)
-        \draw[thick] (1.5, 0) -- (1.5, 1.3);
-        \draw[thick] (1.2, 1.3) -- (1.8, 1.3); % Barra inferior
-        \draw[thick] (1.2, 3.2) -- (1.8, 3.2); % Barra superior
-        \draw[thick] (1.5, 3.2) -- (1.5, 4.5);
-
-        % Amortiguador (izquierda del bloque paralelo)
-        \draw[thick] (1.32, 1.3) -- (1.32, 2.15);
-        \draw[thick] (1.22, 2.15) -- (1.42, 2.15); % Pistón
-        \draw[thick] (1.20, 2.0) -- (1.20, 2.35) -- (1.44, 2.35) -- (1.44, 2.0); % Cilindro
-        \draw[thick] (1.32, 2.35) -- (1.32, 3.2);
-        \node[left] at (1.18, 2.25) {$c$};
-
-        % Resorte (derecha del bloque paralelo)
-        \draw[thick, decorate, decoration={coil, aspect=0.4, segment length=3.2pt, amplitude=3.2pt}, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] (1.68, 1.3) -- (1.68, 3.2);
-        \node[right] at (1.82, 2.25) {$K$};
-
-        % Flecha de rotación theta
-        \draw[flecha] (285:1.85) arc (285:255:1.85) node[midway, below] {$\theta$};
-
-        % Vector gravedad
-        \draw[flecha] (2.8, 4.2) -- (2.8, 3.2) node[midway, left] {$\vec{g}$};
+        % --- ANOTACIONES Y ETIQUETAS ---
+        \node[below left] at (-1.5,{\yT-0.1}) {$O$};
+        \node[below right] at (1.5,{\yT-0.1}) {$P$};
+        \node[halo, left=4pt] at (0,0) {$C$};
+        \node[halo] at ($(45:0.65*\Rd)+(-45:0.2)$) {$r$};
+        \fill (-\Rd,0) circle (1.2pt);
+        \node[halo, right=1pt] at (-\Rd,0) {$A$};
+        \fill (\Rd,0) circle (1.2pt);
+        \node[halo, left=1pt] at (\Rd,0) {$B$};
+        \node[left] at (1.18,2.35) {$c$};
+        \node[right] at (1.85,2.25) {$K$};
+        \draw[ejeXY] (2.8,4.2) -- (2.8,3.2) node[midway, left] {$\vec{g}$};
     \end{tikzpicture}
 
     \caption{Disco que rueda sin deslizar sobre una cuerda unida a un resorte y un amortiguador.}

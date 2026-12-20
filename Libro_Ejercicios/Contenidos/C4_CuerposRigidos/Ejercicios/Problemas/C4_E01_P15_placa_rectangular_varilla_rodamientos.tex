@@ -17,20 +17,18 @@ $\omega$.
     \centering
     \begin{tikzpicture}[scale=0.95]
         % --- COLORES ---
-        \colorlet{bodycolor}{cyan!15}
-        \colorlet{shaftcolor}{gray!50}
-        \colorlet{bearinggray}{gray!30}
+        \colorlet{bodycolor}{cBloque!30!white}
+        \colorlet{shaftcolor}{cMetal!35!white}
+        \colorlet{bearinggray}{cMetal!45!white}
         \colorlet{housingcolor}{black!70}
 
         % --- RODAMIENTO EN CORTE (pedestal) ---
         \tikzset{
           bearing/.pic={
             % Base y soporte inferior (achurado)
-            \draw[thick, fill=white] (-0.8,-3) -- (0.8,-3) -- (0.5,-0.7) -- (-0.5,-0.7) -- cycle;
-            \fill[soporte] (-0.8,-3) -- (0.8,-3) -- (0.5,-0.7) -- (-0.5,-0.7) -- cycle;
+            \draw[viga] (-0.8,-3) -- (0.8,-3) -- (0.5,-0.7) -- (-0.5,-0.7) -- cycle;
             % Soporte superior (achurado)
-            \draw[thick, fill=white] (-0.5,0.7) rectangle (0.5,1.2);
-            \fill[soporte] (-0.5,0.7) rectangle (0.5,1.2);
+            \draw[viga] (-0.5,0.7) rectangle (0.5,1.2);
             % Anillos exteriores
             \draw[thick, fill=bearinggray] (-0.3,0.5) rectangle (0.3,0.7);
             \draw[thick, fill=bearinggray] (-0.3,-0.5) rectangle (0.3,-0.7);
@@ -38,27 +36,27 @@ $\omega$.
             \draw[thick, fill=bearinggray!50] (-0.3,0.2) rectangle (0.3,0.3);
             \draw[thick, fill=bearinggray!50] (-0.3,-0.2) rectangle (0.3,-0.3);
             % Elementos rodantes
-            \draw[thick, fill=white] (0, 0.4) circle (0.1);
-            \draw[thick, fill=white] (0,-0.4) circle (0.1);
+            \draw[rueda] (0, 0.4) circle (0.1);
+            \draw[rueda] (0,-0.4) circle (0.1);
             % Eje vertical central
             \draw[dash dot, thin, gray!80] (0, 1.5) -- (0, -3.2);
           }
         }
 
         % --- SUELO ---
-        \fill[soporte] (-4.5, -2.5) rectangle (5.5, -3);
-        \draw[thick] (-4.5, -2.5) -- (5.5, -2.5);
+        \path[soporte] (-4.5, -3.2) rectangle (5.5, -3);
+        \draw[suelo] (-4.5, -3) -- (5.5, -3);
 
         % --- RODAMIENTOS ---
         \pic at (-2.5, 0) {bearing};
         \pic at (2.5, 0) {bearing};
 
         % --- EJE DE ROTACIÓN (varilla) ---
-        \draw[thick, fill=shaftcolor] (-3.5, -0.2) rectangle (4.5, 0.2);
+        \draw[viga] (-3.5, -0.2) rectangle (4.5, 0.2);
 
         % --- PLACA (cuerpo rígido M) ---
         \begin{scope}[rotate=33.5]
-            \draw[thick, fill=bodycolor, fill opacity=0.9] (-1.8, -1.2) rectangle (1.8, 1.2);
+            \draw[line width=0.9pt, draw=cBloque!35!black, top color=cBloque!15!white, bottom color=cBloque!55!white, fill opacity=0.85, drop shadow={opacity=0.25}] (-1.8, -1.2) rectangle (1.8, 1.2);
             \node at (-1.2, -0.7) {\Large $\mathbf{M}$};
         \end{scope}
 
@@ -70,13 +68,13 @@ $\omega$.
         \draw[dash dot, thick] (-4.5, 0) -- (6, 0);
 
         % --- SISTEMA DE COORDENADAS ---
-        \draw[flecha] (0,0) -- (0, 3.5) node[right] {\Large $\mathbf{y}$};
-        \draw[flecha] (4.5, 0) -- (5.5, 0) node[below right] {\Large $\mathbf{x}$};
+        \draw[ejeXY] (0,0) -- (0, 3.5) node[right] {\Large $\mathbf{y}$};
+        \draw[ejeXY] (4.5, 0) -- (5.5, 0) node[below right] {\Large $\mathbf{x}$};
 
         % --- VELOCIDAD ANGULAR ---
-        \draw[thick, dashed] (4.8, 0.8) arc (90:270:0.3 and 0.8);
-        \draw[flecha] (4.8, -0.8) arc (-90:90:0.3 and 0.8);
-        \node at (5.3, 0.7) {\Large $\vec{\omega}$};
+        \draw[cCinem, line width=1pt, dashed] (4.8, 0.8) arc (90:270:0.3 and 0.8);
+        \draw[cinem] (4.8, -0.8) arc (-90:90:0.3 and 0.8);
+        \node[etqC] at (5.3, 0.7) {\Large $\vec{\omega}$};
 
         % --- COTAS Y ETIQUETAS ---
         \draw[dashed, thick, gray] (-2.5, -3) -- (-2.5, -4.2);

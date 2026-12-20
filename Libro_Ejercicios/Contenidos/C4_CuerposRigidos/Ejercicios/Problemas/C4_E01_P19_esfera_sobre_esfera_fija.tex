@@ -16,44 +16,50 @@ Una esfera uniforme de masa $m$ y radio $r$ rueda sin deslizar sobre la superfic
     \centering
     \begin{tikzpicture}[>=Latex, scale=1.1]
         % Pedestal y tierra de la esfera fija
-        \fill[gray!35] (-0.5, -1.2) .. controls (-0.3, -1.5) and (-0.5, -1.8) .. (-0.8, -1.9) -- (0.8, -1.9) .. controls (0.5, -1.8) and (0.3, -1.5) .. (0.5, -1.2) -- cycle;
+        \fill[cMetal!35!white] (-0.5, -1.2) .. controls (-0.3, -1.5) and (-0.5, -1.8) .. (-0.8, -1.9) -- (0.8, -1.9) .. controls (0.5, -1.8) and (0.3, -1.5) .. (0.5, -1.2) -- cycle;
         \draw[thick] (-0.5, -1.25) .. controls (-0.3, -1.5) and (-0.5, -1.8) .. (-0.8, -1.9);
         \draw[thick] (0.5, -1.25) .. controls (0.3, -1.5) and (0.5, -1.8) .. (0.8, -1.9);
-        \fill[soporte] (-1.1, -2.15) rectangle (1.1, -1.9);
-        \draw[thick] (-1.1, -1.9) -- (1.1, -1.9);
+        \path[soporte] (-1.1, -2.15) rectangle (1.1, -1.9);
+        \draw[suelo] (-1.1, -1.9) -- (1.1, -1.9);
 
         % Esfera fija (Centro O en (0,0), radio 1.35)
-        \draw[disco] (0,0) circle (1.35cm);
-        \fill (0,0) circle (2pt) node[below left] {$O$};
-        \draw[flecha] (0,0) -- (-35:1.35) node[midway, below left] {$r$};
+        \draw[masa] (0,0) circle (1.35cm);
+        \draw[cota] (0,0) -- (-35:1.35);
+        \fill (0,0) circle (1.5pt);
+        \node[halo, below left] at (0,0) {$O$};
+        \node[halo] at ($(-35:0.7)+(-125:0.2)$) {$r$};
 
         % Esfera móvil (Ángulo 40 grados desde la vertical -> 50 grados desde +x)
         \coordinate (C) at (50:2.7);
         \coordinate (P) at (50:1.35);
 
-        \draw[disco] (C) circle (1.35cm);
-        \fill (C) circle (2pt) node[left] {$C$};
+        \draw[masa] (C) circle (1.35cm);
+        \fill (C) circle (1.5pt);
+        \node[halo, left=2pt] at (C) {$C$};
     
         % Radio en esfera móvil y masa m
-        \draw[flecha] (C) -- ($(C)+(-35:1.35)$) node[midway, below left] {$r$};
-        \node at ($(C)+(140:0.85)$) {$m$};
+        \draw[cota] (C) -- ($(C)+(-35:1.35)$);
+        \node[halo] at ($(C)+(-35:0.7)+(-125:0.2)$) {$r$};
+        \node[halo] at ($(C)+(140:0.85)$) {$m$};
 
         % Línea segmentada O - P - C y vertical de referencia
-        \draw[dashed, thick] (0,0) -- (C);
-        \draw[dash dot, thick] (0,0) -- (0, 1.5);
+        \draw[cota] (0,0) -- (C);
+        \draw[ref] (0,0) -- (0, 1.5);
 
         % Arco ángulo theta
-        \draw[flecha] (0, 0.85) arc (90:50:0.85) node[midway, above right] {$\theta$};
+        \draw[ang] (0, 0.85) arc (90:50:0.85);
+        \node[halo] at (70:1.08) {$\theta$};
 
         % Punto de contacto P e indicación "Sin deslizar"
-        \node[above] at (P) {$P$};
-        \draw[thick] ($(P)+(-40:0.15)$) -- ++(-25:1.2) node[right] {Sin deslizar};
+        \fill (P) circle (1.2pt);
+        \node[halo, above left=1pt] at (P) {$P$};
+        \draw[line width=0.4pt] ($(P)+(-40:0.15)$) -- ++(-25:1.2) node[right, font=\small] {Sin deslizar};
 
         % Arco de rotación phi
-        \draw[flecha] ($(C)+(75:1.65)$) arc (75:30:1.65) node[midway, above right] {$\phi$};
+        \draw[cinem] ($(C)+(75:1.65)$) arc (75:30:1.65) node[midway, above right, etqC] {$\phi$};
 
         % Vector gravedad
-        \draw[flecha] (-1.6, 2.6) -- (-1.6, 1.6) node[midway, left] {$\vec{g}$};
+        \draw[ejeXY] (-1.6, 2.6) -- (-1.6, 1.6) node[midway, left] {$\vec{g}$};
     \end{tikzpicture}
 
     \caption{Esfera de masa $m$ rodando sin deslizar sobre una esfera fija.}

@@ -36,10 +36,12 @@ $I_{Vzz}$ (respecto a $GM$), como se muestra en la Figura \ref{fig:c4_e01_p16_ac
         \coordinate (Int) at (\xint,-1.8);
         \draw[dashed, thick] (-3.0,-1.8) -- (7.5,-1.8);
         \draw[dashed] (Int) -- ({0.7*sin(\inc)},{-0.7*cos(\inc)});
-        \draw[->] ($(Int)+(1.5,0)$) arc (0:\inc:1.5) node[midway, right] {$\theta$};
+        \draw[ang] ($(Int)+(1.5,0)$) arc (0:\inc:1.5) node[midway, right] {$\theta$};
 
         % --- SOPORTE FIJO ---
-        \draw[cuerpo] (0,0) -- (0.75,-1.8) -- (-0.75,-1.8) -- cycle;
+        \path[soporte] (-1.0,-2.0) rectangle (1.0,-1.8);
+        \draw[suelo] (-1.0,-1.8) -- (1.0,-1.8);
+        \draw[viga] (0,0) -- (0.75,-1.8) -- (-0.75,-1.8) -- cycle;
 
         % --- SISTEMA ROTADO ---
         \begin{scope}[rotate=\inc]
@@ -50,34 +52,35 @@ $I_{Vzz}$ (respecto a $GM$), como se muestra en la Figura \ref{fig:c4_e01_p16_ac
             % Pistón, resorte y vástago
             \draw[bloque] (2,-0.6) rectangle (2.4,0.6);
             \draw[thick, decoration={coil, segment length=2.5mm, amplitude=2mm, aspect=0.5}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] (0.4,0) -- (2,0);
-            \draw[bloque] (2.4,-0.08) rectangle (6.5,0.08);
+            \draw[viga] (2.4,-0.08) rectangle (6.5,0.08);           % vástago
 
             % Rodamiento B
             \draw[bloque] (3.6,0.15) rectangle (4.5,0.7);
             \draw[bloque] (3.6,-0.15) rectangle (4.5,-0.7);
-            \node at (4.05,0.425) {$B$};
+            \node[halo] at (4.05,0.425) {$B$};
 
             % Efector final (tapa semiesférica)
-            \draw[thick] (6.5,0.4) -- (6.5,-0.4);
-            \draw[thick] (6.5,0.4) arc (90:-90:0.4);
+            \draw[line width=0.8pt, draw=cMetal!80!black, shading=cuboBrillo] (6.5,0.4) arc (90:-90:0.4) -- cycle;
 
             % Puntos
-            \filldraw (0,0) circle (1.5pt) node[anchor=north west, inner sep=2pt] {$O$};
-            \filldraw (5.3,0) circle (1pt) node[below=2pt] {$GM$};
+            \draw[cubo] (0,0) circle (3pt);
+            \draw[eje] (0,0) circle (0.9pt);
+            \node[halo, anchor=north west, inner sep=2pt] at (0.08,-0.08) {$O$};
+            \filldraw (5.3,0) circle (1pt) node[below=2pt, halo] {$GM$};
             \filldraw (6.9,0) circle (1pt);
 
             % Cotas
             \draw (0,0.9) -- (0,2.8);
             \draw (6.5,0.6) -- (6.5,2.8);
-            \draw[<->] (0,2.5) -- (6.5,2.5) node[midway, fill=white] {$x$};
+            \draw[{Latex[length=2mm]}-{Latex[length=2mm]}, line width=0.4pt] (0,2.5) -- (6.5,2.5) node[midway, fill=white] {$x$};
             \draw (5.3,-0.2) -- (5.3,-1.2);
             \draw (6.5,-0.5) -- (6.5,-1.2);
-            \draw[<->] (5.3,-1) -- (6.5,-1) node[midway, fill=white] {$l_{GM}$};
+            \draw[{Latex[length=2mm]}-{Latex[length=2mm]}, line width=0.4pt] (5.3,-1) -- (6.5,-1) node[midway, fill=white] {$l_{GM}$};
         \end{scope}
 
         % --- FUERZA P (vertical hacia abajo) ---
         \coordinate (Pt) at ({6.9*cos(\inc)},{6.9*sin(\inc)});
-        \draw[flecha, myred] ($(Pt)+(0,1.4)$) -- (Pt) node[midway, right] {$P$};
+        \draw[fuerza] ($(Pt)+(0,1.4)$) -- (Pt) node[midway, right, etqF] {$\vec{P}$};
     \end{tikzpicture}
     \caption{Actuador articulado en $O$: camisa, resorte y pistón-vástago.}
     \label{fig:c4_e01_p16_actuador}

@@ -22,48 +22,49 @@ la orientación de la barra respecto a la vertical descendente, y la gravedad ac
 \begin{figure}[!ht]
     \centering
     \begin{tikzpicture}[>=Latex, scale=1.4]
-
-        % --- PARAMETROS ---
-        \def\ang{35}     % Angulo de la barra respecto a la vertical
+        % --- PARÁMETROS ---
+        \def\ang{35}     % Ángulo de la barra respecto a la vertical [grados]
         \def\Lbar{3.6}   % Largo de la barra
-        \def\rm{2.4}     % Distancia O a particula
+        \def\rm{2.4}     % Distancia de O a la partícula (r)
 
-        % --- SOPORTE FIJO (techo) ---
-        \fill[soporte] (-0.9,0) rectangle (0.4,0.18);
-        \draw[thick] (-0.9,0) -- (0.4,0);
-
-        % --- PIVOTE O ---
+        % --- SOPORTES Y ELEMENTOS FIJOS ---
         \coordinate (O) at (0,0);
+        \path[soporte] (-0.8,0.16) rectangle (0.5,0.38);
+        \draw[suelo] (-0.8,0.16) -- (0.5,0.16);
+        \draw[viga] (-0.1,0.16) -- (0.1,0.16) -- (0.05,0) -- (-0.05,0) -- cycle;
+        \draw[ref] (O) -- (0,-2.6);
 
-        % --- DIRECCION DE LA BARRA ---
+        % --- GEOMETRÍA PRINCIPAL ---
         \coordinate (End) at ({\Lbar*sin(\ang)}, {-\Lbar*cos(\ang)});
         \coordinate (Pm)  at ({\rm*sin(\ang)},  {-\rm*cos(\ang)});
+        % Barra homogénea M, L
+        \begin{scope}[rotate={-90+\ang}]
+            \draw[liston] (-0.07,-0.07) rectangle (\Lbar+0.07,0.07);
+        \end{scope}
+        % Resorte de O a la partícula (sobre la barra)
+        \draw[resorte, decoration={coil, aspect=0.6, segment length=2.2mm,
+              amplitude=1.4mm, pre length=1.5mm, post length=1.5mm}] (O) -- (Pm);
+        % Partícula m (deslizante)
+        \draw[masa] (Pm) circle (4pt);
+        % Pasador en O
+        \draw[cubo] (O) circle (2.6pt);
+        \draw[eje] (O) circle (0.8pt);
 
-        % --- BARRA (cuerpo rigido) ---
-        \draw[barra, line width=1.4pt, double distance=2.2pt] (O) -- (End);
+        % --- SISTEMAS DE COORDENADAS ---
+        % Cota r: de O a la partícula, paralela a la barra
+        \draw[cotaflecha, {Latex[length=2.2mm]}-{Latex[length=2.2mm]}]
+            ($(O)+({0.42*cos(\ang)},{0.42*sin(\ang)})$) --
+            ($(Pm)+({0.42*cos(\ang)},{0.42*sin(\ang)})$) node[midway, above right] {$r$};
+        \draw[ref] (Pm) -- ($(Pm)+({0.5*cos(\ang)},{0.5*sin(\ang)})$);
+
+        % --- ANOTACIONES Y ETIQUETAS ---
+        \node[left=4pt] at (O) {$O$};
+        \node[halo, below left=3pt] at (Pm) {$m$};
+        \node[halo] at ($(O)!0.42!(Pm)+({180+\ang}:0.3)$) {$K$};
         \node[below right] at (End) {$M,\,L$};
-
-        % --- RESORTE de O a la particula ---
-        \draw[thick, decoration={coil, aspect=0.5, segment length=4pt, amplitude=3.2pt, pre length=3pt, post length=3pt}, decorate, draw=cMetal!90!black, double=cMetal!12!white, double distance=0.5pt] (O) -- (Pm);
-        \node at ({0.55*sin(\ang)-0.35},{-0.55*cos(\ang)}) {$K$};
-
-        % --- PARTICULA m ---
-        \filldraw[fill=gris1!30, thick] (Pm) circle (3.2pt);
-        \node[below left=1pt] at (Pm) {$m$};
-
-        % --- PIVOTE ---
-        \filldraw (O) circle (1.6pt) node[above left=-1pt] {$O$};
-
-        % --- VERTICAL DE REFERENCIA Y ANGULO ---
-        \draw[dashed] (O) -- (0,-2.4);
-        \draw[->] (0,-1.2) arc (-90:{-90+\ang}:1.2);
+        \draw[ang] (0,-1.2) arc (-90:{-90+\ang}:1.2);
         \node at ({-90+\ang/2}:1.45) {$\theta$};
-
-        % --- COTA r (paralela a la barra) ---
-        \draw[<->] ($(O)+({0.42*cos(\ang)},{0.42*sin(\ang)})$) -- ($(End)+({0.42*cos(\ang)},{0.42*sin(\ang)})$) node[midway, above right] {$r$};
-
-        % --- GRAVEDAD ---
-        \draw[flecha] (2.3,-0.2) -- (2.3,-1.0) node[right, midway] {$\mathbf{g}$};
+        \draw[ejeXY] (2.3,-0.2) -- (2.3,-1.0) node[right, midway] {$\vec{g}$};
 
     \end{tikzpicture}
     \caption{Barra homogénea $M,L$ pivotada en $O$ con una partícula $m$ que desliza sobre ella, ligada a $O$ por un resorte.}
